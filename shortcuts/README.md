@@ -6,7 +6,7 @@
 
 ## 下载和设备要求
 
-[⌚ 下载七日健康周报（签名版）](https://github.com/xfeier53/health-agent-kit/releases/download/v1.1.0/7-day-health-report.shortcut)
+[⌚ 下载七日健康周报（签名版）](https://github.com/xfeier53/health-agent-kit/releases/download/v1.1.1/7-day-health-report.shortcut)
 
 - 推荐配合 Apple Watch 使用，本项目按这种设置测试过。只在 iPhone 上安装，不需要 Mac，也不需要下载完整工具包。
 - 请安装上面的签名版。仓库里的 七日健康周报.shortcut 是未签名的源文件，iPhone 不能直接安装，普通用户也不需要自己签名。

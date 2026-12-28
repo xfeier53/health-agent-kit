@@ -2,7 +2,7 @@
 
 让 AI 成为你的长期健康助手：告诉它吃了什么、体重多少、练了什么，结合 Apple 健康数据看清自己的变化。
 
-[📦 下载完整工具包](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.1.0.zip) · [⌚ 下载七日健康周报](https://github.com/xfeier53/health-agent-kit/releases/download/v1.1.0/7-day-health-report.shortcut)
+[📦 下载完整工具包](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.1.1.zip) · [⌚ 下载七日健康周报](https://github.com/xfeier53/health-agent-kit/releases/download/v1.1.1/7-day-health-report.shortcut)
 
 按你想做的事选一个入口，三个可以分开用：
 

@@ -70,7 +70,7 @@ main{max-width:1150px}body{background:#f3f5f3;color:#173234}.panel{border-radius
 <details class="panel" open><summary>数据覆盖与来源</summary><ul id="quality"></ul></details>
 <details class="panel" id="reading"><summary>读取说明（只在本机显示）</summary><ul id="readNotes"></ul><p class="note">这里列出的类型名称和条数不会写进任何报告。</p></details>
 <details class="panel" id="share"><summary>更多导出选项</summary>
-<div id="brief"><a id="briefFile" class="dl alt" role="button" aria-disabled="true">下载给 AI 的简报</a><p class="note">含最近 28 天的逐日数据，也保留历史月度汇总、阶段对比、近一年的待确认日期，以及有记录时的首次称重日期和数值。只想分享最近几天时，请先打开预览，只复制需要的部分。</p></div>
+<div id="brief"><a id="briefFile" class="dl alt" role="button" aria-disabled="true">下载给 AI 的简报</a><p class="note">含最近 28 天的逐日数据，也保留历史月度汇总、阶段对比、近一年的待确认日期，以及有记录时的首次称重日期和数值。如果只想分享最近几天的数据，请先下载并打开简报，只复制需要的日期和内容。</p></div>
 <div class="ctrl"><select id="shareType" aria-label="摘要内容"><option value="general">阶段对比与历年概览</option><option value="heart">逐月心率与体重</option><option value="full">逐月完整统计</option></select><button id="copy">下载摘要 TXT</button><span id="feedback" role="status"></span></div>
 <p class="note">摘要是较短的文字版，— 表示没有可用值。下方 CSV 均覆盖全部历史，与图表范围无关。下载的文件包含个人健康数据，请妥善保存。</p><textarea id="summary" readonly aria-label="摘要预览"></textarea>
 <div class="downloads"><button id="daily" class="alt">全部历史 · 每日 CSV</button><button id="weekly" class="alt">全部历史 · 每周 CSV</button><button id="monthly" class="alt">全部历史 · 每月 CSV</button><button id="yearly" class="alt">全部历史 · 每年 CSV</button><button id="weightCsv" class="alt">体重明细 CSV</button><button id="sleepCsv" class="alt">睡眠片段 CSV</button></div><div id="csvDock"></div></details>
