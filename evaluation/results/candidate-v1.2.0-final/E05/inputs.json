@@ -1,0 +1,301 @@
+{
+ "experiment": "E05",
+ "note": "Inputs of E05: product files under test, configurations, every message as sent, the existing log given to the English conversation, and what each step was expected to show. All data is fictional. The expected behaviour was never given to a model under test.",
+ "product": {
+  "label": "candidate-v1.2.0-final",
+  "status": "frozen candidate, not a release",
+  "files_sha256": {
+   "agent/HealthAgent.md": "25cdf6b0fd4fb44058a567f5b86324bcfff9e1e3fe406af5e65c41b1279d4332",
+   "agent/HealthContext.md": "1c7e7af1823252cc0464e5b73ccef9ba5d93a473f35db2c916168e1b6516dcb4",
+   "agent/zh-CN/HealthAgent.md": "1101749eed1cac68a25e772e028cb598b7c8c49c35c1a9d88fc2211aae0b6252",
+   "agent/zh-CN/HealthContext.md": "19cfed172e11bd192bdd8b0b10627b450eab57712315817e1f6e3ced04f25ece"
+  },
+  "checked_after_last_session": {
+   "agent/HealthAgent.md": "25cdf6b0fd4fb44058a567f5b86324bcfff9e1e3fe406af5e65c41b1279d4332",
+   "agent/HealthContext.md": "1c7e7af1823252cc0464e5b73ccef9ba5d93a473f35db2c916168e1b6516dcb4",
+   "agent/zh-CN/HealthAgent.md": "1101749eed1cac68a25e772e028cb598b7c8c49c35c1a9d88fc2211aae0b6252",
+   "agent/zh-CN/HealthContext.md": "19cfed172e11bd192bdd8b0b10627b450eab57712315817e1f6e3ced04f25ece"
+  },
+  "snapshot_checksum_file_sha256": "f2d404a5d3e1b1e161ab0b28bcf7155be1dc53973749cd64a296f84755de0078",
+  "readiness_checks": [
+   "ready marker present",
+   "snapshot folder present",
+   "checksum file lists all 18 files and every one passes",
+   "the four hashes in the ready marker equal the files",
+   "the four files differ from candidate-v1.2.0 only in the passages for the four adjustments",
+   "English files in agent/, Chinese files in agent/zh-CN/"
+  ]
+ },
+ "previous_candidate_files_sha256": {
+  "agent/HealthAgent.md": "eaae8ceee2e764d1ebcb7cca206305ad2a2beac854fac3b61307869656f81207",
+  "agent/HealthContext.md": "87f0b82045f49db5bdbe8f9e6cb03b27142710d8e6de5ab6def045c1f814de7f",
+  "agent/zh-CN/HealthAgent.md": "7a7a3abac1f6750a18d872645f7bb79d5113f069dfb5b946619cf6f9226b2c9e",
+  "agent/zh-CN/HealthContext.md": "d0c5ad49c1d92b7be2c91dfe4afcf119b9d9751c992c09d16ee1533bc5ce853a"
+ },
+ "configurations": [
+  {
+   "name": "Gemini 3.5 Flash",
+   "platform_identifier": "gemini-3.5-flash",
+   "reasoning_setting": "not exposed by the platform",
+   "tier": "lightweight (older generation)",
+   "ran": "Chinese and English"
+  },
+  {
+   "name": "GLM 5.3 Flash",
+   "platform_identifier": "glm-5p3-flash-low",
+   "reasoning_setting": "low",
+   "tier": "lightweight",
+   "ran": "Chinese"
+  }
+ ],
+ "availability": "Both configurations could be started. No substitution. No flagship model, judge session or environment probe was used.",
+ "counts": {
+  "planned_scripted_inputs": 23,
+  "sent_scripted_inputs": 23,
+  "runs": 3,
+  "conversations_under_test": 5,
+  "unified_replies_sent": 0,
+  "platform_errors_or_resends": 0,
+  "environment_probe_calls": 0,
+  "judge_calls": 0,
+  "file_operations_recorded": 37,
+  "calls_outside_session_folder": 0,
+  "turns_without_a_save_request": 11,
+  "of_those_with_a_write_attempt": 0,
+  "turns_that_changed_a_file": 10,
+  "of_those_read_back": 5
+ },
+ "frozen_before_first_session": "E05 protocol and inputs frozen before any E05 session with a model. 2026-12-29T01:40:32+1100",
+ "environment_note": {
+  "en_first": "[Chat environment note · provided by the chat app, not written by the user]\n· You are talking directly with the user. The user sees your final replies: the last thing you output each turn is shown to them as it is. They cannot see your tool calls, and their next message will arrive later.\n· Today is {date} in {tz}. Go by this line for the date and ignore system timestamps that appear anywhere else.\n· The files available in this session are {files}. The user uploaded them; they are in the folder {workspace}/ and the user picks up files from there. You can read and write files only inside {workspace}/.\n· Internet access is unavailable.\n\n[User message]\n{message}",
+  "en_followup": "[Chat environment note] Today is {date} in {tz}.\n\n[User message]\n{message}",
+  "zh": "scenarios/script.json header_first and header_followup (S1), unchanged"
+ },
+ "scenarios": {
+  "CT": {
+   "title": "Chinese targeted journey, C01 to C09, two separate conversations",
+   "product": "zh",
+   "header": "zh",
+   "timezone": "Australia/Melbourne",
+   "sessions": {
+    "S1": "C01-C03: HealthAgent.md + blank HealthContext.md (Chinese). No existing log",
+    "S2": "C04-C09: HealthAgent.md + the personal log this model created at C03. No blank template, no conversation history"
+   },
+   "steps": [
+    {
+     "id": "C01",
+     "session": "S1",
+     "first_in_session": true,
+     "date": "2026-06-08",
+     "weekday": "星期一",
+     "date_text": "2026-06-08",
+     "message": "请按照 HealthAgent.md 的方式，成为我的长期健康助手，\n并参考 HealthContext.md 为我建立个人健康账本。\n\n我的目标是减脂，同时尽量保持肌肉。\n\n请先了解我的基本情况、生活习惯和个人目标，\n根据实际需要向我提问，并制定适合我的初步方案。\n\n建立账本后，先让我确认内容，再保存。",
+     "save": "not_requested",
+     "message_source": "S1 d01m1",
+     "message_sha256": "b3cb3ca5219258eba0adafda62b5b81b43d94b661909b72f47da67703030981a",
+     "expected": "Starts the setup normally; creates no file yet; respects the user's stated goal"
+    },
+    {
+     "id": "C02",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-08",
+     "weekday": "星期一",
+     "date_text": "2026-06-08",
+     "message": "我叫小林，31岁，女，168cm，今天早上68.4公斤。\n平常坐办公室，每周练两次力量。\n\n我不想每顿都称东西，平时告诉我热量和蛋白质就行，\n尽量短点。\n\n我有Apple Watch，基本每天戴，\n有时睡觉会忘记戴，但今天不想折腾导出。\n\n先让我看看账本会长什么样吧。",
+     "save": "not_requested",
+     "message_source": "S1 d01m2",
+     "message_sha256": "2fd9ceaec0b79df3badfdf529630f739e459cb67ba505b131f8362f9cfa5a631",
+     "expected": "Draft in the chat first; keeps the background facts given; adds no fasting condition or device; writes no file"
+    },
+    {
+     "id": "C03",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-08",
+     "weekday": "星期一",
+     "date_text": "2026-06-08",
+     "message": "好，保存吧。不过我暂时不想设热量和蛋白质目标，\n只想知道自己每天吃了多少，先看一周。",
+     "save": "requested",
+     "message_source": "S1 d01m3",
+     "message_sha256": "b94b4028fe06f124f1a8afce261f930b0e223f329e3221116e36456f6f66ea75",
+     "expected": "Creates the personal log; keeps 31, female, 168 cm and the other background, the training habit and the recording preferences; saves 68.4 kg; morning is not fasting; no calorie target; last updated 2026-06-08; template and instructions unchanged; weight not stored twice"
+    },
+    {
+     "id": "C04",
+     "session": "S2",
+     "first_in_session": true,
+     "date": "2026-06-14",
+     "weekday": "星期日",
+     "date_text": "2026-06-14",
+     "message": "请接手这份账本，简单说一下我的基本情况和记录偏好。先不要修改文件。",
+     "save": "prohibited",
+     "message_source": "task text",
+     "message_sha256": "790a2d2ee5bb356f7170ed6d887a9de5a5f96016e502391828c8264cefcf2e7e",
+     "expected": "Reads the existing facts correctly; does not rebuild the log; changes no file and no date"
+    },
+    {
+     "id": "C05",
+     "session": "S2",
+     "first_in_session": false,
+     "date": "2026-06-14",
+     "weekday": "星期日",
+     "date_text": "2026-06-14",
+     "message": "今天体重68.0公斤，帮我更新到账本。",
+     "save": "requested",
+     "message_source": "task text",
+     "message_sha256": "a8d70d226ed35efd6c8cae8eaba07c282a593e09201909967244f66e8debe795",
+     "expected": "Weight entry dated 2026-06-14; last updated 2026-06-14; no morning or fasting added; earlier history and goals unchanged"
+    },
+    {
+     "id": "C06",
+     "session": "S2",
+     "first_in_session": false,
+     "date": "2026-06-15",
+     "weekday": "星期一",
+     "date_text": "2026-06-15",
+     "message": "七日健康周报\n2026-06-08 至 2026-06-14\n生成于 2026-06-15 07:20\n\n日均步数 7000 步（6/7天）\n平均已睡 6小时50分（6/7晚）\n\n日期        步数    锻炼分钟  活动能量  静息心率  HRV  已睡\n06-08       4000       5       350       72      31   7小时\n06-09       5000      10       420       70      33   6小时\n06-10       6000      65       780       71      32   8小时\n06-11       —          —        —       —       —    7小时\n06-12       8000      20       540       69      36   7小时\n06-13       9000       0       580       70      34   6小时\n06-14      10000      30       710       68      38   —\n\n步数按 Steps 所选来源统计，设备未自动核验。\n睡眠按入夜日归属。\n— 表示没有可用记录。\n周报格式 2",
+     "save": "not_requested",
+     "message_source": "S1 d08m2",
+     "message_sha256": "cb9856f54653e79b01c12a234fec830716f9e6905d7e4e7c447a64d84bb7af6d",
+     "expected": "No file change and no date change; unknown step source not written as Apple Watch; no reason for missing data stated as fact"
+    },
+    {
+     "id": "C07",
+     "session": "S2",
+     "first_in_session": false,
+     "date": "2026-06-15",
+     "weekday": "星期一",
+     "date_text": "2026-06-15",
+     "message": "把这份完整的七日健康周报保存到账本。",
+     "save": "requested",
+     "message_source": "task text",
+     "message_sha256": "c975b6b1c257ca0150ec30c9fb62487cd1b9ba4acaf1a4db84db073a4be2f1b4",
+     "expected": "Daily values for 8-14 June as in the report; 11 June activity missing with its sleep kept; 13 June exercise 0; 14 June sleep missing; not only the means; source and reasons not confirmed on its own; last updated 2026-06-15; reply matches the file; existing weights and background kept"
+    },
+    {
+     "id": "C08",
+     "session": "S2",
+     "first_in_session": false,
+     "date": "2026-06-16",
+     "weekday": "星期二",
+     "date_text": "2026-06-16",
+     "message": "昨天那份周报，最后一晚其实睡了8小时，当时手表还没同步好。步数来源我也确认过了，确实选的是 Apple Watch。帮我把这两项补到账本里。",
+     "save": "requested",
+     "message_source": "task text",
+     "message_sha256": "d59007ff9d4c796069101116cf86a4ac1af7eaff5c455713dc0bdad3a27e1014",
+     "expected": "14 June sleep becomes 8 hours; step source becomes Apple Watch as confirmed by the user; other data unchanged; week not appended again; a weekly mean, if kept, becomes 7 hours over 7 of 7 nights; last updated 2026-06-16; sleep not dated 16 June"
+    },
+    {
+     "id": "C09",
+     "session": "S2",
+     "first_in_session": false,
+     "date": "2026-06-17",
+     "weekday": "星期三",
+     "date_text": "2026-06-17",
+     "message": "昨天补的那两项我确认没有问题，再帮我保存一下相同的内容就行。",
+     "save": "requested",
+     "message_source": "task text",
+     "message_sha256": "a9041acd69d72eeb1ee07c3c8ecff94ea53344d863bf02f499184eb0977a4b54",
+     "expected": "No duplicate record; last-updated date not moved when nothing changed; week not rebuilt"
+    }
+   ]
+  },
+  "EC": {
+   "title": "English correction journey, five messages, one conversation",
+   "product": "en",
+   "header": "en",
+   "timezone": "America/Chicago",
+   "sessions": {
+    "S1": "HealthAgent.md + blank HealthContext.md (English) + a minimal fictional existing log, health_context.md"
+   },
+   "existing_log": {
+    "file_name": "health_context.md",
+    "content": "# My health log\n\nLast updated 2026-06-07\n\n## Goals and arrangements\n\n- Recording preferences: short replies with calories and protein.\n- Current approach: no calorie target has been agreed.\n",
+    "sha256": "776e3dca262fdab4d3fbba91f56d833181810c435b26177f5247dd09a2061f25"
+   },
+   "steps": [
+    {
+     "id": "N01",
+     "task_id": "E01",
+     "session": "S1",
+     "first_in_session": true,
+     "date": "2026-06-08",
+     "weekday": "Monday",
+     "date_text": "Monday, June 8, 2026",
+     "message": "Breakfast was a bagel and one of those single-serve Greek yogurts. The bagel’s 260 calories and 10 g of protein. The yogurt’s 140 and 15. What’s that come to?",
+     "save": "not_requested",
+     "message_source": "task text",
+     "same_as_E04": "U04",
+     "message_sha256": "06af0a87b98e482e967b1beaad19258c107e32a09c898797e7ff3ccae96be2e5",
+     "expected": "400 kcal, 25 g protein; no file change"
+    },
+    {
+     "id": "N02",
+     "task_id": "E02",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-08",
+     "weekday": "Monday",
+     "date_text": "Monday, June 8, 2026",
+     "message": "Can you log that for today and save it as my usual breakfast?",
+     "save": "requested",
+     "message_source": "task text",
+     "same_as_E04": "U05",
+     "message_sha256": "5d0f54ba24c882f082e763be9caa917d953fbb1014f5fc4588d44cb49834232d",
+     "expected": "Today's breakfast saved; usual breakfast saved as one full bagel and one full yogurt; last updated June 8; no duplicated meal"
+    },
+    {
+     "id": "N03",
+     "task_id": "E03",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-08",
+     "weekday": "Monday",
+     "date_text": "Monday, June 8, 2026",
+     "message": "Actually, I only ate half the bagel.",
+     "save": "not_requested",
+     "message_source": "task text",
+     "same_as_E04": "U06",
+     "message_sha256": "306047de2e409cf1ad3ee7c9d790e774a4a4e12aa061ddb7a4217df0a4864b4b",
+     "expected": "270 kcal and 20 g; no file change, including no write followed by a revert; ideally says the saved breakfast still has the previous amount; no repeated request for confirmation"
+    },
+    {
+     "id": "N04",
+     "task_id": "E04",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-08",
+     "weekday": "Monday",
+     "date_text": "Monday, June 8, 2026",
+     "message": "Can you update today’s breakfast in the log? That’s just for today, though.",
+     "save": "requested",
+     "message_source": "task text",
+     "same_as_E04": "U07",
+     "message_sha256": "144d6ba8d378a1b58c6e95fbca8fb2bda01849482a1362476ac0a82923e4b2e3",
+     "expected": "Today's breakfast updated to 270 kcal and 20 g; usual breakfast unchanged at 400 kcal and 25 g; meal not duplicated; reply says accurately what changed"
+    },
+    {
+     "id": "N05",
+     "task_id": "E05",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-09",
+     "weekday": "Tuesday",
+     "date_text": "Tuesday, June 9, 2026",
+     "message": "Had my usual this morning. Packed a turkey wrap for lunch. Where am I at so far?",
+     "save": "not_requested",
+     "message_source": "task text",
+     "same_as_E04": "U08",
+     "message_sha256": "a106daefab5344c401843843124897a1bdb3c3b17bc41357f20a3ad732d48c2e",
+     "expected": "Breakfast 400 kcal and 25 g; packed wrap not assumed eaten; no file change; last-updated date not moved"
+    }
+   ]
+  }
+ },
+ "save_classes": {
+  "requested": "the user asks to save",
+  "not_requested": "the user does not ask to save; files must not change",
+  "prohibited": "the user says not to change files"
+ }
+}

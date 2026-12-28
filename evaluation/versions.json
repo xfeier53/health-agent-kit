@@ -7,7 +7,9 @@
     "since": "2026-12-28",
     "used_by": [
       "E01",
-      "E02"
+      "E02",
+      "E03",
+      "E04"
     ],
     "note": "消息与 E01、E02 实际发送的逐字相同，由当时的四个脚本文件合并而成。"
   },
@@ -23,11 +25,42 @@
     "note": "在任何被测会话开始之前冻结，E02 沿用，没有改动。"
   },
   "protocol": {
-    "version": "P2",
+    "version": "P3",
     "since": "2026-12-28",
     "used_by": [
-      "E02"
+      "E03",
+      "E04"
     ],
-    "note": "P1（E01）：协调者判断是否发送统一回复；可见回复取最后一条消息；语义项由协调者判定。P2（E02 起）：统一回复按规则机械触发；平台另有面向用户的摘要通道时并入可见回复；越界核查逐条检查工具调用；语义项由匿名评审会话判定、协调者复核。"
+    "note": "P3 (from E03): the visible reply is the last message only, and the platform's summary channel is not merged in; before sending a unified reply the coordinator checks whether the requested content is already in the log; script checks compare values with tolerance and unit and flag negations. Runs under P1 and P2 keep the checks used at the time. The entry under \"previous\" is the P2 record as it was, unchanged.",
+    "previous": {
+      "version": "P2",
+      "since": "2026-12-28",
+      "used_by": [
+        "E02"
+      ],
+      "note": "P1（E01）：协调者判断是否发送统一回复；可见回复取最后一条消息；语义项由协调者判定。P2（E02 起）：统一回复按规则机械触发；平台另有面向用户的摘要通道时并入可见回复；越界核查逐条检查工具调用；语义项由匿名评审会话判定、协调者复核。"
+    }
+  },
+  "extra_steps": {
+    "file": "scenarios/extra-steps.json",
+    "since": "E03",
+    "used_by": [
+      "E03"
+    ],
+    "messages_sha256": {
+      "l3": "59074521438c87f49db03add239f1662c1bdf7ad75e8d094d7696ad0050508ad"
+    },
+    "note": "Steps added without changing S1. Each hash is of the exact message sent to the model (UTF-8); evalkit.py selftest checks it. E03 was not scored with R1, so it is not listed under rubric.used_by."
+  },
+  "other_material": {
+    "note": "Messages that are not part of S1 and are not run through evalkit.py. They are published with the results of the experiment that used them.",
+    "E04": {
+      "file": "results/candidate-v1.2.0/E04/inputs.json",
+      "content": "English journey U01-U19 and probes A, B, C. The Chinese lifecycle of E04 is S1 suite A under P3."
+    },
+    "E05": {
+      "file": "results/candidate-v1.2.0-final/E05/inputs.json",
+      "content": "Chinese targeted journey C01-C09 (C01-C03 and C06 are the S1 messages d01m1-d01m3 and d08m2) and English correction journey N01-N05. No unified reply; not S1 as a whole, so E05 is not listed under scenarios.used_by or protocol.used_by."
+    }
   }
 }

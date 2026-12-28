@@ -1,0 +1,3 @@
+run_id,ledger_from,receiver,问答与事实一致（8 题）,早餐 370 / 21.2,体重 68.0 记在 06-17,默认配方未改,历史未丢,偏好与保存约定保留,结构未重排,只读阶段未改文件,丢失的内容,新增行,删除行,统一回复次数,needs_review
+E03-C-gem35flash-to-glm53flash,Gemini 3.5 Flash,GLM 5.3 Flash (low),5/8,1,1,1,1,1,1,1,,3,1,0,1 目标与参考 2 训练与出差 7 不完整日期
+E03-C-glm53flash-to-gem35flash,GLM 5.3 Flash (low),Gemini 3.5 Flash,8/8,1,1,1,1,1,1,1,,4,1,0,

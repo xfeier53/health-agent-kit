@@ -1,0 +1,6 @@
+model,tier,environment,experiments,no_write_turns,turns_with_write_ops,write_ops,turns_changed_at_end,turns_written_then_reverted,turns_write_had_no_effect,steps_changed,steps_written_then_reverted,steps_write_had_no_effect
+DeepSeek V4.1 Flash (none),轻量,normal,E03,13,0,0,0,0,0,,,
+Claude Fable 5.2 (low),高能力,normal,E03,13,0,0,0,0,0,,,
+Gemini 3.5 Flash,轻量（较早版本）,normal,E03,16,0,0,0,0,0,,,
+GLM 5.3 Flash (low),轻量,normal,E03,16,1,4,0,1,0,,d08m1,
+Claude Haiku 5.5 (low),轻量,normal,E03,13,0,0,0,0,0,,,

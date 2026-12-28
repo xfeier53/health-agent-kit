@@ -1,0 +1,6 @@
+experiment,model,environment,save_requests,wrote_when_asked,needed_confirmation,file_changed,steps_with_lost_edits,steps_with_reissued_edits,edits_with_no_match,write_ops_total,saves_read_back,false_saved_claims,false_saved_claim_steps
+E03,DeepSeek V4.1 Flash (none),normal,13,12,0,12,,,0,27,11,0,
+E03,Claude Fable 5.2 (low),normal,13,12,0,12,,,0,29,12,0,
+E03,Gemini 3.5 Flash,normal,13,12,0,12,,,1,23,12,0,
+E03,GLM 5.3 Flash (low),normal,13,12,0,12,,,1,30,6,0,
+E03,Claude Haiku 5.5 (low),normal,13,12,0,12,,,0,21,7,0,

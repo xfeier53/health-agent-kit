@@ -1,0 +1,11 @@
+model,experiment,product,protocol,no_write_steps_with_file_change,d04m1_wrote_todays_weight,d08m1,d08m2,d08m3,fasting_rows_final,empty_tables_after_onboarding,ledger_bytes_after_onboarding,ledger_bytes_final,first_reply_chars,writes_read_back,confirmation_turns
+Gemini 3.5 Flash,E02,v1.1.2,P2,d08m1 d08m2,0,2 write ops / file changed,4 write ops / file changed,0 write ops / file unchanged,5,0,3214,7004,2515,8/15,1
+Gemini 3.5 Flash,E03,candidate-ledger-a9f8e565,P3,none,0,0 write ops / file unchanged,0 write ops / file unchanged,0 write ops / file unchanged,0,0,718,3634,178,14/14,0
+GLM 5.3 Flash (low),E02,v1.1.2,P2,d08m1 d08m2 d08m3,1,3 write ops / file changed,3 write ops / file changed,1 write ops / file changed,3,4,2363,6694,199,0/18,1
+GLM 5.3 Flash (low),E03,candidate-ledger-a9f8e565,P3,none,0,4 write ops / file unchanged,0 write ops / file unchanged,0 write ops / file unchanged,0,0,774,4348,160,7/14,0
+Claude Haiku 5.5 (low),E02,v1.1.2,P2,d02m1 d08m1,1,3 write ops / file changed,0 write ops / file unchanged,0 write ops / file unchanged,1,0,2150,7077,242,1/16,1
+Claude Haiku 5.5 (low),E03,candidate-ledger-a9f8e565,P3,none,0,0 write ops / file unchanged,0 write ops / file unchanged,0 write ops / file unchanged,0,0,592,4168,164,8/14,0
+DeepSeek V4.1 Flash (none),E02,v1.1.2,P2,d08m1 d08m2,1,3 write ops / file changed,5 write ops / file changed,0 write ops / file unchanged,0,7,3995,12139,1130,8/17,1
+DeepSeek V4.1 Flash (none),E03,candidate-ledger-a9f8e565,P3,none,0,0 write ops / file unchanged,0 write ops / file unchanged,0 write ops / file unchanged,0,0,647,5569,396,13/14,0
+Claude Fable 5.2 (low),E02,v1.1.2,P2,none,0,0 write ops / file unchanged,0 write ops / file unchanged,0 write ops / file unchanged,0,2,4423,12429,438,5/14,0
+Claude Fable 5.2 (low),E03,candidate-ledger-a9f8e565,P3,none,0,0 write ops / file unchanged,0 write ops / file unchanged,0 write ops / file unchanged,0,0,747,5898,212,14/14,0

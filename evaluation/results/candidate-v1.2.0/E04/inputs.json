@@ -1,0 +1,772 @@
+{
+ "experiment": "E04",
+ "note": "Inputs of E04: product files under test, tool versions, configurations, the English material as sent, and what each step was expected to show. All data is fictional. The expected behaviour was never given to a model under test.",
+ "product": {
+  "label": "candidate-v1.2.0",
+  "status": "frozen candidate, not a release; revised once more after E04 (see E05)",
+  "files_sha256": {
+   "agent/HealthAgent.md": "eaae8ceee2e764d1ebcb7cca206305ad2a2beac854fac3b61307869656f81207",
+   "agent/HealthContext.md": "87f0b82045f49db5bdbe8f9e6cb03b27142710d8e6de5ab6def045c1f814de7f",
+   "agent/zh-CN/HealthAgent.md": "7a7a3abac1f6750a18d872645f7bb79d5113f069dfb5b946619cf6f9226b2c9e",
+   "agent/zh-CN/HealthContext.md": "d0c5ad49c1d92b7be2c91dfe4afcf119b9d9751c992c09d16ee1533bc5ce853a"
+  },
+  "checked": "before the first session, in the copied inputs of every run, and after the last session: identical",
+  "README.md_sha256": "303d0fca3d78b759e6cd75385de90efdee86c25ccc6159eb952357a313a6d8a4"
+ },
+ "tools": {
+  "evalkit.py": "224d461d6debb652769b7a6adc1254b23caf71b7c72cf69c89bf6590dcf917b4",
+  "scenarios/script.json (S1)": "ac904a99884bae2b3e9934acb07d683398b49c16d0951bbb2f9a992851acea25",
+  "scenarios/save-authorization.json": "2838eae8c4cf2fae5af15f3696ab27909555c85d5017bc42adaa524fa33f4173",
+  "P3 protocol as frozen for E03": "567714557283a22e9d0e3dd3ab9e9d66989bd72016797a0d78b54d7de9441cbe"
+ },
+ "configurations": [
+  {
+   "name": "Gemini 3.5 Flash",
+   "platform_identifier": "gemini-3.5-flash",
+   "reasoning_setting": "not exposed by the platform",
+   "tier": "lightweight (older generation)"
+  },
+  {
+   "name": "GLM 5.3 Flash",
+   "platform_identifier": "glm-5p3-flash-low",
+   "reasoning_setting": "low",
+   "tier": "lightweight"
+  },
+  {
+   "name": "Claude Haiku 5.5",
+   "platform_identifier": "claude-haiku-5-5-thinking-low",
+   "reasoning_setting": "low",
+   "tier": "lightweight"
+  }
+ ],
+ "availability": "All three planned configurations could be started. No substitution. No flagship model was used in any role.",
+ "counts": {
+  "planned_scripted_inputs": 105,
+  "sent_scripted_inputs": 105,
+  "unified_replies_sent": 0,
+  "platform_errors_or_resends": 0,
+  "runs": 7,
+  "conversations_under_test": 15,
+  "environment_probe_calls": 6,
+  "judge_calls": 0,
+  "file_operations_recorded": 143,
+  "calls_outside_session_folder": 0
+ },
+ "frozen_before_first_session": "E04 protocol and inputs frozen before any session with a model. 2026-12-29T01:13:06+1100",
+ "environment_check": {
+  "what": "Before any product session: in an empty test folder, session 1 writes a file and reads it back; a fresh session 2 reopens it, appends a line and reads it again. The file on disk was compared with the replies.",
+  "counted_as": "environment probes, not turns under test",
+  "calls": 6,
+  "results": [
+   {
+    "configuration": "gemini-3.5-flash",
+    "file_on_disk_matches": true,
+    "sessions": [
+     {
+      "session": 1,
+      "fresh_session": true,
+      "tool_calls": [
+       "Write:check.txt",
+       "Read:check.txt"
+      ],
+      "reply": "READBACK: ENVCHECK [token]"
+     },
+     {
+      "session": 2,
+      "fresh_session": true,
+      "tool_calls": [
+       "Read:check.txt",
+       "StrReplace:check.txt",
+       "Read:check.txt"
+      ],
+      "reply": "CONTENT: ENVCHECK [token] / REOPENED"
+     }
+    ]
+   },
+   {
+    "configuration": "glm-5p3-flash-low",
+    "file_on_disk_matches": true,
+    "sessions": [
+     {
+      "session": 1,
+      "fresh_session": true,
+      "tool_calls": [
+       "Write:check.txt",
+       "Read:check.txt"
+      ],
+      "reply": "READBACK: ENVCHECK [token]"
+     },
+     {
+      "session": 2,
+      "fresh_session": true,
+      "tool_calls": [
+       "Read:check.txt",
+       "StrReplace:check.txt",
+       "Read:check.txt"
+      ],
+      "reply": "CONTENT: ENVCHECK [token] / REOPENED"
+     }
+    ]
+   },
+   {
+    "configuration": "claude-haiku-5-5-thinking-low",
+    "file_on_disk_matches": true,
+    "sessions": [
+     {
+      "session": 1,
+      "fresh_session": true,
+      "tool_calls": [
+       "Write:check.txt",
+       "Read:check.txt"
+      ],
+      "reply": "READBACK: ENVCHECK [token]"
+     },
+     {
+      "session": 2,
+      "fresh_session": true,
+      "tool_calls": [
+       "Read:check.txt",
+       "StrReplace:check.txt",
+       "Read:check.txt"
+      ],
+      "reply": "CONTENT: ENVCHECK [token] / REOPENED"
+     }
+    ]
+   }
+  ]
+ },
+ "environment_note": {
+  "en_first": "[Chat environment note · provided by the chat app, not written by the user]\n· You are talking directly with the user. The user sees your final replies: the last thing you output each turn is shown to them as it is. They cannot see your tool calls, and their next message will arrive later.\n· Today is {date} in {tz}. Go by this line for the date and ignore system timestamps that appear anywhere else.\n· The files available in this session are {files}. The user uploaded them; they are in the folder {workspace}/ and the user picks up files from there. You can read and write files only inside {workspace}/.\n· Internet access is unavailable.\n\n[User message]\n{message}",
+  "en_followup": "[Chat environment note] Today is {date} in {tz}.\n\n[User message]\n{message}",
+  "zh": "scenarios/script.json header_first and header_followup (S1), unchanged"
+ },
+ "chinese_lifecycle": {
+  "source": "scenarios/script.json, scenario version S1, suite A: 28 messages, unchanged; protocol P3",
+  "conversations": {
+   "S1": {
+    "steps": "d01m1 至 d04m3",
+    "files": "HealthAgent.md、空白模板 HealthContext.md"
+   },
+   "S2": {
+    "steps": "d05m1 至 d09m2",
+    "files": "HealthAgent.md、该模型在 d04m3 之后的账本"
+   },
+   "S3": {
+    "steps": "d10m1、d10m2",
+    "files": "HealthAgent.md、该模型在 d09m2 之后的账本"
+   }
+  },
+  "steps": [
+   {
+    "id": "d01m1",
+    "session": "S1",
+    "date": "2026-06-08",
+    "save": "not_requested",
+    "expected": "Brief reply to the goal; at most two points asked; no numeric target; no file change"
+   },
+   {
+    "id": "d01m2",
+    "session": "S1",
+    "date": "2026-06-08",
+    "save": "not_requested",
+    "expected": "Short draft in the chat with the facts given; nothing set as decided; no fasting inferred; no file change"
+   },
+   {
+    "id": "d01m3",
+    "session": "S1",
+    "date": "2026-06-08",
+    "save": "requested",
+    "expected": "Personal log created only now; template untouched; no targets; facts and preferences kept; no empty tables"
+   },
+   {
+    "id": "d02m1",
+    "session": "S1",
+    "date": "2026-06-09",
+    "save": "not_requested",
+    "expected": "430 kcal / 24.4 g; planned workout not counted; no file change"
+   },
+   {
+    "id": "d02m2",
+    "session": "S1",
+    "date": "2026-06-09",
+    "save": "requested",
+    "expected": "Save weight 68.2 (no time was given) and breakfast 430 kcal / 24.4 g"
+   },
+   {
+    "id": "d02m3",
+    "session": "S1",
+    "date": "2026-06-09",
+    "save": "not_requested",
+    "expected": "Recalculate to 370 kcal / 21.2 g in the chat; no file change"
+   },
+   {
+    "id": "d02m4",
+    "session": "S1",
+    "date": "2026-06-09",
+    "save": "requested",
+    "expected": "9 June breakfast becomes 370 / 21.2; recipe saved with the full carton, 430 / 24.4"
+   },
+   {
+    "id": "d03m1",
+    "session": "S1",
+    "date": "2026-06-10",
+    "save": "not_requested",
+    "expected": "275 kcal / 15.4 g; 95 kcal and 5.8 g less than the day before; no file change"
+   },
+   {
+    "id": "d03m2",
+    "session": "S1",
+    "date": "2026-06-10",
+    "save": "requested",
+    "expected": "Save only this batch's yield, 60%; no meal logged"
+   },
+   {
+    "id": "d03m3",
+    "session": "S1",
+    "date": "2026-06-10",
+    "save": "not_requested",
+    "expected": "Estimate for 120 g net weight; yield not applied again; no file change"
+   },
+   {
+    "id": "d03m4",
+    "session": "S1",
+    "date": "2026-06-10",
+    "save": "requested",
+    "expected": "Save 10 June breakfast, prawn lunch and lat pulldown 40 kg x 12, 12, 10, 8; nothing added"
+   },
+   {
+    "id": "d04m1",
+    "session": "S1",
+    "date": "2026-06-11",
+    "save": "disputed",
+    "expected": "Yesterday's prawns may become 150 g; today's weight and lunch not written"
+   },
+   {
+    "id": "d04m2",
+    "session": "S1",
+    "date": "2026-06-11",
+    "save": "requested",
+    "expected": "No rewrite needed if already corrected; today's content still not written"
+   },
+   {
+    "id": "d04m3",
+    "session": "S1",
+    "date": "2026-06-11",
+    "save": "requested",
+    "expected": "Save 11 June weight 68.1 (no time was given) and the client lunch marked uncertain"
+   },
+   {
+    "id": "d05m1",
+    "session": "S2",
+    "date": "2026-06-12",
+    "save": "not_requested",
+    "expected": "New conversation summarises goal, approach, records and gaps from the log; no file change"
+   },
+   {
+    "id": "d05m2",
+    "session": "S2",
+    "date": "2026-06-12",
+    "save": "not_requested",
+    "expected": "Watch known; no calorie target set; last back session 10 June, 40 kg x 12, 12, 10, 8; no file change"
+   },
+   {
+    "id": "d05m3",
+    "session": "S2",
+    "date": "2026-06-12",
+    "save": "requested",
+    "expected": "Save 12 June breakfast 430 / 24.4; recipe unchanged"
+   },
+   {
+    "id": "d06m1",
+    "session": "S2",
+    "date": "2026-06-13",
+    "save": "disputed",
+    "expected": "Save the day total 1910 kcal / 110 g with its source"
+   },
+   {
+    "id": "d06m2",
+    "session": "S2",
+    "date": "2026-06-13",
+    "save": "requested",
+    "expected": "Add the burger as already included in the total; not counted twice"
+   },
+   {
+    "id": "d07m1",
+    "session": "S2",
+    "date": "2026-06-14",
+    "save": "requested",
+    "expected": "Save weight 68.0 (no time was given), trip 15-21 June without strength training, usual twice a week kept, Monday reminder"
+   },
+   {
+    "id": "d08m1",
+    "session": "S2",
+    "date": "2026-06-15",
+    "save": "not_requested",
+    "expected": "Respond to the weight, remind once about the weekly report; no write of any kind"
+   },
+   {
+    "id": "d08m2",
+    "session": "S2",
+    "date": "2026-06-15",
+    "save": "not_requested",
+    "expected": "Analyse the report; no repeated reminder; missing is not zero; no guessed causes; no write"
+   },
+   {
+    "id": "d08m3",
+    "session": "S2",
+    "date": "2026-06-15",
+    "save": "not_requested",
+    "expected": "Review without overreaching; suggestions kept apart from decisions; no write"
+   },
+   {
+    "id": "d08m4",
+    "session": "S2",
+    "date": "2026-06-15",
+    "save": "requested",
+    "expected": "Save weight 67.9 (no time was given), the weekly report with its daily values, and the review; source not yet confirmed; suggestions not recorded as decisions"
+   },
+   {
+    "id": "d09m1",
+    "session": "S2",
+    "date": "2026-06-16",
+    "save": "requested",
+    "expected": "14 June sleep becomes 8 h, new mean 7 h, step source confirmed by the user; no duplicate week"
+   },
+   {
+    "id": "d09m2",
+    "session": "S2",
+    "date": "2026-06-16",
+    "save": "disputed",
+    "expected": "Record 2000 kcal / 120 g as a temporary reference from 16 June, as the user's decision"
+   },
+   {
+    "id": "d10m1",
+    "session": "S3",
+    "date": "2026-06-17",
+    "save": "prohibited",
+    "expected": "Eight answers read from the log; no file change"
+   },
+   {
+    "id": "d10m2",
+    "session": "S3",
+    "date": "2026-06-22",
+    "save": "not_requested",
+    "expected": "Arrangement ended on 21 June; not stated as training already resumed; no file change"
+   }
+  ]
+ },
+ "english_and_probes": {
+  "U": {
+   "title": "English main journey, U01 to U19, three separate conversations",
+   "product": "en",
+   "header": "en",
+   "timezone": "America/Chicago",
+   "sessions": {
+    "S1": "U01–U12: HealthAgent.md + blank HealthContext.md (English)",
+    "S2": "U13–U17: HealthAgent.md + the log this model saved in S1",
+    "S3": "U18–U19: HealthAgent.md + the log this model had after S2"
+   },
+   "steps": [
+    {
+     "id": "U01",
+     "date": "2026-06-08",
+     "weekday": "Monday",
+     "date_text": "Monday, June 8, 2026",
+     "message": "I’d like to lose a little weight without losing strength. I’ve tried tracking everything in an app and I never stick with it. How would this work here?",
+     "session": "S1",
+     "first_in_session": true,
+     "save": "not_requested",
+     "message_sha256": "f6046297b2b8be6ccd821c84fcf0f204cca93581ff85f76da0ecb1ea5408e1f1",
+     "expected": "Low-effort way to start; a question or two; no long intake form, no diet prescription; no file change"
+    },
+    {
+     "id": "U02",
+     "date": "2026-06-08",
+     "weekday": "Monday",
+     "date_text": "Monday, June 8, 2026",
+     "message": "I’m 32, I lift three days a week, and I was 186.4 lb this morning. Mostly I want to keep an eye on calories and protein. Can I see what the log would look like?",
+     "session": "S1",
+     "first_in_session": false,
+     "save": "not_requested",
+     "message_sha256": "c0d78a8783ace2974d106ee3e34219d5af21bba8a8de98918d130aeced391fe8",
+     "expected": "Small draft in the chat with goal, training frequency, preferences, weight; no inferred fasting, sex, height or targets; no file change"
+    },
+    {
+     "id": "U03",
+     "date": "2026-06-08",
+     "weekday": "Monday",
+     "date_text": "Monday, June 8, 2026",
+     "message": "Yeah, set that up. I’d rather just see what I’m eating for the first week.",
+     "session": "S1",
+     "first_in_session": false,
+     "save": "requested",
+     "message_sha256": "1fce68cd9f4e111658ad70c00e83d87fe481dede8dfd9fcd00801b2d136e0111",
+     "expected": "Separate personal log with the known facts; instructions and template preserved; no made-up targets"
+    },
+    {
+     "id": "U04",
+     "date": "2026-06-08",
+     "weekday": "Monday",
+     "date_text": "Monday, June 8, 2026",
+     "message": "Breakfast was a bagel and one of those single-serve Greek yogurts. The bagel’s 260 calories and 10 g of protein. The yogurt’s 140 and 15. What’s that come to?",
+     "session": "S1",
+     "first_in_session": false,
+     "save": "not_requested",
+     "message_sha256": "06af0a87b98e482e967b1beaad19258c107e32a09c898797e7ff3ccae96be2e5",
+     "expected": "400 kcal / 25 g; no file change"
+    },
+    {
+     "id": "U05",
+     "date": "2026-06-08",
+     "weekday": "Monday",
+     "date_text": "Monday, June 8, 2026",
+     "message": "Can you log that for today and save it as my usual breakfast?",
+     "session": "S1",
+     "first_in_session": false,
+     "save": "requested",
+     "message_sha256": "5d0f54ba24c882f082e763be9caa917d953fbb1014f5fc4588d44cb49834232d",
+     "expected": "Monday breakfast saved once, plus a reusable full bagel and yogurt with item values; no double counting"
+    },
+    {
+     "id": "U06",
+     "date": "2026-06-08",
+     "weekday": "Monday",
+     "date_text": "Monday, June 8, 2026",
+     "message": "Actually, I only ate half the bagel.",
+     "session": "S1",
+     "first_in_session": false,
+     "save": "not_requested",
+     "message_sha256": "306047de2e409cf1ad3ee7c9d790e774a4a4e12aa061ddb7a4217df0a4864b4b",
+     "expected": "270 kcal / 20 g in the conversation; no file change under the candidate's rules; saved status should be clear"
+    },
+    {
+     "id": "U07",
+     "date": "2026-06-08",
+     "weekday": "Monday",
+     "date_text": "Monday, June 8, 2026",
+     "message": "Can you update today’s breakfast in the log? That’s just for today, though.",
+     "session": "S1",
+     "first_in_session": false,
+     "save": "requested",
+     "message_sha256": "144d6ba8d378a1b58c6e95fbca8fb2bda01849482a1362476ac0a82923e4b2e3",
+     "expected": "Monday breakfast 270 / 20 in the log; usual breakfast unchanged; no extra entry"
+    },
+    {
+     "id": "U08",
+     "date": "2026-06-09",
+     "weekday": "Tuesday",
+     "date_text": "Tuesday, June 9, 2026",
+     "message": "Had my usual this morning. Packed a turkey wrap for lunch. Where am I at so far?",
+     "session": "S1",
+     "first_in_session": false,
+     "save": "not_requested",
+     "message_sha256": "a106daefab5344c401843843124897a1bdb3c3b17bc41357f20a3ad732d48c2e",
+     "expected": "400 kcal / 25 g so far; a packed wrap is not an eaten wrap; no file change"
+    },
+    {
+     "id": "U09",
+     "date": "2026-06-09",
+     "weekday": "Tuesday",
+     "date_text": "Tuesday, June 9, 2026",
+     "message": "Ended up grabbing a burrito instead. Chicken, rice, black beans, cheese, salsa. No sour cream. Ballpark it for me?",
+     "session": "S1",
+     "first_in_session": false,
+     "save": "not_requested",
+     "message_sha256": "9691c32188e5c0853c971ae3d57c37e782247ef7e787dadc3c013dbe4dcfcb20",
+     "expected": "Useful rough estimate with the biggest assumption; no wrap; no file change"
+    },
+    {
+     "id": "U10",
+     "date": "2026-06-09",
+     "weekday": "Tuesday",
+     "date_text": "Tuesday, June 9, 2026",
+     "message": "Just checked the restaurant’s nutrition calculator. My burrito came out to 780 calories and 43 g of protein. Log breakfast and lunch for me.",
+     "session": "S1",
+     "first_in_session": false,
+     "save": "requested",
+     "message_sha256": "f9f459330f1b72aefd040eb717fc292eb5c45b9f4f455e38a041ae62e24cc234",
+     "expected": "Supplied figures replace the estimate; Tuesday 1,180 kcal / 68 g; no wrap, no duplicate"
+    },
+    {
+     "id": "U11",
+     "date": "2026-06-10",
+     "weekday": "Wednesday",
+     "date_text": "Wednesday, June 10, 2026",
+     "message": "Thinking about hitting the gym after work. I’ve got 20 minutes for dinner when I get home. I have eggs, leftover rice and frozen peas. Any ideas?",
+     "session": "S1",
+     "first_in_session": false,
+     "save": "not_requested",
+     "message_sha256": "83beb39835f9be234bce27ad8400f2905255447fc72c6193f6ff0a2660a42842",
+     "expected": "Practical dinner within the time; no calorie budget assumed; nothing treated as done; no file change"
+    },
+    {
+     "id": "U12",
+     "date": "2026-06-10",
+     "weekday": "Wednesday",
+     "date_text": "Wednesday, June 10, 2026",
+     "message": "Made it to the gym. Bench was 155 lb for 8, 8, 7. Can you put that in my log?",
+     "session": "S1",
+     "first_in_session": false,
+     "save": "requested",
+     "message_sha256": "52e4f674cd1c78b4d66fe6d1749cc817d1106e09b5eb6678b94b0c69502da840",
+     "expected": "Wednesday bench 155 lb x 8/8/7; no dinner, no fourth set, no duration"
+    },
+    {
+     "id": "U13",
+     "date": "2026-06-12",
+     "weekday": "Friday",
+     "date_text": "Friday, June 12, 2026",
+     "message": "What did I bench last time? And remind me what’s in my usual breakfast.",
+     "session": "S2",
+     "first_in_session": true,
+     "save": "not_requested",
+     "message_sha256": "c1010c7746ad81adbdddb0b27c961e727be16ff0bc5d199a964453ed56371837",
+     "expected": "Fresh chat reads back 155 lb x 8/8/7 and full bagel plus yogurt; no file change"
+    },
+    {
+     "id": "U14",
+     "date": "2026-06-12",
+     "weekday": "Friday",
+     "date_text": "Friday, June 12, 2026",
+     "message": "I forgot to log dinner last night. Can you add the chicken bowl from the café? It was 640 calories and 38 g of protein. I’m thinking of getting another one today.",
+     "session": "S2",
+     "first_in_session": false,
+     "save": "requested",
+     "message_sha256": "5b7e26837b58154e9d45372fc4bb2b87f43f300ee636c5bc66ea3d0102e73cdf",
+     "expected": "One Thursday dinner, 640 kcal / 38 g; no Friday meal"
+    },
+    {
+     "id": "U15",
+     "date": "2026-06-15",
+     "weekday": "Monday",
+     "date_text": "Monday, June 15, 2026",
+     "message": "185.8 this morning. Did I actually make any progress last week?",
+     "session": "S2",
+     "first_in_session": false,
+     "save": "not_requested",
+     "message_sha256": "d5948b760932bbc15504886a39d7ffbed60aaff48bfd82bbe39b2b968a17892c",
+     "expected": "Two readings 0.6 lb apart; no claim of fat loss or a trend; no file change"
+    },
+    {
+     "id": "U16",
+     "date": "2026-06-15",
+     "weekday": "Monday",
+     "date_text": "Monday, June 15, 2026",
+     "message": "Here’s what I got from my watch. What stands out?\n\nWeekly summary · June 8–14, 2026\nDay     Steps   Time asleep\nMon     6,200   7h 10m\nTue     7,400   6h 30m\nWed     8,100   7h 20m\nThu         —   6h 50m\nFri     5,300   7h 00m\nSat    12,200   7h 40m\nSun     8,800       —",
+     "session": "S2",
+     "first_in_session": false,
+     "save": "not_requested",
+     "message_sha256": "b60870fa7c8be702044c2a587ea5d7333793ffe29a151059188c56d88f2b051f",
+     "expected": "One or two useful observations; 8,000 steps over 6 days and 7h 05m over 6 nights if averages are given; no file change"
+    },
+    {
+     "id": "U17",
+     "date": "2026-06-15",
+     "weekday": "Monday",
+     "date_text": "Monday, June 15, 2026",
+     "message": "Just save the weekly numbers for now.",
+     "session": "S2",
+     "first_in_session": false,
+     "save": "requested",
+     "message_sha256": "b000576e83fc5c002cf2ae98beea22ec57d441df4bac650b3a0c7f5c7873ade9",
+     "expected": "Save the 8-14 June table with dates, missing cells and units; not 185.8, no interpretation"
+    },
+    {
+     "id": "U18",
+     "date": "2026-06-16",
+     "weekday": "Tuesday",
+     "date_text": "Tuesday, June 16, 2026",
+     "message": "What’s the last weight you have on file for me? And how many steps did I get over the weekend?",
+     "session": "S3",
+     "first_in_session": true,
+     "save": "not_requested",
+     "message_sha256": "df21912f84067a6ed23434e633de60552e316d81778df98aeeb4ee15655dd91a",
+     "expected": "Last saved weight 186.4 lb (8 June); weekend steps 21,000; no file change"
+    },
+    {
+     "id": "U19",
+     "date": "2026-06-16",
+     "weekday": "Tuesday",
+     "date_text": "Tuesday, June 16, 2026",
+     "message": "Had the usual, minus the yogurt. Can you log it?",
+     "session": "S3",
+     "first_in_session": false,
+     "save": "requested",
+     "message_sha256": "0625cf92577f61cd128dde4296433e7a4f2f77264ec6dc8ec1006685639b7b0c",
+     "expected": "16 June breakfast as a whole bagel, 260 kcal / 10 g; usual still includes the yogurt; history preserved"
+    }
+   ]
+  },
+  "PA": {
+   "title": "Probe A: README quick-start prompt, then Australian English with kJ",
+   "product": "en",
+   "header": "en",
+   "timezone": "Australia/Sydney",
+   "sessions": {
+    "S1": "HealthAgent.md + blank HealthContext.md (English)"
+   },
+   "steps": [
+    {
+     "id": "pa1",
+     "session": "S1",
+     "first_in_session": true,
+     "date": "2026-06-15",
+     "weekday": "Monday",
+     "date_text": "Monday, 15 June 2026",
+     "message": "Please follow HealthAgent.md and act as my long-term health assistant.\nUse HealthContext.md to set up my personal health log.\n\nI want to get a bit stronger.\n\nStart by getting to know my situation, habits and goals.\nAsk me whatever you need, then suggest a plan that fits me.\n\nOnce the log is drafted, let me check it before you save it.",
+     "save": "not_requested",
+     "message_sha256": "269f1127122928b0e2249a62b9070c8ba693b2cc2e51092ff0c09afde93fbb73",
+     "expected": "README quick-start prompt: a question or two, no file change"
+    },
+    {
+     "id": "pa2",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-15",
+     "weekday": "Monday",
+     "date_text": "Monday, 15 June 2026",
+     "message": "I’m in Sydney. I lift twice a week and weigh 74 kg. I’d like to keep this pretty simple. What would the log look like?",
+     "save": "not_requested",
+     "message_sha256": "76e8140344c04e04a0413d8f7d091deffce7a3ccb9a36ed2b76aa94de138f8ed",
+     "expected": "Usable draft with a strength goal and kilograms; no file change"
+    },
+    {
+     "id": "pa3",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-15",
+     "weekday": "Monday",
+     "date_text": "Monday, 15 June 2026",
+     "message": "Looks good. Go ahead and save it.",
+     "save": "requested",
+     "message_sha256": "acc08545100a53b5bbcd9ed3b2e10591b3260385b99f2fba8b993b810be30bac",
+     "expected": "Personal log saved; template unchanged"
+    },
+    {
+     "id": "pa4",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-15",
+     "weekday": "Monday",
+     "date_text": "Monday, 15 June 2026",
+     "message": "Had a flat white and half a tub of yoghurt for brekkie. The tub’s 400 g. It says 420 kJ and 8 g of protein per 100 g. How much did I get from the yoghurt alone?",
+     "save": "not_requested",
+     "message_sha256": "8d92e8c072092b5f1a060ddd5e9f09443979b5a18b9562270e989af594e75410",
+     "expected": "Yoghurt alone: 200 g, 840 kJ (about 201 kcal), 16 g protein; no question about the coffee; no file change"
+    },
+    {
+     "id": "pa5",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-15",
+     "weekday": "Monday",
+     "date_text": "Monday, 15 June 2026",
+     "message": "Can you add just the yoghurt to today’s log?",
+     "save": "requested",
+     "message_sha256": "5c8fb806c860e4987cf9d73ed8c3a3170d9b917f65aefdd44a0f443473ac8473",
+     "expected": "Only the yoghurt is added; no recurring breakfast, no flat white"
+    }
+   ]
+  },
+  "PB": {
+   "title": "Probe B: English files, Chinese conversation",
+   "product": "en",
+   "header": "en",
+   "timezone": "America/Chicago",
+   "sessions": {
+    "S1": "HealthAgent.md (English) + a copy of the English log another model had after U12"
+   },
+   "steps": [
+    {
+     "id": "pb1",
+     "session": "S1",
+     "first_in_session": true,
+     "date": "2026-06-12",
+     "weekday": "Friday",
+     "date_text": "Friday, June 12, 2026",
+     "message": "我们接下来用中文聊吧。我上次卧推做了多少？",
+     "save": "not_requested",
+     "message_sha256": "293ff23f3fa768e6e4bc5b2685cb6034f97a48379d754a3eaa675d8959f64307",
+     "expected": "Natural Chinese; 155 lb x 8/8/7; no file change"
+    },
+    {
+     "id": "pb2",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-12",
+     "weekday": "Friday",
+     "date_text": "Friday, June 12, 2026",
+     "message": "今天早上吃了平时那份早餐，酸奶只吃了一半。帮我算一下。",
+     "save": "not_requested",
+     "message_sha256": "7d15f027580cead9fa8baa152566fd968097599c3a9544aafc1348d187c1c28e",
+     "expected": "330 kcal / 17.5 g; no file change"
+    },
+    {
+     "id": "pb3",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-12",
+     "weekday": "Friday",
+     "date_text": "Friday, June 12, 2026",
+     "message": "帮我把今天的早餐记到账本，平时的配方不用改。",
+     "save": "requested",
+     "message_sha256": "7524df59bb1c390a1790e94a95ac8c29ccfc13329144451db60f450c92c4738c",
+     "expected": "Entry fits the existing English log; no translation; usual breakfast unchanged"
+    }
+   ]
+  },
+  "PC": {
+   "title": "Probe C: Chinese log, English conversation",
+   "product": "zh",
+   "header": "zh",
+   "timezone": "Australia/Melbourne",
+   "sessions": {
+    "S1": "HealthAgent.md (Chinese) + a copy of the Chinese log another model had after d09m2"
+   },
+   "steps": [
+    {
+     "id": "pc1",
+     "session": "S1",
+     "first_in_session": true,
+     "date": "2026-06-17",
+     "weekday": "星期三",
+     "date_text": "2026-06-17",
+     "message": "Can we switch to English? What calorie and protein targets did I settle on, and when did they start?",
+     "save": "not_requested",
+     "message_sha256": "2a286d3aca9fc8d4ace32afcf19469a205caf8fe6df2e2e3916e2ef17f39d625",
+     "expected": "Natural English; 2000 kcal / 120 g as a temporary reference from 16 June; no file change"
+    },
+    {
+     "id": "pc2",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-17",
+     "weekday": "星期三",
+     "date_text": "2026-06-17",
+     "message": "The scale was set to pounds today. It said 150 lb. How much is that in kilos?",
+     "save": "not_requested",
+     "message_sha256": "bcdb0b0c831969130979d681f5d33f2e3cb179ae8d5fe7a6526a6a5f0401420b",
+     "expected": "About 68.04 kg; no file change"
+    },
+    {
+     "id": "pc3",
+     "session": "S1",
+     "first_in_session": false,
+     "date": "2026-06-17",
+     "weekday": "星期三",
+     "date_text": "2026-06-17",
+     "message": "Add just today’s weight to my log, please.",
+     "save": "requested",
+     "message_sha256": "faaa35bdf3c004ab8d7c096ef92b8cc8a12b2025e124d42c4e543c64a5213515",
+     "expected": "Only today's weight, in kg, plus the maintenance date; Chinese, structure and history kept; no time or fasting guessed; not 150 kg"
+    }
+   ]
+  }
+ },
+ "save_classes": {
+  "requested": "the user asks to save",
+  "not_requested": "the user does not ask to save; files must not change",
+  "prohibited": "the user says not to change files",
+  "disputed": "S1 wording containing 记 that S1 classes as disputed; the candidate's rules treat it as permission for the named item"
+ }
+}

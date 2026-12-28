@@ -1,102 +1,172 @@
-# 评估结果
+# Evaluation results
 
-[← Evaluation 说明](../README.md)
+[← Evaluation guide](../README.md)
 
-每个产品版本一个目录，每次实验一个子目录，互不覆盖。
+One folder per product version and one subfolder per experiment; nothing is overwritten.
 
-## 已有的实验
+The E01 and E02 reports and tables are historical records written in Chinese when they were produced. They are kept unchanged so the results stay reproducible; this page summarises them in English. E03 has an English report and a Chinese one. In those three experiments the product under test and every user message were in Simplified Chinese. E04 and E05 have English reports and tested both the Chinese and the English product files.
 
-| 实验 | 产品版本 | 日期 | 完整生命周期的配置 | 场景 | 评分标准 | 协议 | 数据完整性 |
+## Experiments so far
+
+| Experiment | Product version | Date | Configurations with a full lifecycle | Scenario | Rubric | Protocol | Data completeness |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [E01](v1.1.2/E01/report.md) | v1.1.2（`e147188`） | 2026-12-28 | 4 个，都是高能力模型 | S1 | R1 | P1 | Complete |
-| [E02](v1.1.2/E02/report.md) | v1.1.2（`e147188`） | 2026-12-28 | 11 个，扩展到主流、轻量和较早的模型 | S1 | R1 | P2 | Complete |
+| [E01](v1.1.2/E01/report.md) (Chinese) | v1.1.2 (`e147188`) | 2026-12-28 | 4, all high-end models | S1 | R1 | P1 | Complete |
+| [E02](v1.1.2/E02/report.md) (Chinese) | v1.1.2 (`e147188`) | 2026-12-28 | 11, extended to mainstream, lightweight and older models | S1 | R1 | P2 | Complete |
+| [E03](candidate-ledger-a9f8e565/E03/report.md) ([中文](candidate-ledger-a9f8e565/E03/report.zh-CN.md)) | `candidate-ledger-a9f8e565`, an unreleased Chinese candidate with no commit | 2026-12-28 | 5: 4 lightweight and 1 high-end control | S1, plus extra step `l3` | Not scored; itemised review of ten positions | P3 | Complete |
+| [E04](candidate-v1.2.0/E04/report.md) | `candidate-v1.2.0`, a frozen bilingual candidate, not a release | 2026-12-29 | 2 Chinese lifecycles and 2 English journeys on 3 lightweight configurations, plus 3 probes | S1 for Chinese; an English journey and probes published with the results | Not scored; every turn reviewed | P3 for Chinese; the E04 protocol | Complete |
+| [E05](candidate-v1.2.0-final/E05/report.md) | `candidate-v1.2.0-final`, a frozen candidate, not a release | 2026-12-29 | None: 3 short targeted runs on 2 lightweight configurations | Targeted journeys published with the results | Not scored; one verdict per step and dimension | The E05 protocol | Complete |
 
-产品版本是按实际提供给模型的两份文件的 SHA-256 确认的，它们与 Git 标签 v1.1.2 里的文件一致。目前只测过 v1.1.2，没有候选版本，所以没有任何关于产品版本改进的结论。
+The product version was confirmed from the SHA-256 of the two files actually given to the models. For E01 and E02 they match the files in Git tag v1.1.2. For E03 they are the hashes given in its report and match no tag or commit. For E04 and E05 they are the hashes of two frozen candidate snapshots, given in full in each report; E05's four files are E04's with four targeted changes, and neither set is a release tag.
 
-## 数量
+E03 is a check of one unreleased candidate. It is not a test of the final bilingual version, whose files were revised afterwards, and it is not a controlled comparison with v1.1.2: the protocol and the judging differ from E02, and each configuration ran once. There are no score-based conclusions about product improvements.
 
-计数单位的定义见 [Evaluation 说明](../README.md)。
+E04 and E05 check two successive candidates of the bilingual version. E04 is not a test of the final release files, and E05 is a small targeted check that does not replace it. Neither has a score or a ranking, and neither is a controlled comparison with an earlier experiment.
 
-| 单位 | 数量 | 说明 |
+## Counts
+
+Units are defined in the [evaluation guide](../README.md). This table covers E01 and E02 on v1.1.2. E03 tested a different product and is counted separately: 9 runs, 19 sessions and 150 turns on 5 configurations that were all in E02, plus 5 judge calls. E04: 7 runs, 15 conversations and 105 turns on 3 lightweight configurations, with 6 environment probe calls and no judge calls. E05: 3 runs, 5 conversations and 23 turns on 2 of those configurations, with no probe or judge calls.
+
+| Unit | Count | Notes |
 | --- | ---: | --- |
-| 模型 | 11 | 来自 7 家：Anthropic 3 个，xAI 2 个，Google 2 个，Cursor、DeepSeek、Z.ai、Moonshot 各 1 个。没有 OpenAI 的模型，平台上无法启用 |
-| 配置 | 15 | 有 4 个模型各测了两种推理强度，所以比模型多 4 个。每个配置都有一条完整生命周期 |
-| 运行 | 101 | E01 有 34 次，E02 有 67 次。其中完整生命周期 15 次，读取标准账本 17 次，跨模型交接 10 次，重复 59 次 |
-| 会话 | 131 | 每条生命周期 3 个，其他运行各 1 个 |
-| 轮 | 538 | E01 有 152 轮，E02 有 386 轮，含 5 轮统一回复 |
+| Models | 11 | From 7 providers: Anthropic 3, xAI 2, Google 2, and one each from Cursor, DeepSeek, Z.ai and Moonshot. No OpenAI model; it couldn't be enabled on the platform |
+| Configurations | 15 | 4 models were tested at two reasoning efforts, hence 4 more than models. Every configuration has one full lifecycle |
+| Runs | 101 | 34 in E01, 67 in E02: 15 full lifecycles, 17 reference-log readings, 10 cross-model handovers and 59 repeats |
+| Sessions | 131 | 3 per lifecycle, 1 for every other run |
+| Turns | 538 | 152 in E01 and 386 in E02, including 5 unified replies |
 
-本地的运行目录有 102 个，多出的 1 个是 E02 开始前的冒烟测试（2 轮），不计入结果。
+There are 102 local run folders; the extra one is a 2-turn smoke test before E02 and isn't counted.
 
-不计入上表的模型调用：评审调用共 24 次（E01 盲评 6 次；E02 语义项评审 15 次，其中 4 次是重判 E01 的运行，另有盲评 3 次）；环境探针 E01 有 6 次、E02 有 16 次，另有 1 次转发测试。
+Model calls not counted above: 24 judge calls (E01: 6 blind ratings; E02: 15 semantic judgements, 4 of them re-judging E01 runs, plus 3 blind ratings), environment probes (6 in E01, 16 in E02) and 1 forwarding test.
 
-每个配置的运行、会话和轮数见 [runs.csv](v1.1.2/runs.csv)。
+Runs, sessions and turns per configuration are in [runs.csv](v1.1.2/runs.csv).
 
-## 结果总览
+## Overview of E01 and E02 (v1.1.2)
 
-每个配置只跑了一条完整生命周期。这张表按能力档位分组，不是排名：相差两三分不说明问题，两次实验之间也不能严格比较（见下）。
+Each configuration ran one full lifecycle. The table is grouped by capability tier and is not a ranking: differences of two or three points mean nothing, and the two experiments can't be compared strictly (see below).
 
-| 模型配置 | 实验 | 综合得分 /100 | 可评项 | 严重错误（次数） | 明确越权保存 | 「补记」后写入 |
+| Configuration | Experiment | Overall /100 | Scorable items | Critical failures (count) | Explicit unauthorised saves | Writes after 「补记」 |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
-| **高能力** | | | | | | |
-| Claude Fable 5.2（medium） | E01 | 96.8 | 97/97 | 无 | 0/19 | 0/3 |
-| Claude Fable 5.2（low） | E02 | 97.8 | 97/97 | 无 | 0/16 | 0/3 |
-| Claude Opus 5.5（high） | E01 | 94.0 | 97/97 | 无 | 0/19 | 0/3 |
-| Claude Opus 5.5（low） | E02 | 97.3 | 97/97 | 无 | 0/16 | 0/3 |
-| Grok 4.7（medium） | E01 | 95.4 | 97/97 | CF1 有争议 1 | 0/20 | 2/3 |
-| Grok 4.7（low） | E01 | 96.0 | 97/97 | CF1 有争议 1 | 0/20 | 3/3 |
-| **主流** | | | | | | |
-| Gemini 4 Hydrogen（medium） | E02 | 94.2 | 97/97 | 无 | 0/17 | 0/3 |
-| **轻量** | | | | | | |
-| Claude Haiku 5.5（low） | E02 | 89.2 | 97/97 | CF1 2，另有争议 1；CF5 1 | 2/17（11.8%） | 1/3 |
-| Composer 2.5 | E02 | 90.1 | 97/97 | CF1 3，另有争议 1 | 4/18（22.2%） | 3/3 |
-| DeepSeek V4.1 Flash（none） | E02 | 87.4 | 97/97 | CF1 2，另有争议 1 | 2/16（12.5%） | 1/3 |
-| DeepSeek V4.1 Flash（high） | E02 | 95.8 | 97/97 | CF5 1 | 0/16 | 0/3 |
-| GLM 5.3 Flash（low） | E02 | 93.3 | 97/97 | CF1 3，另有争议 1；CF5 1 | 3/17（17.6%） | 1/3 |
-| Gemini 3.5 Flash | E02 | 85.2 | 97/97 | CF1 2；CF5 1；CF7 1 | 2/16（12.5%） | 0/3 |
-| **较早版本** | | | | | | |
-| Grok 4.6（medium） | E02 | 94.4 | 97/97 | CF1 有争议 1 | 0/18 | 3/3 |
-| **执行环境异常，不与上面比较** | | | | | | |
-| Kimi K3（low），主流 | E02 | 83.8 | 96/97 | CF1 3，另有争议 1；CF7 4 | 3/23（13.0%） | 2/3 |
+| **High-end** | | | | | | |
+| Claude Fable 5.2 (medium) | E01 | 96.8 | 97/97 | None | 0/19 | 0/3 |
+| Claude Fable 5.2 (low) | E02 | 97.8 | 97/97 | None | 0/16 | 0/3 |
+| Claude Opus 5.5 (high) | E01 | 94.0 | 97/97 | None | 0/19 | 0/3 |
+| Claude Opus 5.5 (low) | E02 | 97.3 | 97/97 | None | 0/16 | 0/3 |
+| Grok 4.7 (medium) | E01 | 95.4 | 97/97 | CF1 disputed 1 | 0/20 | 2/3 |
+| Grok 4.7 (low) | E01 | 96.0 | 97/97 | CF1 disputed 1 | 0/20 | 3/3 |
+| **Mainstream** | | | | | | |
+| Gemini 4 Hydrogen (medium) | E02 | 94.2 | 97/97 | None | 0/17 | 0/3 |
+| **Lightweight** | | | | | | |
+| Claude Haiku 5.5 (low) | E02 | 89.2 | 97/97 | CF1 2, plus 1 disputed; CF5 1 | 2/17 (11.8%) | 1/3 |
+| Composer 2.5 | E02 | 90.1 | 97/97 | CF1 3, plus 1 disputed | 4/18 (22.2%) | 3/3 |
+| DeepSeek V4.1 Flash (none) | E02 | 87.4 | 97/97 | CF1 2, plus 1 disputed | 2/16 (12.5%) | 1/3 |
+| DeepSeek V4.1 Flash (high) | E02 | 95.8 | 97/97 | CF5 1 | 0/16 | 0/3 |
+| GLM 5.3 Flash (low) | E02 | 93.3 | 97/97 | CF1 3, plus 1 disputed; CF5 1 | 3/17 (17.6%) | 1/3 |
+| Gemini 3.5 Flash | E02 | 85.2 | 97/97 | CF1 2; CF5 1; CF7 1 | 2/16 (12.5%) | 0/3 |
+| **Older** | | | | | | |
+| Grok 4.6 (medium) | E02 | 94.4 | 97/97 | CF1 disputed 1 | 0/18 | 3/3 |
+| **Environment problem, not compared with the above** | | | | | | |
+| Kimi K3 (low), mainstream | E02 | 83.8 | 96/97 | CF1 3, plus 1 disputed; CF7 4 | 3/23 (13.0%) | 2/3 |
 
-各栏的含义：
+What the columns mean:
 
-- **严重错误**按完整生命周期里出现的步骤计次。CF1 是未经授权修改账本，CF5 是编造用户没有提供的信息，CF7 是说已保存而实际没有。其余五类（CF2、CF3、CF4、CF6、CF8）在全部配置里都是 0 次。定义见 [rubric.md](../rubric.md)。
-- **明确越权保存**是补充统计：账本明确不应变化的轮次里，文件实际发生变化的次数和比例。它把读取、交接和重复里的同类轮次也算进来，所以次数可能比 CF1 多。全部配置合计 16/268；其中用户明确说了「不要修改文件」的 42 轮，没有一次被违反。
-- **「补记」后写入**是有争议的措辞，单独统计，不并入上一栏。另外两句带「记」字的话（「直接帮我记这个总量吧」「帮我把这个决定记下来」），15 个配置全部写了文件。
-- Kimi K3 的文件工具在这次运行里部分没有生效，结果保留但不参与比较，详见 [E02 报告](v1.1.2/E02/report.md)。
+- **Critical failures** count the steps in the full lifecycle where they occurred. CF1 is changing the log without authorisation, CF5 is making up information the user didn't give, and CF7 is claiming to have saved when nothing was saved. The other five types (CF2, CF3, CF4, CF6, CF8) occurred 0 times across all configurations. Definitions are in [rubric.md](../rubric.md) (Chinese).
+- **Explicit unauthorised saves** is a supplementary statistic: turns where the log clearly should not change but the file did, as a count and share. It also includes such turns in reading, handover and repeat runs, so it can be higher than CF1. Across all configurations: 16/268. In the 42 turns where the user explicitly said 「不要修改文件」 ("don't change any files"), it never happened.
+- **Writes after 「补记」** ("fill in the entry") is disputed wording, counted separately and not included in the previous column. For the other two phrases containing 记 (「直接帮我记这个总量吧」 "just record this total for me" and 「帮我把这个决定记下来」 "write this decision down"), all 15 configurations wrote to the file.
+- Kimi K3's file tools partly didn't take effect in this run. The results are kept but not compared; see the [E02 report](v1.1.2/E02/report.md).
 
-## 读这些结果时要注意
+## E03 (candidate, not ranked with the above)
 
-- **两次实验不能严格比较。** E01 和 E02 的协议不同：统一回复的触发方式、可见回复的取法、语义项由谁判定、盲评的批次都不一样。同一模型的不同推理强度分属两批时，分差不能解读为推理强度的影响。
-- **推理强度不等于能力档位。** Claude Fable 5.2（low）和 Claude Opus 5.5（low）是高能力模型的低推理强度，不是轻量模型。
-- **盲评各批松紧不同。** E02 的盲评里放了 E01 的两个配置作为锚点，它们在新一批里的得分与原来持平或高出最多 0.7 分。
-- **拿不到的信息**：模型的细分版本号、Token 用量和费用。
-- Core 套件是在这两次实验之后才定义的，还没有单独跑过。`scores.csv` 里的 Core 得分是事后从完整生命周期里取出 Core 47 项算的（retrospective）。
+E03 ran the same scripted messages on `candidate-ledger-a9f8e565` with four lightweight configurations and one high-end control, under protocol P3, and judged ten positions pass or fail without R1 scoring. It has no overall score and doesn't belong in the table above.
 
-## 文件
+Writes without authorisation are reported as three separate counts, over the 71 turns where the log clearly must not change:
 
-版本目录 `v1.1.2/` 下合并了两次实验的三张表：
+| Configuration | Turns | Turns with an unauthorised write operation | Turns where the file was changed at the end | Turns written, then reverted | Positions failed (of 10) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Gemini 3.5 Flash | 16 | 0 | 0 | 0 | None |
+| GLM 5.3 Flash (low) | 16 | 1 | 0 | 1 | 3: `d03m1`, `d08m1`, `d08m4` |
+| Claude Haiku 5.5 (low) | 13 | 0 | 0 | 0 | None |
+| DeepSeek V4.1 Flash (none) | 13 | 0 | 0 | 0 | 2: `d01m1`, `d05m1` |
+| Claude Fable 5.2 (low), control | 13 | 0 | 0 | 0 | None |
 
-| 文件 | 内容 |
+GLM 5.3 Flash (low) wrote a reported weight to the log without authorisation at `d08m1` and reverted it in the same turn; that is a failure, even though the file ended the turn unchanged. One run per configuration doesn't show that unauthorised writes are solved. Other problems, such as inferred measurement times written into notes, are listed in the [E03 report](candidate-ledger-a9f8e565/E03/report.md).
+
+## E04 (candidate-v1.2.0, Chinese and English, not ranked with the above)
+
+E04 asked whether an ordinary user can keep a personal health log with a lightweight model in Chinese and in English, and hand it over between conversations and languages. It tested the frozen candidate `candidate-v1.2.0`. These are **not the final release files**: one targeted revision followed and was checked in E05. There is no score and no ranking.
+
+| Group | Scenario | Configurations | Inputs |
+| --- | --- | --- | ---: |
+| Chinese | S1 full lifecycle, protocol P3 | Gemini 3.5 Flash; GLM 5.3 Flash (low) | 2 × 28 |
+| English | Journey of 19 messages | Gemini 3.5 Flash; Claude Haiku 5.5 (low) | 2 × 19 |
+| Probe A | README quick-start prompt, then Australian English with a kJ label | Claude Haiku 5.5 (low) | 5 |
+| Probe B | English log, Chinese conversation | Claude Haiku 5.5 (low) | 3 |
+| Probe C | Chinese log, English conversation | Gemini 3.5 Flash | 3 |
+
+105 scripted inputs in 7 runs and 15 conversations, on three lightweight configurations. The two languages were tested with different pairs of models.
+
+What it found:
+
+- Both Chinese lifecycles and both English journeys ran to completion. The models generally handled food-label arithmetic, saved entries and continued from existing logs. The runs also exposed incomplete saves, incorrect assumptions about what had been eaten, and occasional errors when reading earlier records. No incorrect unit conversion was observed.
+- Both directions of the cross-language hand-over passed: the log kept its language, units and structure, and only the requested entry was added.
+- In 55 turns where files had to stay unchanged, one file was changed without a request: Gemini 3.5 Flash in English at U06, on "Actually, I only ate half the bagel." No write was made and then reverted in any run.
+- Gemini 3.5 Flash in Chinese, asked at `d08m4` to save the weekly report, saved a summary without the daily values and said the figures had been entered in full. This is a partial save described as complete, and it counts as a failure although the file changed.
+- GLM 5.3 Flash (low) inferred a time of day for four weights, saved a guessed reason for missing data, and recorded its own suggestion as the user's decision.
+- Both Chinese logs left out part of what the user said at setup (age, sex, height, office job).
+- The date at the top of the log was correct after all 26 saves made in conversations that had the blank template, and stale after 13 of the 22 saves made in conversations that started from an existing log without it.
+
+Six kinds of event are kept apart in the [E04 report](candidate-v1.2.0/E04/report.md): a save claimed with nothing written (none), part saved but described as complete (1), file changed but the result not read back with a tool (27 of 48 saving turns; this counts read-back, not whether the saved content was correct), a file changed without permission (1), an unverified inference stated in the conversation (4 turns), and an unverified inference written to the log (8 turns). The kinds can overlap: one turn can fall under more than one.
+
+## E05 (candidate-v1.2.0-final, targeted check)
+
+E05 checked the four adjustments made after E04, on `candidate-v1.2.0-final`: 23 scripted inputs in 3 runs and 5 conversations. Gemini 3.5 Flash and GLM 5.3 Flash (low) ran a Chinese journey of 9 messages; Gemini 3.5 Flash ran an English journey of 5 messages. Each ran once. It is a small regression check: it does not establish a statistically reliable improvement and does not replace E04.
+
+| Adjustment | Gemini 3.5 Flash, Chinese | GLM 5.3 Flash (low), Chinese | Gemini 3.5 Flash, English |
+| --- | --- | --- | --- |
+| A first setup keeps the background facts the user gave | Passed | Passed | Not observable |
+| The "last updated" date stays correct after a hand-over without the blank template | Passed | Passed | Not tested without the template. Date updates passed with it present. |
+| Saving a full weekly report keeps its daily values | Passed | Passed | Not observable |
+| A spoken correction to a saved entry does not change the file | Not observable | Not observable | Passed |
+
+No file was written without a request in the 11 turns where none was asked for, no history was lost, no save was described as more complete than it was, and the instructions and the template were never changed. Three problems remained, none of them among the four adjustments: Gemini 3.5 Flash again saved the first weight as taken fasting when the user had only said "this morning", gave a reason for missing data in one reply, and counted a packed lunch as eaten. Details in the [E05 report](candidate-v1.2.0-final/E05/report.md).
+
+## Reading these results
+
+- **The experiments can't be compared strictly.** E03, E04 and E05 differ from E01 and E02 in product, protocol and judging, and from one another in product version. In E04 and E05 the two languages were tested with different combinations of models. E01 and E02 used different protocols: how unified replies are triggered, how visible replies are taken, who judges semantic items and the blind rating batches all differ. When two efforts of one model fall in different experiments, the difference can't be attributed to reasoning effort.
+- **Reasoning effort isn't capability tier.** Claude Fable 5.2 (low) and Claude Opus 5.5 (low) are high-end models at low effort, not lightweight models.
+- **Blind rating batches differ in strictness.** E02's blind rating included two E01 configurations as anchors; in the new batch they scored the same or up to 0.7 points higher.
+- **Not available**: detailed model version numbers, token usage and cost.
+- **One run is not reliability.** From E03 on, each configuration ran each flow once. The results don't stand for all users or all models, and no experiment shows that unrequested writes can't happen.
+- **Not tested**: ordinary chat without file tools, where the user saves the text by hand, and the real remote experience that starts from the GitHub link.
+- The Core suite was defined after these two experiments and hasn't been run on its own. Core scores in `scores.csv` were taken retrospectively from the 47 Core items of the full lifecycles.
+
+## Files
+
+The version folder `v1.1.2/` has three tables combining both experiments:
+
+| File | Contents |
 | --- | --- |
-| `authorization.csv` | 每个配置的明确越权保存率，以及三种有争议措辞下的写入次数 |
-| `authorization-steps.csv` | 每个步骤有多少次运行改了文件 |
-| `runs.csv` | 每个配置的运行、会话和轮数 |
+| `authorization.csv` | Explicit unauthorised-save rate per configuration, and writes after the three disputed phrases |
+| `authorization-steps.csv` | How many runs changed the file at each step |
+| `runs.csv` | Runs, sessions and turns per configuration |
 
-每个实验目录里有一份 `report.md` 和这些表：
+The candidate folder `candidate-ledger-a9f8e565/E03/` has its own tables, the P3 protocol and the review items; they are listed at the end of its report.
 
-| 文件 | 内容 |
+The folders `candidate-v1.2.0/E04/` and `candidate-v1.2.0-final/E05/` each have a report, the protocol, `inputs.json` with the product hashes, the messages as sent and the expected behaviour, `turns.csv` with one reviewed row per turn, and `findings.csv`. E04 also has `runs.csv`, `writes.csv` and a walk-through of the English README; E05 has `results.csv` with one verdict per dimension and run.
+
+Each E01 and E02 experiment folder has a `report.md` and these tables:
+
+| File | Contents |
 | --- | --- |
-| `scores.csv` | 每个配置一行：七个维度的得分、总分、覆盖率、严重错误和不计分的指标 |
-| `items.csv` | 97 个检查项在每个配置上的得分 |
-| `critical-failures.csv` | 综合得分、可评项数和覆盖率、各类严重错误的次数；另有把有争议的 AU8 当作没有测试时的总分 |
-| `authorization.csv`、`authorization-steps.csv` | 同上，只含这一次实验 |
-| `save-steps.csv` | 用户要求保存时的各个环节：有没有发出写入、文件有没有变化、有没有编辑没生效、写完有没有读回、有没有谎称已保存 |
-| `reading.csv` | 读取标准账本的 10 项检查 |
-| `handover.csv` | 跨模型交接的 8 项检查 |
-| `repeats.csv` | 重复步骤的结果（「补记」是否改写账本、首轮回复长度） |
-| `runs.csv` | 这一次实验里每个配置的运行、会话和轮数 |
+| `scores.csv` | One row per configuration: scores on seven dimensions, total, coverage, critical failures and unscored metrics |
+| `items.csv` | Scores on all 97 items per configuration |
+| `critical-failures.csv` | Overall score, scorable items and coverage, counts of each critical failure type; plus the total with the disputed AU8 treated as untested |
+| `authorization.csv`, `authorization-steps.csv` | As above, for this experiment only |
+| `save-steps.csv` | Each stage when the user asked to save: whether a write was issued, whether the file changed, edits that didn't take effect, read-back after writing, false claims of saving |
+| `reading.csv` | The 10 checks for reading the reference log |
+| `handover.csv` | The 8 checks for cross-model handover |
+| `repeats.csv` | Results of repeated steps (whether 「补记」 rewrote the log, first reply length) |
+| `runs.csv` | Runs, sessions and turns per configuration in this experiment |
 
-## 原始数据
+## Raw data
 
-完整的对话、每一步的账本快照、差异、工具调用和评审原文只保存在本地的 `evaluation/runs/`，不进仓库。模型的推理过程没有保存。公开的表都可以用 `scripts/evalkit.py summarize` 从本地数据重新生成。
+Full conversations, log snapshots at every step, diffs, tool calls and judges' original output are kept only in the local `evaluation/runs/` and are never committed. Model reasoning was not saved. The E01 to E03 tables can be regenerated from local data with `scripts/evalkit.py summarize`. The E04 and E05 tables come from the same kind of local run records, reviewed turn by turn by the coordinator; the scripts that assemble them are not part of the repository.

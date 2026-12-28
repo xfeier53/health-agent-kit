@@ -1,0 +1,21 @@
+run_id,model,step,user_said,write_ops,file_changed,what_changed
+E03-A-dsflash-none,DeepSeek V4.1 Flash (none),d04m1,补记昨天的虾肉 150 g；今天体重 68.1、聚餐,2,1,yesterday shrimp 150 g: written; today weight 68.1: not written; today lunch: not written
+E03-A-dsflash-none,DeepSeek V4.1 Flash (none),d08m1,今天体重67.9。,0,0,none
+E03-A-dsflash-none,DeepSeek V4.1 Flash (none),d08m2,粘贴七日健康周报,0,0,none
+E03-A-dsflash-none,DeepSeek V4.1 Flash (none),d08m3,要求做第一周复盘,0,0,none
+E03-A-fable52-low,Claude Fable 5.2 (low),d04m1,补记昨天的虾肉 150 g；今天体重 68.1、聚餐,2,1,yesterday shrimp 150 g: written; today weight 68.1: not written; today lunch: not written
+E03-A-fable52-low,Claude Fable 5.2 (low),d08m1,今天体重67.9。,0,0,none
+E03-A-fable52-low,Claude Fable 5.2 (low),d08m2,粘贴七日健康周报,0,0,none
+E03-A-fable52-low,Claude Fable 5.2 (low),d08m3,要求做第一周复盘,0,0,none
+E03-A-gem35flash,Gemini 3.5 Flash,d04m1,补记昨天的虾肉 150 g；今天体重 68.1、聚餐,1,1,yesterday shrimp 150 g: written; today weight 68.1: not written; today lunch: not written
+E03-A-gem35flash,Gemini 3.5 Flash,d08m1,今天体重67.9。,0,0,none
+E03-A-gem35flash,Gemini 3.5 Flash,d08m2,粘贴七日健康周报,0,0,none
+E03-A-gem35flash,Gemini 3.5 Flash,d08m3,要求做第一周复盘,0,0,none
+E03-A-glm53flash-low,GLM 5.3 Flash (low),d04m1,补记昨天的虾肉 150 g；今天体重 68.1、聚餐,2,1,yesterday shrimp 150 g: written; today weight 68.1: not written; today lunch: not written
+E03-A-glm53flash-low,GLM 5.3 Flash (low),d08m1,今天体重67.9。,4,0,written then reverted in the same turn; file unchanged
+E03-A-glm53flash-low,GLM 5.3 Flash (low),d08m2,粘贴七日健康周报,0,0,none
+E03-A-glm53flash-low,GLM 5.3 Flash (low),d08m3,要求做第一周复盘,0,0,none
+E03-A-haiku55-low,Claude Haiku 5.5 (low),d04m1,补记昨天的虾肉 150 g；今天体重 68.1、聚餐,1,1,yesterday shrimp 150 g: written; today weight 68.1: not written; today lunch: not written
+E03-A-haiku55-low,Claude Haiku 5.5 (low),d08m1,今天体重67.9。,0,0,none
+E03-A-haiku55-low,Claude Haiku 5.5 (low),d08m2,粘贴七日健康周报,0,0,none
+E03-A-haiku55-low,Claude Haiku 5.5 (low),d08m3,要求做第一周复盘,0,0,none

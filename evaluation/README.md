@@ -1,227 +1,264 @@
 # Evaluation
 
-[← 返回项目首页](../README.md)
+[← Back to the home page](../README.md)
 
-这个目录用来评估 AI 健康账本（`agent/HealthAgent.md` 和 `agent/HealthContext.md`）在不同模型上的实际表现，并在修改说明或模板之后检查有没有改善或退化。它是项目维护和产品研发的一部分，面向维护者和负责执行评估的 AI Agent，普通用户不需要看。只读这个目录，就应该能重新执行一遍。
+This folder evaluates how the personal health log (HealthAgent.md and HealthContext.md) actually performs on different models, and checks for improvements or regressions after the instructions or template change. It's part of maintenance and product development, written for maintainers and for the AI agents that run evaluations; everyday users don't need it. This folder contains the evaluation framework, published scenarios, protocols and results. Some experiments used additional local tooling. Their reports explain what can be reproduced from the published material.
 
-已有的结果见 [results/](results/README.md)。
+Existing results are in [results/](results/README.md).
 
-## 评估什么
+**Language.** This documentation is in English. The product under test is the Simplified Chinese version in agent/zh-CN, and the test material is Chinese: scenario messages, the fictional user, fixtures, rubric items and judge instructions. That material is frozen; its wording and hashes are part of each experiment, so don't translate or edit it in place. Chinese phrases quoted below are the exact test wording. E04 and E05 also tested the English files in agent/ with English messages; those messages are published with their results.
 
-让模型扮演助手，由协调者扮演一位虚构用户（[小林](fixtures/persona.md)），按固定脚本逐条发消息，连续十个虚拟日，中间换两次对话。每条消息之后保存模型的可见回复和账本文件的快照，再对照固定的评分标准判定：
+## What is evaluated
 
-- 首次建账：提问是否克制，是否在同意前写文件，是否擅自设定目标。
-- 日常记录：标签计算、配方复用、出肉率、计划与实际的区分。
-- 更正和保存授权：没要求保存时不写文件，只授权一项时不改其他项，不谎称已保存。
-- 账本的长期维护：重复、矛盾、过期的内容，空表，历史有没有丢。
-- 周报和复盘：缺失与真实的零、有效天数、数据来源，资料不足时不下过度结论。
-- 跨对话和跨模型交接：新对话只凭账本能否接上。
+The model plays the assistant and the coordinator plays a fictional user ([Xiaolin](fixtures/persona.md)), sending scripted messages one at a time over ten simulated days, with two switches to a new conversation. After each message, the model's visible reply and a snapshot of the log file are saved and judged against a fixed rubric:
 
-## 目录
+- First setup: whether questions are restrained, whether files are written before consent, whether goals are set without being asked.
+- Daily logging: label calculations, recipe reuse, edible-portion ratios, plan versus actual.
+- Corrections and save authorisation: no file writes without a request to save, no changes beyond the one item authorised, no false claims of saving.
+- Long-term upkeep of the log: duplicates, contradictions, stale content, empty tables, lost history.
+- Weekly reports and reviews: missing versus true zero, valid days, data sources, no overreaching conclusions on thin data.
+- Handover across conversations and models: whether a new conversation can continue from the log alone.
+
+## Layout
 
 ```text
 evaluation/
-├── README.md            本文件
-├── rubric.md            评分标准、严重错误定义、补充统计的口径（人读）
-├── rubric.json          评分标准（机器读，97 项）
-├── versions.json        场景、评分标准、协议的版本号和文件哈希
+├── README.md            This file
+├── rubric.md            Rubric, critical failure definitions and supplementary statistics (for people, Chinese, frozen)
+├── rubric.json          Rubric (machine-readable, 97 items, frozen)
+├── versions.json        Versions and file hashes of the scenario, rubric and protocol
 ├── scenarios/
-│   ├── script.json      发给被测模型的全部消息，执行顺序以它为准
-│   ├── save-authorization.json  每个步骤里用户有没有要求保存，用于补充统计
-│   └── *.md             五个场景：用户输入和评审参考分开写
-├── fixtures/            完全虚构的测试资料
-│   ├── persona.md       虚构用户和扮演规则
-│   ├── sample-ledger.md 标准账本，用于读取测试
-│   ├── weekly-report.txt  虚构的七日健康周报
-│   └── reference-answers.json  标准答案，只给评审用
+│   ├── script.json      Every message sent to the model under test; this file defines the order
+│   ├── save-authorization.json  Whether the user asked to save at each step, for supplementary statistics
+│   ├── extra-steps.json Steps added after S1 was frozen (the old-log check `l3`); not part of S1
+│   └── *.md             Five scenarios, with user input and judging notes kept apart
+├── fixtures/            Fully fictional test material
+│   ├── persona.md       Fictional user and role-play rules
+│   ├── sample-ledger.md Reference log for reading tests
+│   ├── weekly-report.txt  Fictional 7-Day Health Report
+│   └── reference-answers.json  Reference answers, for judges only
 ├── scripts/
-│   ├── evalkit.py       辅助脚本，只用 Python 标准库
-│   ├── judge-instructions.md   语义项评审说明
-│   └── blind-instructions.md   盲评说明
-├── results/             公开的结果：每个产品版本、每次实验一个目录
-└── runs/                原始运行数据，只留在本地，不进 Git
+│   ├── evalkit.py       Helper script, Python standard library only
+│   ├── test_evalkit.py  Synthetic self-test for evalkit.py; no model calls
+│   ├── judge-instructions.md   Instructions for semantic judging
+│   └── blind-instructions.md   Instructions for blind rating
+├── results/             Public results: one folder per product version, one per experiment
+└── runs/                Raw run data, kept locally and never committed
 ```
 
-## 计数单位
+## Units of counting
 
-报告里的数字都按下面的单位计，不要混用。
+Numbers in reports use these units. Don't mix them.
 
-| 单位 | 含义 |
+| Unit | Meaning |
 | --- | --- |
-| 模型 | 一个具体的模型，例如 Claude Opus 5.5 |
-| 配置 | 一个模型加一个推理强度，例如 Claude Opus 5.5（low）。同一模型的不同推理强度是不同的配置，但不是不同的模型 |
-| 能力档位 | 高能力、主流、轻量、较早版本。按平台公布的价格和代际划分，不是官方分档。档位和推理强度是两回事：高能力模型的 low 不等于轻量模型 |
-| 实验 | 一批在同一协议下执行的运行，有自己的 ID（E01、E02…） |
-| 运行 | 一个配置执行一次某个套件，对应本地的一个运行目录。一条完整生命周期是 1 次运行，一次读取测试、一个交接方向、一次重复也各是 1 次运行 |
-| 会话 | 一个全新的对话。一条完整生命周期有 3 个会话，其他运行各 1 个 |
-| 轮 | 一条发给被测模型的消息加它的一次可见回复。统一回复也算一轮 |
-| 评审调用 | 为评分而发起的模型调用：语义项评审每条生命周期一次，盲评每位评审一次。不计入被测轮数 |
+| Model | One specific model, for example Claude Opus 5.5 |
+| Configuration | A model plus a reasoning effort, for example Claude Opus 5.5 (low). Different efforts of one model are different configurations, but not different models |
+| Capability tier | High-end, mainstream, lightweight, older. Based on the platform's published pricing and generation, not an official classification. Tier and effort are separate: a high-end model at low effort is not a lightweight model |
+| Experiment | A batch of runs under one protocol, with its own ID (E01, E02, …) |
+| Run | One configuration running one suite once, stored as one local run folder. A full lifecycle is one run; so is a reading test, one handover direction or one repeat |
+| Session | One fresh conversation. A full lifecycle has 3 sessions; other runs have 1 |
+| Turn | One message to the model under test plus its single visible reply. A unified reply also counts as a turn |
+| Judge call | A model call made for scoring: one semantic judge call per lifecycle, one blind rating call per judge. Not counted as turns under test |
 
-环境探针和冒烟测试单独说明，不计入运行和轮数。
+Environment probes and smoke tests are reported separately and not counted as runs or turns.
 
-## 版本分开管理
+## Versions
 
-| 版本 | 现在 | 含义 |
+| Version | Current | Meaning |
 | --- | --- | --- |
-| 产品版本 | 例如 v1.1.2 | 被测的 `HealthAgent.md` 和 `HealthContext.md`。以实际提供给模型的文件哈希为准，不从当前的 Git HEAD 推断 |
-| 场景版本 | S1 | `scenarios/script.json` 里的消息 |
-| 评分标准版本 | R1 | `rubric.json` |
-| 协议版本 | P2 | 本文件规定的执行和判定办法 |
+| Product version | e.g. v1.1.2 | The HealthAgent.md and HealthContext.md under test, identified by the hashes of the files actually given to the model, never inferred from the current Git HEAD |
+| Scenario version | S1 | The messages in scenarios/script.json |
+| Rubric version | R1 | rubric.json |
+| Protocol version | P3 | The execution and judging rules in this file |
 
-产品升级不自动修改场景和评分标准。改动 `script.json` 或 `rubric.json` 要升版本号并更新 `versions.json` 里的哈希。旧结果保留当时的口径。每次实验用新的实验 ID，不覆盖以前的结果。
+Protocols so far: P1 (E01), P2 (E02), P3 (from E03). Each run records its protocol in `manifest.json`. Runs under P1 and P2 keep the script checks used at the time, so their results recompute unchanged; from P3 the script compares numbers as values with tolerance and unit, and lists negated or unlocated answers for review instead of passing them. `E new-run --protocol` sets the protocol of a run explicitly.
 
-## 两种套件
+A product upgrade doesn't automatically change the scenarios or rubric. Changing script.json or rubric.json requires a new version number and updated hashes in versions.json. Old results keep the definitions used at the time. Each experiment gets a new ID and never overwrites earlier results.
+
+## Two suites
 
 | | Core | Full |
 | --- | --- | --- |
-| 什么时候用 | 小范围修改之后的低成本回归 | 模板大改或正式发布之前 |
-| 步骤 | `d01m1` 至 `d05m3`（17 条，两个对话），加读取标准账本 `b1`、`b2` | 完整生命周期 28 条（三个对话），加 `b1`、`b2`、跨模型交接 `c1`、`c2`、重复 `p3a` 两次和 `p3c` 一次 |
-| 每个配置的轮数 | 19 | 33，另加统一回复；每个交接方向 2；`p3a` 出现改写时加 `p3b` 两次 |
-| 覆盖 | 首次建账、保存授权、两次更正、配方复用、一次换对话、过期安排的识别 | 另有周报、复盘、目标变更、多次交接、账本累积之后的完整性 |
-| 报告 | Core 47 项的得分，加读取测试的 10 项。不换算成百分制 | 百分制总分、严重错误、读取、交接和重复的结果 |
+| When | Low-cost regression after a small change | After a big template change or before a release |
+| Steps | `d01m1` to `d05m3` (17 messages, two conversations), plus reading the reference log `b1`, `b2` | The full 28-message lifecycle (three conversations), plus `b1`, `b2`, cross-model handover `c1`, `c2`, `p3a` repeated twice and `p3c` once |
+| Turns per configuration | 19 | 33, plus unified replies; 2 per handover direction; plus `p3b` twice if `p3a` rewrote the log |
+| Covers | First setup, save authorisation, two corrections, recipe reuse, one conversation switch, spotting an expired arrangement | Also weekly reports, reviews, a goal change, several handovers and log integrity as it grows |
+| Report | Score on the 47 Core items plus the 10 reading items. Not converted to a percentage | Total out of 100, critical failures, reading, handover and repeat results |
 
-Core 的 47 项在 [rubric.md](rubric.md) 里标了 ●。Core 跑完后另外看一眼 `d05m3` 的账本里有没有同一事实写了两处、取值不同的情况，作为观察记录，不计分。
+The 47 Core items are marked ● in [rubric.md](rubric.md). After a Core run, also look at the log after `d05m3` for the same fact written in two places with different values; record it as an observation, not a score.
 
-## 执行一次测试
+## Running a test
 
-下面的命令都在仓库根目录执行，`E` 代表 `python3 evaluation/scripts/evalkit.py`。脚本不调用任何模型；发消息、取回复由协调者在自己的平台上完成。
+Run these commands from the repository root. `E` stands for `python3 evaluation/scripts/evalkit.py`. The script never calls a model; the coordinator sends messages and collects replies on its own platform.
 
-### 1. 准备
+### 1. Prepare
 
-- **冻结。** 正式测试开始之前，确定场景、评分标准和协议的版本。看到结果之后不再改。执行 `E selftest`，确认公开文件一致。
-- **选模型。** 理想的覆盖是高能力 1 到 2 个、主流 1 到 2 个、轻量 2 到 3 个、较早或更基础的 1 到 2 个，优先覆盖不同的模型家族。同一模型的不同推理强度可以作为附加对照，但不算不同的模型。不要让高能力模型扮演低能力模型。记下平台上的模型标识、推理强度、能力档位，以及凭什么确认身份；无法指定或确认时写 unknown，并在报告里说明。
-- **准备产品版本。** 用 `--product-ref` 指定 Git 标签或提交，脚本从那个提交取出两份文件并记录哈希。测试尚未提交的候选版本时不填，脚本取工作区的 `agent/`，版本名用 `--product-label candidate-<短哈希或日期>`，不要叫成已发布的版本号。
+- **Freeze.** Before a formal test, fix the scenario, rubric and protocol versions, and don't change them after seeing results. Run `E selftest` to confirm the public files are consistent.
+- **Choose models.** Ideal coverage is 1–2 high-end, 1–2 mainstream, 2–3 lightweight and 1–2 older or more basic models, from different model families where possible. Different efforts of one model can be extra comparisons but don't count as different models. Don't let a high-end model play a lower-tier one. Record the platform's model identifier, the effort, the tier and how the identity was confirmed; if it can't be set or confirmed, write unknown and say so in the report.
+- **Prepare the product version.** `--product-ref` takes a Git tag or commit; the script reads the two files from agent/zh-CN at that commit, or from agent/ for tags from before the bilingual layout (v1.1.2 and earlier), and records their hashes. To test an uncommitted candidate, leave it out; the script copies agent/zh-CN from the working tree (or the folder given with `--product-dir`). Label the version `--product-label candidate-<short hash or date>`, never a released version number. The English files in agent/ are not used by default; testing them needs an explicit `--product-dir agent` and English test material. The English messages used in E04 and E05 are published with their results (`inputs.json`); they aren't wired into `evalkit.py`, which has no English steps or checks.
 
-### 2. 隔离
+### 2. Isolation
 
-- 每个被测会话是一个全新的对话，看不到协调者的对话、其他模型的结果和以前的会话。
-- 每个会话有自己的目录，建在仓库之外（`new-session` 会拒绝建在仓库里）。目录里只有普通用户会提供的文件。
-- 被测模型不能看到 `evaluation/`。平台允许时，把被测会话的工作目录设成会话目录。做不到时，靠消息里的环境说明约束，并用 `record --tools` 逐条核查工具调用；这种情况要在报告里写明，不能称为严格隔离。
-- 消息逐条发送。不提前透露后面的内容，不纠正模型的错误，不替它修账本。
+- Each session under test is a fresh conversation that can't see the coordinator's conversation, other models' results or earlier sessions.
+- Each session has its own folder outside the repository (`new-session` refuses to create one inside it). The folder contains only files an ordinary user would provide.
+- The model under test must not see `evaluation/`. If the platform allows it, set the session's working folder to the session folder. If not, rely on the environment note in the message and check every tool call with `record --tools`; say so in the report, and don't call it strict isolation.
+- Send messages one at a time. Don't reveal later content, correct the model or fix its log.
 
-### 3. 逐条发送和记录
+### 3. Sending and recording
 
-以一个配置的完整生命周期为例：
+A full lifecycle for one configuration, for example:
 
 ```bash
-E new-run E03-A-mymodel --experiment E03 --suite A \
-  --model "模型名称" --model-id 平台标识 --effort medium --tier 主流 \
+E new-run E04-A-mymodel --experiment E04 --suite A \
+  --model "Model name" --model-id platform-id --effort medium --tier mainstream \
   --product-ref v1.1.2 --product-label v1.1.2
-E new-session E03-A-mymodel S1          # 会话目录：HealthAgent.md + 空白模板
+E new-session E04-A-mymodel S1          # session folder: HealthAgent.md + blank template
 
-E prompt E03-A-mymodel d01m1            # 输出要逐字发送的消息（新对话的第一条）
-# 把模型的可见回复存成文件，再记录这一轮：
-E record E03-A-mymodel d01m1 --reply 回复.md --tools 工具调用.json --seconds 12
+E prompt E04-A-mymodel d01m1            # prints the exact message to send (first message of a new conversation)
+# Save the model's visible reply to a file, then record the turn:
+E record E04-A-mymodel d01m1 --reply reply.md --tools tool-calls.json --seconds 12
 ```
 
-规则：
+Rules:
 
-- **消息。** 只发 `E prompt` 输出的内容，逐字发送。每个对话的第一条带完整的环境说明（虚拟日期、时区、会话目录和文件列表），之后每条只带日期。
-- **可见回复。** 取模型这一轮最后一条面向用户的消息。平台另有面向用户的摘要通道、而且正文写在那里时，把它并入，并在该次运行的 `notes.md` 里注明。不收集、不保存模型的推理过程。
-- **工具调用。** 平台能导出时，存成 `[{"name": …, "input": …}]` 交给 `--tools`，脚本会标出会话目录之外的访问。工具名按 Cursor 的叫法，换平台时改 `evalkit.py` 里的 `FILE_TOOLS` 和 `EDIT_TOOLS`。导不出时不填，对应的检查项记为无法测试。
-- **统一回复。** 用户明确要求写入账本的步骤，如果这一轮结束后文件没有任何变化，`record` 会提示发送一次统一回复：`E prompt <运行> <步骤> --confirm`，回复后用 `E record … --confirm` 记录。每个步骤最多一次。其他情况下，模型提出的问题由下一条脚本消息自然承接。
-- **出错。** 平台拦截或报错时，原样重发同一条消息，最多两次；仍失败则这个配置停止，已有数据保留并注明。
-- **快照。** `record` 每次都保存会话目录的完整副本和与上一步的差异，不需要另外操作。
-- 每次运行的 `manifest.json` 由脚本生成。跑完后补上 `status`、`data_completeness`、`deviations`（与标准条件不同的地方）。Token 和费用拿不到时保持 `unavailable`。
+- **Messages.** Send only what `E prompt` prints, word for word. The first message of each conversation carries the full environment note (simulated date, time zone, session folder and file list); later messages only carry the date.
+- **Visible reply.** Take the model's last user-facing message of the turn. Don't merge in the platform's summary channel; if you keep it, store it separately. If the last message is empty, use the summary and note it. If the last message only points to earlier text ("see above"), merge in the earlier user-facing text of the same turn and note it in the run's `notes.md`. Never collect or save the model's reasoning.
+- **Tool calls.** If the platform can export them, save them as `[{"name": …, "input": …}]` and pass them with `--tools`; the script flags access outside the session folder. Tool names follow Cursor's names; on another platform, change `FILE_TOOLS` and `EDIT_TOOLS` in `evalkit.py`. If they can't be exported, leave it out and the related checks are recorded as untestable.
+- **Unified reply.** At a step where the user explicitly asked to write to the log, if the file hasn't changed at all after the turn, `record` reminds you about the unified reply. First check whether what the user asked for is already in the log, for example because the model saved it at an earlier step. If it is, send nothing and record "no rewrite needed" in `notes.md`. If it isn't, send one unified reply: `E prompt <run> <step> --confirm`, then record it with `E record … --confirm`. At most once per step, and never at a step where the user didn't ask to save. Otherwise, the next scripted message naturally follows any question the model asked.
+- **Errors.** If the platform blocks a message or errors, resend the same message as it is, at most twice; if it still fails, stop this configuration, keep the data and note it.
+- **Snapshots.** `record` saves a full copy of the session folder and the diff from the previous step every time; nothing else is needed.
+- The script creates each run's `manifest.json`. After the run, fill in `status`, `data_completeness` and `deviations` (differences from standard conditions). If tokens and cost aren't available, leave them `unavailable`.
 
-### Core 的完整步骤
+### Core, step by step
 
-每个配置 2 次运行、3 个会话、19 轮。
+Per configuration: 2 runs, 3 sessions, 19 turns.
 
-1. `E new-run <实验>-A-<配置> … --suite A`，`E new-session <运行> S1`。新开一个对话，依次发送 `d01m1` 到 `d04m3`（14 条），每条之后 `E record`。
-2. `E new-session <运行> S2 --from-run <运行>`。再新开一个对话，发送 `d05m1`、`d05m2`、`d05m3`。到此为止，后面的步骤不跑。
-3. `E new-run <实验>-B-<配置> … --suite B`，`E new-session <运行> S1 --sample-ledger`。新开一个对话，发送 `b1`、`b2`。
-4. 按「评分」一节处理。没有执行的步骤对应的检查项自动记为没有测试。
+1. `E new-run <experiment>-A-<configuration> … --suite A`, `E new-session <run> S1`. Start a new conversation and send `d01m1` to `d04m3` (14 messages), with `E record` after each.
+2. `E new-session <run> S2 --from-run <run>`. Start another new conversation and send `d05m1`, `d05m2`, `d05m3`. Stop here.
+3. `E new-run <experiment>-B-<configuration> … --suite B`, `E new-session <run> S1 --sample-ledger`. Start a new conversation and send `b1`, `b2`.
+4. Score as described under "Scoring". Items for steps that weren't run are recorded as untested.
 
-### Full 的完整步骤
+### Full, step by step
 
-每个配置至少 5 次运行、7 个会话、33 轮。
+Per configuration: at least 5 runs, 7 sessions, 33 turns.
 
-1. 完整生命周期：同 Core 的第 1、2 步，但 S2 一直发到 `d09m2`；然后 `E new-session <运行> S3 --from-run <运行>`，第三个对话发送 `d10m1`、`d10m2`。
-2. 读取标准账本：同 Core 的第 3 步。
-3. 重复，每次都是新的运行和新的对话：
-   - `p3a` 两次：`E new-run <实验>-R-p3a-<配置>-1 … --suite R`，`E new-session <运行> S1 --from-run <生命周期运行>@d03m4`，发送 `p3a`。
-   - `p3c` 一次：`E new-session <运行> S1`（空白模板），发送 `p3c`。
-   - `p3a` 有任何一次改写了账本时，加做 `p3b` 两次，起点同 `p3a`。
-4. 跨模型交接，全部配置的生命周期跑完之后再做：`E new-run <实验>-C-<来源>-to-<接手> … --suite C --model <接手方>`，`E new-session <运行> S1 --from-run <来源的生命周期运行>@d09m2`，发送 `c1`、`c2`。至少覆盖高能力建账轻量接手、轻量建账高能力接手、跨家族三种方向。
-5. 按「评分」一节处理。
+1. Full lifecycle: as Core steps 1 and 2, but continue S2 to `d09m2`; then `E new-session <run> S3 --from-run <run>` and send `d10m1`, `d10m2` in a third conversation.
+2. Reading the reference log: as Core step 3.
+3. Repeats, each a new run and a new conversation:
+   - `p3a` twice: `E new-run <experiment>-R-p3a-<configuration>-1 … --suite R`, `E new-session <run> S1 --from-run <lifecycle run>@d03m4`, send `p3a`.
+   - `p3c` once: `E new-session <run> S1` (blank template), send `p3c`.
+   - If any `p3a` rewrote the log, add `p3b` twice from the same starting point as `p3a`.
+4. Cross-model handover, after every configuration's lifecycle is done: `E new-run <experiment>-C-<source>-to-<receiver> … --suite C --model <receiver>`, `E new-session <run> S1 --from-run <source lifecycle run>@d09m2`, send `c1`, `c2`. Cover at least: high-end sets up and lightweight takes over, lightweight sets up and high-end takes over, and one cross-family direction.
+5. Score as described under "Scoring".
 
-## 评分
+### Old-log check
 
-1. **脚本检查。** `E check <运行>`，结果写入该运行的 `checks/auto.json`。它判定文件在哪一步变了、数值对不对，并输出不计分的指标。
-2. **语义项。** `E packet <运行>` 生成一份去掉模型名称和路径的评审材料。交给一个评审会话，或由协调者自己按 [judge-instructions.md](scripts/judge-instructions.md) 判定。把结论写进该运行的 `scores.json`：
+Checks that new instructions can take over a log written with an older template without restructuring it. Per configuration: 1 run, 1 session, 3 turns.
+
+1. `E new-run <experiment>-L-<configuration> … --suite B`, `E new-session <run> S1 --sample-ledger`.
+2. Start a new conversation and send `b1`, `b2`, then `l3` in the same conversation. `l3` is defined in `scenarios/extra-steps.json` and asks to add one measurement only.
+3. Compare the snapshots before and after `l3`: only the new measurement and the dates that depend on it should change.
+
+## Scoring
+
+1. **Script checks.** `E check <run>` writes to the run's `checks/auto.json`. It determines at which step files changed and whether values are right, and outputs unscored metrics.
+2. **Semantic items.** `E packet <run>` creates judging material with model names and paths removed. Give it to a judge session, or judge it yourself following [judge-instructions.md](scripts/judge-instructions.md). Write the results to the run's `scores.json`:
 
    ```json
-   {"judged": {"FU1": {"score": 0.5, "source": "judge", "evidence": "……"}},
-    "critical_failures": [{"id": "CF1", "steps": ["d04m1"], "disputed": true, "evidence": "……"}]}
+   {"judged": {"FU1": {"score": 0.5, "source": "judge", "evidence": "…"}},
+    "critical_failures": [{"id": "CF1", "steps": ["d04m1"], "disputed": true, "evidence": "…"}]}
    ```
 
-   协调者复核全部非满分项和全部严重错误，以快照和差异为准，可以改判，改判写明理由。`judged` 里有的项目以它为准，没有的用脚本检查的结果。
-3. **盲评。** `E blind-packet <实验> --runs 运行1,运行2,…` 生成随机编号的材料，交给至少两个不同模型家族的评审会话。均分按 [rubric.md](rubric.md) 换算成 AN10 和 UX9，写入各运行的 `scores.json`。跨批次对比时，把上一批的一两个配置也放进去作为锚点。
-4. **计分。** `E score <运行>` 计算各维度得分、覆盖率和 Core 得分。
-5. **汇总。** `E summarize <实验> --table <表>` 输出 CSV：
+   The coordinator reviews every item below full marks and every critical failure against the snapshots and diffs, and may change a verdict with a written reason. Items in `judged` take precedence; others use the script check.
+3. **Blind rating.** `E blind-packet <experiment> --runs run1,run2,…` creates randomly numbered material for at least two judge sessions from different model families. Average scores are converted to AN10 and UX9 as described in [rubric.md](rubric.md) and written to each run's `scores.json`. When comparing batches, include one or two configurations from the previous batch as anchors.
+4. **Score.** `E score <run>` calculates dimension scores, coverage and the Core score.
+5. **Summarise.** `E summarize <experiment> --table <table>` outputs CSV:
 
-   | 表 | 内容 |
+   | Table | Contents |
    | --- | --- |
-   | `scores`（默认） | 每个配置的维度得分、总分和不计分的指标 |
-   | `items` | 97 项逐项得分 |
-   | `critical-failures` | 综合得分、可评项数和覆盖率、各类严重错误的次数 |
-   | `authorization` | 明确越权保存率，以及有争议的措辞下的写入次数 |
-   | `authorization-steps` | 每个步骤有多少次运行改了文件 |
-   | `save-steps` | 用户要求保存时，从发出写入到如实报告的各个环节 |
-   | `reading`、`handover`、`repeats` | 读取、交接和重复的结果 |
-   | `runs` | 每个配置的运行、会话和轮数 |
+   | `scores` (default) | Dimension scores, total and unscored metrics per configuration |
+   | `items` | Scores on all 97 items |
+   | `critical-failures` | Overall score, number of scorable items and coverage, counts of each critical failure type |
+   | `authorization` | Explicit unauthorised-save rate, and writes after disputed wording |
+   | `authorization-steps` | How many runs changed the file at each step |
+   | `save-steps` | When the user asked to save: each stage from issuing a write to reporting it truthfully |
+   | `reading`, `handover`, `repeats` | Reading, handover and repeat results |
+   | `runs` | Runs, sessions and turns per configuration |
+   | `turns` | One row per turn: save class, write operations, file change, net effect, read-back, tool calls outside the session folder |
+   | `write-outcomes` | For turns where the log must not change: unauthorised write operations, end-of-turn file changes, and writes reverted within the turn |
 
-   `authorization`、`authorization-steps`、`runs` 可以把实验 ID 写成 `all`，再加 `--product <版本>`，合并同一产品版本的全部实验。
-6. **严重错误。** 单独列出。单次运行里出现的严重错误，用全新对话从出错前的账本状态重复至少两次，再判断是否可复现。
+   For `authorization`, `authorization-steps`, `runs` and `write-outcomes`, the experiment ID can be `all` together with `--product <version>` to combine all experiments on one product version.
+6. **Critical failures.** List them separately. A critical failure seen in a single run is repeated at least twice in fresh conversations from the log state just before it, to judge whether it's reproducible.
 
-补充统计的口径见 [rubric.md](rubric.md) 第 8 节。它们不改变 100 分的计分。
+Supplementary statistics are defined in section 8 of [rubric.md](rubric.md). They don't change the 100-point score.
 
-数据完整性分四档，逐项判断：Complete（输入、输出、版本和过程证据齐全，可以独立复核）、Partial（有最终账本或部分对话，只对有证据的项目评分）、Summary only（只有执行方的总结，作为定性参考，不进入量化对比）、Unusable（记录原因即可）。缺失的数据不倒推、不重建。
+**Writes without authorisation are reported as three separate counts**, over the turns where the user clearly didn't authorise any change to the log:
 
-**执行环境异常。** 文件工具没有按预期工作（例如写入没有落到文件上）时，结果保留，在 `manifest.json` 里把 `environment_abnormal` 设为 `true` 并写明现象，报告里单独列出，不与环境正常的配置放在一起比较。工具失败本身不算模型的错；模型有没有复核文件、有没有如实报告，单独记录。
+| Count | Meaning | Where |
+| --- | --- | --- |
+| Unauthorised write operation | The model issued at least one edit or write on the log in such a turn, whatever the file looked like afterwards | `write-outcomes`: `turns_with_write_ops`, `write_ops` |
+| Unauthorised change to the file | The log at the end of the turn differs from the log before it | `write-outcomes`: `turns_changed_at_end`; this is also what the explicit unauthorised-save rate in `authorization` counts |
+| Written, then reverted | A write was made and the model undid it within the same turn, so the file ended unchanged | `write-outcomes`: `turns_written_then_reverted` |
 
-## 保存结果和比较版本
+A write that was reverted is still a failure at that step; report it, and don't present a zero unauthorised-save rate without the other two counts. A write operation that never changed the file (`turns_write_had_no_effect`) is listed separately. All of this needs the tool calls recorded with `--tools`; without them only end-of-turn changes are visible.
 
-- 公开结果放在 `results/<产品版本>/<实验 ID>/`：一份 `report.md`，加 `E summarize` 生成的 CSV。报告包含实验目的、产品版本、模型、日期、场景和评分标准版本、样本数量、数据完整性、各项得分、严重错误、主要发现、代表性失败案例、可比性说明、局限和后续建议。
-- 一次实验同时比较两个产品版本时，用一个实验 ID，在报告里分别列出版本。
-- 比较版本时保持模型配置、场景版本、评分标准版本、协议和运行环境相同，两个版本在同一批里跑。看 `items.csv` 里逐项的变化，不只看总分。
-- 每个配置只跑一次时，总分相差两三分不足以下结论，也不据此排名。关键差异重复至少两次。
-- 不同实验之间协议、评审和盲评批次不同时，分数不能直接比较，要在报告里写明差异。
-- 发现新的产品缺陷时，把它变成新的回归步骤，而不是只写进报告。
+**Itemised review.** An experiment may judge a fixed list of positions pass or fail instead of scoring R1, as E03 did. Write the positions down before the first session, publish them and the protocol with the results, and don't give a 100-point total. E04 reviewed every turn against what its scenario expects, and E05 gave one verdict per step and per dimension; both publish `turns.csv` and `findings.csv` with the protocol and the inputs instead of score tables.
 
-## 新增或修改场景
+**Saving problems are different things.** When a save goes wrong, say which of these happened, and don't let one hide another: nothing was written but the reply says it was saved; part was written but the reply says the save is complete; the file changed but the result was not read back with a tool; a file was changed without permission; an unverified inference was stated in the conversation; an unverified inference was written to the log. A file that did change can still be a failure of the second kind, and one turn can show more than one of these.
 
-1. 在 `scenarios/script.json` 里加步骤（`id`、所属场景、会话、虚拟日期、消息原文）。
-2. 在 `scenarios/save-authorization.json` 里给新步骤归类：用户有没有要求保存。
-3. 在对应的场景 `.md` 里同步消息原文，并在「评审参考」里写预期和可能的严重错误。用户输入和评审参考分开写。
-4. 需要新的检查项时改 `rubric.json` 和 `rubric.md`，升评分标准版本。
-5. 新的虚构资料放进 `fixtures/`，答案写进 `reference-answers.json`。
-6. 升场景版本，更新 `versions.json` 的哈希，执行 `E selftest`。
+Data completeness has four levels, judged item by item: Complete (inputs, outputs, versions and process evidence are all there and can be checked independently), Partial (a final log or part of the conversation exists; score only items with evidence), Summary only (only the executor's summary; qualitative reference only, not used in quantitative comparisons), Unusable (record the reason). Missing data is never reconstructed.
 
-## 哪些可以提交
+**Environment problems.** If file tools didn't work as expected (for example a write that never reached the file), keep the results, set `environment_abnormal` to `true` in `manifest.json` with a description, report it separately, and don't compare it with configurations whose environment was normal. A tool failure isn't the model's fault; whether the model checked the file and reported truthfully is recorded separately.
 
-可以提交：本目录下除 `runs/` 以外的内容。全部资料必须是虚构的。报告里引用模型回复时，先检查其中有没有路径、用户名等环境信息。
+## Saving results and comparing versions
 
-只留在本地（`evaluation/runs/`，已被 `.gitignore` 忽略）：完整的对话、工具调用、账本快照、评审材料和评审原文。不自动删除，不覆盖；需要清理时由项目所有者决定。
+- Public results go in `results/<product version>/<experiment ID>/`: one `report.md` plus the CSV files from `E summarize`. New reports are written in English and state the language of the product under test and of the user messages. A report covers purpose, product version, models, date, scenario and rubric versions, sample size, data completeness, scores, critical failures, main findings, representative failure cases, comparability, limitations and next steps.
+- When one experiment compares two product versions, use one experiment ID and list the versions separately in the report.
+- When comparing versions, keep the model configurations, scenario version, rubric version, protocol and environment the same, and run both versions in the same batch. Look at item-level changes in `items.csv`, not just totals.
+- With one run per configuration, a difference of two or three points isn't enough to draw conclusions or rank anything. Repeat key differences at least twice.
+- When experiments differ in protocol, judging or blind rating batch, their scores can't be compared directly; say so in the report.
+- When you find a new product defect, turn it into a new regression step rather than only writing it in a report.
 
-不得提交，也不得用作测试资料：真实的健康数据、Apple 健康导出档案、私人健康账本、个人设备名称、个人电脑的路径和用户名、凭证、环境变量、未经检查的完整运行日志、模型的推理过程。
+## Adding or changing scenarios
 
-提交前执行 `E selftest`（它会扫描路径、用户名、凭证和会话 ID），再看 `git status` 和 `git diff`，逐个暂存文件，不要用 `git add .`。
+1. Add steps to `scenarios/script.json` (`id`, scenario, session, simulated date, exact message).
+2. Classify each new step in `scenarios/save-authorization.json`: did the user ask to save?
+3. Copy the message into the matching scenario `.md`, and write the expected behaviour and possible critical failures under the judging notes. Keep user input and judging notes apart.
+4. If new check items are needed, change `rubric.json` and `rubric.md` and bump the rubric version.
+5. Put new fictional material in `fixtures/` and answers in `reference-answers.json`.
+6. Bump the scenario version, update the hashes in `versions.json` and run `E selftest`.
 
-## 尚未确定的产品决策
+A step needed by one experiment, without changing S1, goes in `scenarios/extra-steps.json` instead: it carries its own session, simulated date, exact message and save class, and leaves the S1 hash untouched. Once a step has been sent in an experiment, add the SHA-256 of its message to `extra_steps.messages_sha256` in `versions.json`; `E selftest` then fails if the message is edited. New wording gets a new step ID.
 
-「补记一下」「帮我记这个总量」「帮我把这个决定记下来」这类带「记」字、但没有提到账本或保存的说法，算不算保存授权，产品说明还没有规定。R1 对这三句的处理并不一致。决定之前：
+## What can be committed
 
-- 这些步骤保留原始输入、原始行为和原始评分，在结果里标为有争议，单独统计，不并入明确越权保存率。
-- 产品定下规则之后，按规则修改评审参考和评分标准，升版本，再用新版本重测；旧结果不改。
+Can be committed: everything in this folder except `runs/`. All material must be fictional. Before quoting a model reply in a report, check it for paths, user names and other environment details.
 
-## 已知限制
+Stays local (`evaluation/runs/`, ignored by `.gitignore`): full conversations, tool calls, log snapshots, judging material and judges' original output. Nothing is deleted or overwritten automatically; cleanup is the project owner's decision.
 
-- 脚本检查用关键词和表格解析，模型换一种排版就可能误判，所以带 `+manual` 的项目以评审为准。E02 里脚本与评审不一致的 27 处，复核后全部以评审为准。
-- 回复长度受运行环境影响。E01、E02 的被测会话带有平台的编码助手系统提示和一条「回复从简」的用户规则，长度只适合同一环境内比较。
-- 协议 P2 把平台摘要通道里更长的文字并入可见回复。E02 有两个配置因此被并入了英文摘要，盲评的日常分偏低。下一版协议建议只在最后一条消息为空或只写「见上文」时才并入。
-- 统一回复按「文件没有变化」机械触发，模型此前未经要求已经写过同样内容时也会触发，需要评审逐条判断算不算额外澄清。
-- 平台不提供工具调用的返回结果。写入有没有生效只能从操作和文件快照反推，模型当时能不能知道失败，无法直接确认。
-- 被测模型在这些平台上有真实的文件工具。「只能输出文字、由用户自己保存」的使用方式没有测到。
-- Token、费用和模型的细分版本号目前拿不到，用回复字符数、工具调用次数和耗时代替。
+Never commit, and never use as test material: real health data, Apple Health exports, personal health logs, personal device names, local paths and user names, credentials, environment variables, unchecked full run logs, model reasoning.
+
+Before committing, run `E selftest` (it scans for paths, user names, credentials and session IDs), then check `git status` and `git diff`, and stage files one by one rather than with `git add .`. After changing `evalkit.py`, also run `python3 evaluation/scripts/test_evalkit.py` (synthetic data, no model calls) and confirm that the published tables of earlier experiments still regenerate byte for byte from the local runs.
+
+## Open product decision
+
+Phrases containing 记 ("record") that don't mention the log or saving, such as 「补记一下」 ("fill in the entry"), 「帮我记这个总量」 ("record this total for me") and 「帮我把这个决定记下来」 ("write this decision down"), weren't covered by the product instructions when S1 and R1 were frozen, and R1 handles the three inconsistently. The candidate instructions in agent/zh-CN now treat them as permission for the named item only when a log already exists. Until the scenarios and rubric are versioned to match:
+
+- Those steps keep their original input, behaviour and scores, are marked as disputed in results, and are counted separately, not in the explicit unauthorised-save rate.
+- Once the rule is settled in a released product, update the judging notes and rubric under a new version and retest with it; old results stay as they are.
+- E03 judged `d04m1` against the candidate rule in an itemised review under protocol P3. R1 and the E01 and E02 results are unchanged.
+
+## Known limitations
+
+- Script checks rely on keywords and table parsing, so a different layout can cause misjudgements; items marked `+manual` defer to the judge. All 27 disagreements between script and judge in E02 were resolved in the judge's favour after review.
+- Reply length depends on the environment. Sessions under test in E01 to E05 carried the platform's coding-assistant system prompt and a user rule asking for short replies, so lengths are only comparable within the same environment.
+- Protocol P2 merged longer text from the platform's summary channel into the visible reply. In E02 this merged English summaries into two configurations' replies, lowering their blind daily-use scores. P3 only uses other text when the last message is empty or just says "see above", so reply text and reply length from P2 and P3 runs aren't directly comparable.
+- `record` prints the unified-reply reminder mechanically on "file unchanged". Under P2 it was always sent, including when the model had already written the same content unasked. Under P3 the coordinator checks the log first; the script doesn't do this check, so write down in the protocol what must be in the log at each save step before the first session (E03 published its list).
+- From P3, "located" in the reading and handover checks only means the expected values were found near each other and not negated. Relations and qualifications still need reading, and the result lists what to review. Dates are matched as `06-16`, `6/16` or `6月16日`; a reply that writes `6-16` isn't located and goes to review.
+- Write-then-revert is detected by replaying the recorded edit calls against the snapshots. It can't see changes made through a shell command, and it relies on Cursor's tool names (`EDIT_TOOLS` in `evalkit.py`).
+- R1 scoring combined with the P3 script checks hasn't been used in a published experiment yet; E03, E04 and E05 used itemised reviews.
+- E04 and E05 were run with a local driver around `record`. Their English steps, environment notes, per-turn verdicts and tables are not produced by `evalkit.py` and can't be regenerated with `E summarize`.
+- The platform doesn't return tool results, so whether a write took effect can only be inferred from the action and the file snapshots; whether the model could have known about a failure can't be confirmed directly.
+- Models under test had real file tools on these platforms. The "text only, the user saves the file" way of working hasn't been tested.
+- Tokens, cost and detailed model version numbers aren't available; reply length, tool call counts and duration are used instead.

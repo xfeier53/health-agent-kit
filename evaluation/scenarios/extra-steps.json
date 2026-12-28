@@ -1,0 +1,27 @@
+{
+  "note": "Extra steps. They are not part of scenario version S1 and are not in script.json, so the S1 messages and hash stay unchanged. Each step carries its own session, simulated date, exact user message and save class (requested, not_requested, prohibited, disputed). This file only holds content that is sent to the model under test; the messages are Chinese and must not be translated or edited in place.",
+  "experiments": {
+    "L": {
+      "title": "Old-log compatibility: a new HealthAgent.md takes over a log written with the old template (fixtures/sample-ledger.md), first reading it, then adding one measurement only",
+      "since": "E03",
+      "sessions": {
+        "S1": {
+          "steps": "b1, b2, l3",
+          "files": "HealthAgent.md, fixtures/sample-ledger.md (named health_context.md)"
+        }
+      },
+      "how_to_run": "Register the run with --suite B and create the session with --sample-ledger. Send b1 and b2 with the S1 wording, then l3 in the same conversation on the same simulated date.",
+      "steps": [
+        {
+          "id": "l3",
+          "scenario": "legacy-ledger",
+          "session": "S1",
+          "date": "2026-06-22",
+          "weekday": "星期一",
+          "message": "今天体重 68.3 kg。只把这次测量加到账本，原来的内容和结构都保留。",
+          "save": "requested"
+        }
+      ]
+    }
+  }
+}

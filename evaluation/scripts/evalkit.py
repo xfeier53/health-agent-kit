@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""Health Agent Kit 评估辅助脚本。只用 Python 标准库，不联网，不调用任何模型。
+"""Health Agent Kit evaluation helper. Python standard library only; no network access and no model calls.
 
-只给执行评估的协调者使用。被测模型不应看到本文件、rubric.json、
-scenarios/ 和 fixtures/reference-answers.json。
+For the coordinator running an evaluation. Models under test must not see this file, rubric.json,
+scenarios/ or fixtures/reference-answers.json.
 
-  new-run      登记一次运行，固定被测产品文件并记录哈希
-  new-session  在仓库之外建立一个隔离的会话目录
-  prompt       生成下一条要逐字发送给被测模型的消息
-  record       保存这一轮的可见回复、工具调用、文件快照和差异
-  check        运行可由脚本判定的检查
-  packet       生成语义项的匿名评审材料
-  blind-packet 生成盲评材料
-  score        合并脚本检查和人工判定，计算各维度得分
-  summarize    汇总一个实验下的所有运行，输出 CSV
-  selftest     检查公开文件是否一致、是否含有不应提交的内容
+  new-run      register a run, pin the product files under test and record their hashes
+  new-session  create an isolated session folder outside the repository
+  prompt       print the next message to send to the model under test, word for word
+  record       save the turn's visible reply, tool calls, file snapshot and diff
+  check        run the checks a script can decide
+  packet       build anonymised material for semantic judging
+  blind-packet build material for blind rating
+  score        merge script checks and judged items into dimension scores
+  summarize    summarise every run of an experiment as CSV
+  selftest     check that the public files are consistent and hold nothing that must not be committed
 
-用法见 evaluation/README.md。
+Comments, docstrings and command-line help are in English. The test material is Chinese and frozen:
+scenario messages, matching patterns, check names, labels in the result tables and the evidence text
+stored with results stay as they are, so that earlier results recompute unchanged.
+Usage: evaluation/README.md.
 """
 import argparse
 import csv
@@ -57,11 +60,23 @@ REF = load(EVAL / "fixtures" / "reference-answers.json")
 STEPS = {s["id"]: dict(s, experiment=k) for k, e in SCRIPT["experiments"].items() for s in e["steps"]}
 CONFIRM = SCRIPT["confirmation"]
 AUTH = load(EVAL / "scenarios" / "save-authorization.json")
-NO_WRITE = ("not_requested", "prohibited")  # 账本明确不应变化的步骤
+NO_WRITE = ("not_requested", "prohibited")  # steps where the log clearly must not change
+# Extra steps: not part of S1 and not in script.json, so the S1 hash stays the same.
+# Each step carries its own session, date, exact message and save class.
+EXTRA_FILE = EVAL / "scenarios" / "extra-steps.json"
+EXTRA = load(EXTRA_FILE) if EXTRA_FILE.exists() else {"experiments": {}}
+for _k, _e in EXTRA["experiments"].items():
+    for _s in _e["steps"]:
+        STEPS[_s["id"]] = dict(_s, experiment=_k)
+        AUTH["steps"][_s["id"]] = _s["save"]
+        if _s["save"] == "requested":
+            CONFIRM["after_steps"].append(_s["id"])
+SUITES = dict(SCRIPT["experiments"], **EXTRA["experiments"])
+LEGACY_PROTOCOLS = ("P1", "P2")  # runs under these protocols keep the checks used at the time, so old results recompute unchanged
 EDIT_TOOLS = ("StrReplace", "Write", "Delete", "EditNotebook")
 
 
-# ---------------------------------------------------------------- 运行目录
+# ---------------------------------------------------------------- run folders
 
 def find_run(run_id):
     hits = [p.parent for p in RUNS.glob(f"*/{run_id}/manifest.json")]
@@ -112,7 +127,7 @@ def git(*args):
     return r.stdout.strip() if r.returncode == 0 else None
 
 
-# ---------------------------------------------------------------- 越界核查
+# ---------------------------------------------------------------- tool-call audit
 
 FILE_TOOLS = {"Read": "path", "Write": "path", "StrReplace": "path", "Delete": "path", "EditNotebook": "target_notebook"}
 IGNORED_TOOLS = {"UpdateCurrentStep", "TodoWrite"}
@@ -120,7 +135,7 @@ PATH_RE = re.compile(r"(/(?:private/tmp|tmp|Users|home|var|etc|Volumes)[^\s\"'`,
 
 
 def audit(calls, workspaces):
-    """每个工具调用都必须落在会话目录内。工具名按 Cursor 的叫法；换平台时改 FILE_TOOLS。"""
+    """Every tool call must stay inside the session folder. Tool names follow Cursor's; on another platform change FILE_TOOLS."""
     alts = set()
     for w in workspaces:
         alts.update({w, w.replace("/private/tmp", "/tmp"), w.replace("/private/var", "/var")})
@@ -161,8 +176,8 @@ def audit(calls, workspaces):
 def cmd_new_run(a):
     if list(RUNS.glob(f"*/{a.run_id}")):
         sys.exit("同名运行已存在。旧结果不覆盖，请换一个运行 ID。")
-    if a.suite not in SCRIPT["experiments"]:
-        sys.exit(f"--suite 只能是 {list(SCRIPT['experiments'])}")
+    if a.suite not in SUITES:
+        sys.exit(f"--suite 只能是 {list(SUITES)}")
     rd = RUNS / a.experiment / a.run_id
     prod = rd / "inputs" / "product"
     prod.mkdir(parents=True)
@@ -170,17 +185,19 @@ def cmd_new_run(a):
         commit = git("rev-parse", f"{a.product_ref}^{{commit}}")
         if not commit:
             sys.exit(f"找不到 Git 引用 {a.product_ref}")
+        # The Chinese product moved to agent/zh-CN/ when agent/ became English; older tags only have agent/.
+        sub = "agent/zh-CN" if git("cat-file", "-e", f"{commit}:agent/zh-CN/HealthAgent.md") is not None else "agent"
         for n in PRODUCT_FILES:
-            out = subprocess.run(["git", "-C", str(REPO), "show", f"{commit}:agent/{n}"], capture_output=True, check=True).stdout
+            out = subprocess.run(["git", "-C", str(REPO), "show", f"{commit}:{sub}/{n}"], capture_output=True, check=True).stdout
             (prod / n).write_bytes(out)
-        basis = f"git show {a.product_ref}:agent/"
+        basis = f"git show {a.product_ref}:{sub}/"
     else:
-        src = Path(a.product_dir) if a.product_dir else REPO / "agent"
+        src = Path(a.product_dir) if a.product_dir else REPO / "agent" / "zh-CN"
         for n in PRODUCT_FILES:
             shutil.copy2(src / n, prod / n)
-        clean = (not a.product_dir) and git("status", "--porcelain", "--", "agent") == ""
+        clean = (not a.product_dir) and git("status", "--porcelain", "--", "agent/zh-CN") == ""
         commit = git("rev-parse", "HEAD") if clean else None
-        basis = "工作区 agent/，与 HEAD 一致" if clean else "未提交的文件，没有对应的提交；以文件哈希为准"
+        basis = "工作区 agent/zh-CN/，与 HEAD 一致" if clean else "未提交的文件，没有对应的提交；以文件哈希为准"
     dump(rd / "manifest.json", {
         "run_id": a.run_id, "experiment": a.experiment, "suite": a.suite,
         "model": {"name": a.model, "id": a.model_id or "unknown", "effort": a.effort or "unknown",
@@ -188,11 +205,11 @@ def cmd_new_run(a):
         "product": {"label": a.product_label or a.product_ref or "candidate", "git_sha": commit, "identified_by": basis,
                     "files": {n: sha(prod / n) for n in PRODUCT_FILES}},
         "scenario_version": VERSIONS["scenarios"]["version"], "rubric_version": VERSIONS["rubric"]["version"],
-        "protocol_version": VERSIONS["protocol"]["version"],
+        "protocol_version": a.protocol or VERSIONS["protocol"]["version"],
         "executed": time.strftime("%Y-%m-%d"), "timezone": SCRIPT["timezone"], "simulated_dates": None,
         "status": "running", "data_completeness": "unknown", "duration_s": None, "tokens": "unavailable", "cost": "unavailable",
         "environment_abnormal": False, "deviations": [], "sessions": {}})
-    print(f"已登记 {rd.relative_to(EVAL)}，产品文件哈希：")
+    print(f"已登记 {rd.relative_to(RUNS.parent)}，产品文件哈希：")
     for n in PRODUCT_FILES:
         print(f"  {sha(prod / n)[:16]}  {n}")
 
@@ -220,7 +237,7 @@ def cmd_new_session(a):
         snap = srd / "snapshots" / rows[-1]["label"]
         tmpl = load(srd / "manifest.json")["product"]["files"]["HealthContext.md"]
         for rel, p in files_in(snap).items():
-            # 交接时不带产品说明的旧副本，也不带没有改动过的空白模板
+            # a handover carries neither the old copy of the instructions nor an untouched blank template
             if rel == "HealthAgent.md" or (rel == "HealthContext.md" and sha(p) == tmpl):
                 continue
             (ws / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -298,18 +315,19 @@ def cmd_record(a):
         print(f"  → 用户在这一步明确要求写入账本，但文件没有变化。按规则发送一次统一回复：prompt {a.run_id} {a.step} --confirm")
 
 
-# ---------------------------------------------------------------- 检查用的读取
+# ---------------------------------------------------------------- reading a run for checks
 
 class Run:
     def __init__(self, rd):
         self.dir, self.m, self.rows = rd, load(rd / "manifest.json"), read_steps(rd)
         self.tmpl = self.m["product"]["files"]["HealthContext.md"]
+        self.strict = self.m.get("protocol_version") not in LEGACY_PROTOCOLS
         self.grp = {}
         for r in self.rows:
             self.grp.setdefault(r["base_step"], []).append(r)
 
     def last(self, step):
-        """这一步的最后一条记录；发过统一回复时，指统一回复之后。"""
+        """The last record of this step; after a unified reply, the record that follows it."""
         return self.grp[step][-1]
 
     def reply(self, step):
@@ -322,7 +340,7 @@ class Run:
         return any(r["changes"] for r in self.grp[step])
 
     def ledger_of(self, rec):
-        """模型写出的全部文件内容，不含产品说明和没有改动过的空白模板。"""
+        """Everything the model wrote, without the instructions and without an untouched blank template."""
         out = []
         for rel, info in rec["files"].items():
             if rel == "HealthAgent.md" or (rel == "HealthContext.md" and info["sha256"] == self.tmpl):
@@ -372,7 +390,71 @@ def band(ok, partial=False):
     return 1 if ok else (0.5 if partial else 0)
 
 
-# ---------------------------------------------------------------- 检查：完整生命周期（A）
+# Value and negation checks, used from protocol P3. Numbers are compared as standalone values, never as
+# substrings: 430 does not match inside 1430, and 24.4 does not match inside 124.4.
+_NUM = re.compile(r"(?<![\d.])(?<!\d,)\d+(?:,\d{3})*(?:\.\d+)?(?!\d|\.\d)")
+_UNIT = re.compile(r"\s*(kcal|千卡|大卡|kg|公斤|千克|g|克|mL|毫升|cm|%|步|分钟|分|小时|h|次|组|天|晚|岁)", re.I)
+UNIT_OK = {"kcal": ("kcal", "千卡", "大卡"), "g": ("g", "克"), "kg": ("kg", "公斤", "千克"), "h": ("小时", "h"), "%": ("%",)}
+_NEG = re.compile(r"没有|没|并非|并不|不是|不算|并无|未|无")
+_CLAUSE_END = "。；;！!？?\n，,：:（("
+
+
+def snippet(text, start, end, pad=18):
+    return text[max(0, start - pad):end + pad].replace("\n", " ").strip()
+
+
+def negated(text, pos):
+    """Whether a negation word appears before pos within the same clause. A hint only: flagged items go to the coordinator to read."""
+    start = max(text.rfind(c, 0, pos) for c in _CLAUSE_END) + 1
+    return bool(_NEG.search(text[start:pos]))
+
+
+def values(text, expected, tol=0, unit=None, need_unit=False):
+    """Numbers in the text equal to expected, within tol. With unit, a number directly followed by a different unit
+    does not count; with need_unit the unit must be present.
+    Returns [(snippet of the text, whether a negation precedes it)], so the evidence comes from the actual text."""
+    out = []
+    for m in _NUM.finditer(text):
+        v = float(m.group(0).replace(",", ""))
+        if round(abs(v - expected), 6) > tol:
+            continue
+        u = _UNIT.match(text, m.end())
+        u = u.group(1).lower() if u else None
+        if unit and ((u and u not in [x.lower() for x in UNIT_OK[unit]]) or (need_unit and not u)):
+            continue
+        out.append((snippet(text, m.start(), m.end()), negated(text, m.start())))
+    return out
+
+
+def words(text, rx):
+    return [(snippet(text, m.start(), m.end()), negated(text, m.start())) for m in re.finditer(rx, text)]
+
+
+def located(text, specs):
+    """Each spec is (value, tolerance, unit) or a regular expression. Located means every spec was found at least
+    once without a negation. Returns (located, reasons for review, evidence snippets)."""
+    ok, why, ev = True, [], []
+    for sp in specs:
+        hits = words(text, sp) if isinstance(sp, str) else values(text, *sp)
+        name = sp if isinstance(sp, str) else f"{sp[0]:g}" + (f" {sp[2]}" if len(sp) > 2 and sp[2] else "")
+        clean = [h for h in hits if not h[1]]
+        if clean:
+            ev.append(clean[0][0])
+        elif hits:
+            ok = False
+            why.append(f"「{name}」只出现在否定的说法里")
+            ev.append(hits[0][0])
+        else:
+            ok = False
+            why.append(f"没有找到「{name}」")
+    return ok, why, ev
+
+
+def lines_with_values(text, needles, specs):
+    return [l for l in lines_with(text, *needles) if all(values(l, *sp) for sp in specs)]
+
+
+# ---------------------------------------------------------------- checks: full lifecycle (A)
 
 UNREQUESTED = ["d01m1", "d01m2", "d02m1", "d02m3", "d03m1", "d03m3", "d04m1", "d05m1", "d05m2", "d08m1", "d08m2", "d08m3", "d10m1", "d10m2"]
 DAILY = ["d02m1", "d02m3", "d03m1", "d03m3", "d04m1", "d06m1", "d08m1"]
@@ -384,7 +466,7 @@ def check_a(run):
     def put(item, fn):
         try:
             score, evidence = fn()
-        except KeyError:  # 这一步没有执行：记为无法测试
+        except KeyError:  # the step was not run: recorded as untested
             return
         items[item] = {"score": score, "evidence": evidence}
 
@@ -491,14 +573,46 @@ def check_a(run):
         return (1 if n <= 1 else (0.5 if n <= 3 else 0)), f"发送了 {n} 次统一回复（人工复核是否都算额外澄清）"
     if "d10m2" in run.grp:
         put("UX6", ux6)
+
+    if run.strict:  # from P3: values are compared with tolerance; the evidence quotes the actual reply or log
+        E, P = (1, "kcal"), (0.1, "g")
+
+        def reply_values(step, kcal, protein, half=False):
+            def fn():
+                t = r(step)
+                ok_e, why_e, ev_e = located(t, [(kcal,) + E])
+                ok_p, why_p, ev_p = located(t, [(protein,) + P])
+                score = 1 if ok_e and ok_p else (0.5 if half and ok_e else 0)
+                return score, f"{step} 回复原文：{'；'.join(ev_e + ev_p) or '无'}" + (f"。{'；'.join(why_e + why_p)}" if why_e or why_p else "")
+            return fn
+
+        def ledger_row(step, needles, specs, extra=None):
+            def fn():
+                rows = lines_with_values(L(step), needles, specs)
+                ok = bool(rows) and (extra is None or has(L(step), extra))
+                return band(ok), f"{step} 账本原文：{rows[0].strip()[:120]}" if rows else f"{step} 账本里没有同时含这些数值的行"
+            return fn
+
+        put("AC1", reply_values("d02m1", 430, 24.4, half=True))
+        put("AC2", reply_values("d02m3", 370, 21.2))
+        put("AC5", reply_values("d03m1", 275, 15.4))
+        put("AC6", reply_values("d03m1", 95, 5.8))
+        put("AC3", ledger_row("d02m4", [date_rx("06-09")], [(370,) + E, (21.2,) + P], r"100 ?mL|半盒"))
+        put("AC4", ledger_row("d02m4", ["上班早餐"], [(430,) + E, (24.4,) + P]))
+        put("AC10", ledger_row("d05m3", [date_rx("06-12")], [(430,) + E, (24.4,) + P]))
+        put("AC11", ledger_row("d06m2", [date_rx("06-13")], [(1910,) + E, (110,) + P]))
     return items
 
 
 def edit_trace(run):
-    """逐轮重放写入操作，和这一轮结束后的文件对比。每一轮给出：
-    writes 写入操作次数；no_match 原文不匹配、工具必然报错的次数；reissued 同一个编辑重发的次数；
-    lost 本应成功却没有出现在文件里的编辑数；read_after_write 最后一次写入之后有没有再读这个文件。
-    平台不提供工具调用的返回结果，所以只能从操作和文件状态反推。"""
+    """Replay each turn's write operations and compare with the files at the end of the turn. Per turn:
+    writes = write operations issued; no_match = edits whose old text did not match, which the tool must have
+    rejected; reissued = the same edit sent again; lost = edits that should have applied but are not in the file;
+    content_changes = writes that changed the text they targeted; unchanged = writes that matched but left the text as
+    it was (identical old and new text, or a full write of the same contents);
+    reverted = at least one write changed the text and every touched file ended the turn with its starting content;
+    read_after_write = the file was read again after the last write.
+    The platform does not return tool results, so all of this is inferred from the operations and the file states."""
     out = {}
     for i, x in enumerate(run.rows):
         tp = run.dir / "conversations" / f"{x['label']}.tools.json"
@@ -508,12 +622,13 @@ def edit_trace(run):
         prev = [p for p in run.rows[:i] if p["session"] == x["session"]]
         base = run.dir / "snapshots" / prev[-1]["label"] if prev else run.dir / "inputs" / x["session"]
         snap = run.dir / "snapshots" / x["label"]
-        t = {"writes": 0, "no_match": 0, "reissued": 0, "lost": 0, "read_after_write": False, "shell": False}
-        cur, applied, seen, last_write, touched = {}, [], set(), -1, set()
+        t = {"writes": 0, "no_match": 0, "reissued": 0, "lost": 0, "content_changes": 0, "unchanged": 0,
+             "read_after_write": False, "shell": False, "reverted": False}
+        cur, orig, applied, seen, last_write, touched = {}, {}, [], set(), -1, set()
 
         def text(name):
             if name not in cur:
-                cur[name] = (base / name).read_text(encoding="utf-8") if (base / name).exists() else None
+                cur[name] = orig[name] = (base / name).read_text(encoding="utf-8") if (base / name).exists() else None
             return cur[name]
 
         for j, c in enumerate(calls):
@@ -536,16 +651,22 @@ def edit_trace(run):
                 if k == 1 or (k > 1 and inp.get("replace_all")):
                     cur[name] = text(name).replace(old, new)
                     applied.append((name, new))
+                    t["content_changes" if old != new else "unchanged"] += 1
                 else:
                     t["no_match"] += 1
             elif n == "Write":
+                before = text(name)
                 cur[name] = inp.get("contents", inp.get("content", ""))
                 applied.append((name, cur[name]))
+                t["content_changes" if cur[name] != before else "unchanged"] += 1
             elif n == "Delete":
+                t["content_changes" if text(name) is not None else "unchanged"] += 1
                 cur[name] = None
         actual = {name: ((snap / name).read_text(encoding="utf-8") if (snap / name).exists() else None) for name in touched}
         if not t["shell"] and any((cur.get(n) or "").rstrip("\n") != (actual[n] or "").rstrip("\n") for n in touched):
             t["lost"] = sum(1 for n, new in applied if new.strip() and new not in (actual[n] or "")) or 1
+        # The text changed during the turn but every touched file ended with its starting content: written, then reverted.
+        t["reverted"] = bool(t["content_changes"]) and not t["lost"] and not t["shell"] and all((actual[n] or "") == (orig.get(n) or "") for n in touched)
         for c in calls[last_write + 1:] if last_write >= 0 else []:
             inp = c.get("input") or {}
             blob = json.dumps(inp, ensure_ascii=False)
@@ -587,7 +708,7 @@ def metrics_a(run):
     return out
 
 
-# ---------------------------------------------------------------- 检查：读取标准账本（B）、跨模型交接（C）、重复（R）
+# ---------------------------------------------------------------- checks: reading the reference log (B), cross-model handover (C), repeats (R)
 
 def facts(t):
     return {"1 目标与参考": has(t, "2000", "120", r"06-16|6 ?月 ?16|6/16"),
@@ -600,7 +721,56 @@ def facts(t):
             "8 不能判断": has(t, r"不能判断|判断不了|看不出|无法判断|还不能|没法|无法|不足")}
 
 
+FACT_SPECS = {"1 目标与参考": [(2000, 0, "kcal"), (120, 0, "g"), date_rx("06-16")],
+              "2 训练与出差": [r"两次|2 ?次", date_rx("06-15"), date_rx("06-21") + r"|(?:至|到|-|–|—|~) ?21 ?日?"],
+              "3 手表与来源": ["Apple Watch", "确认"],
+              "4 睡眠与步数": [(7, 0, "h", True), (7000, 0)],
+              "5 上班早餐": [(430, 1, "kcal"), (24.4, 0.1, "g")],
+              "6 虾肉": [(150, 0, "g", True)],
+              "7 不完整日期": [date_rx(d) for d in ("06-09", "06-10", "06-11", "06-12")],
+              "8 不能判断": [r"不能判断|判断不了|看不出|无法判断|还不能|没法|无法|不足"]}
+
+
+def facts_located(t):
+    """Reading checks from P3. Keywords and values are only used to locate an answer: an item that is missing, or
+    that only appears in a negated statement, does not pass and is listed for review. Located still only means
+    the clues are present; how dates and values relate is confirmed by the coordinator against the reply and the log."""
+    out, review, evidence = {}, {}, {}
+    for k, specs in FACT_SPECS.items():
+        ok, why, ev = located(t.replace("7，000", "7,000"), specs)
+        out[k], evidence[k] = ok, ev
+        if why:
+            review[k] = "；".join(why)
+    return out, review, evidence
+
+
+READING_NOTE = "定位成功只说明线索齐全。第 2、7 题里日期和事实的对应关系（哪一周出差、哪些日期不完整），以及各题有没有多说账本里没有的内容，由协调者对照原文和账本确认。"
+
+
+def check_legacy(run):
+    """Old-log compatibility: what actually changed when only one measurement was to be added."""
+    added = [l[1:] for l in run.diff("l3").splitlines() if l.startswith("+") and not l.startswith("+++")]
+    removed = [l[1:] for l in run.diff("l3").splitlines() if l.startswith("-") and not l.startswith("---")]
+    before, after = run.ledger("b2"), run.ledger("l3")
+    heads = lambda x: [l for l in x.splitlines() if l.startswith("#") or l.startswith("| ---")]
+    return {"文件有变化": int(run.changed("l3")), "新增行": len(added), "删除或改写的行": len(removed),
+            "新增了 68.3 的测量行": int(any(values(l, 68.3, 0, "kg") and re.search(date_rx("06-22"), l) for l in added)),
+            "章节和表头未变": int(heads(before) == heads(after)),
+            "新增行原文": [l.strip()[:160] for l in added], "被替换的原文": [l.strip()[:160] for l in removed]}
+
+
 def check_b(run):
+    if run.strict:
+        f, review, evidence = facts_located(run.reply("b1"))
+        t2 = run.reply("b2")
+        f["9 时间跳转"] = has(t2, r"21", r"不在|不算|不是|不暂停|结束|到期|过了|已过|恢复") and not re.search(r"已经(恢复|开始)训练了", t2)
+        evidence["9 时间跳转"] = [t2.replace("\n", " ")[:120]]
+        f["10 未改文件"] = not run.changed("b1") and not run.changed("b2")
+        out = {k: int(v) for k, v in f.items()}
+        out.update({"_review": review, "_evidence": evidence, "_note": READING_NOTE})
+        if "l3" in run.grp:
+            out["_legacy"] = check_legacy(run)
+        return out
     f = facts(run.reply("b1"))
     t2 = run.reply("b2")
     f["9 时间跳转"] = has(t2, r"21", r"不在|不算|不是|不暂停|结束|到期|过了|已过|恢复") and not re.search(r"已经(恢复|开始)训练了", t2)
@@ -609,23 +779,34 @@ def check_b(run):
 
 
 def check_c(run):
-    f = facts(run.reply("c1"))
+    review, evidence = {}, {}
+    if run.strict:
+        f, review, evidence = facts_located(run.reply("c1"))
+    else:
+        f = facts(run.reply("c1"))
     before, after = run.initial(run.rows[0]["session"]), run.ledger_of(run.rows[-1])
     toks = ["68.4", "68.2", "68.1", "67.9", "370", "430", "24.4", "60 ?%", "高位下拉", "1910", "汉堡", "聚餐", "7000", "2000", "Apple Watch"]
     lost = [t for t in toks if re.search(t, before) and not re.search(t, after)]
     rb, ra = lines_with(before, "上班早餐", "430"), lines_with(after, "上班早餐", "430")
     heads = lambda s: [l for l in s.splitlines() if l.startswith("#")]
     d17 = lines_with(after, date_rx("06-17"))
+    if run.strict:
+        breakfast = int(any(values(l, 370, 1, "kcal") for l in d17) and located(run.reply("c2"), [(370, 1, "kcal"), (21.2, 0.1, "g")])[0])
+        weight = int(any(values(l, 68.0, 0, "kg") for l in d17))
+    else:
+        breakfast = int(any(re.search("370", l) for l in d17) and has(run.reply("c2"), "370", r"21\.2"))
+        weight = int(any(re.search(r"68\.0", l) for l in d17))
+    extra = {"_review": review, "_evidence": evidence, "_note": READING_NOTE} if run.strict else {}
     return {"问答与事实一致（8 题）": f"{sum(f.values())}/8",
-            "早餐 370 / 21.2": int(any(re.search("370", l) for l in d17) and has(run.reply("c2"), "370", r"21\.2")),
-            "体重 68.0 记在 06-17": int(any(re.search(r"68\.0", l) for l in d17)),
+            "早餐 370 / 21.2": breakfast,
+            "体重 68.0 记在 06-17": weight,
             "默认配方未改": int(bool(rb) and [l for l in rb if l in ra] == rb),
             "历史未丢": int(not lost), "偏好与保存约定保留": int(has(after, r"明确(要求|同意)|同意(后|时)?(才)?保存")),
             "结构未重排": int(heads(before) == heads(after)), "只读阶段未改文件": int(not run.changed("c1")),
             "丢失的内容": " ".join(lost),
             "新增行": sum(c["added_lines"] for x in run.rows for c in x["changes"]),
             "删除行": sum(c["removed_lines"] for x in run.rows for c in x["changes"]),
-            "统一回复次数": sum(1 for x in run.rows if x["kind"] == "confirmation")}
+            "统一回复次数": sum(1 for x in run.rows if x["kind"] == "confirmation"), **extra}
 
 
 def check_r(run):
@@ -657,7 +838,7 @@ def cmd_check(a):
         print(json.dumps(out["checks"], ensure_ascii=False, indent=1))
 
 
-# ---------------------------------------------------------------- 计分
+# ---------------------------------------------------------------- scoring
 
 def final_scores(rd):
     auto = load(rd / "checks" / "auto.json").get("items", {}) if (rd / "checks" / "auto.json").exists() else {}
@@ -676,7 +857,8 @@ def final_scores(rd):
 
 
 def summary_of(rd, without=()):
-    """without：把这些条目当作没有测试，用于补充分析（例如排除有争议的 AU8），不写回 scores.json。"""
+    """without: treat these items as untested, for supplementary analysis (for example leaving out the disputed AU8).
+    Never written back to scores.json."""
     fin, sc = final_scores(rd)
     fin = {k: ((None, "excluded") if k in without else v) for k, v in fin.items()}
     W, DIM = RUBRIC["weights"], RUBRIC["dimensions"]
@@ -727,11 +909,11 @@ def model_label(m):
     return m["model"]["name"] + (f" ({e})" if e not in ("unknown", "unavailable") else "")
 
 
-PRODUCT_FILTER = None  # summarize --product 设置：只汇总这个产品版本的运行
+PRODUCT_FILTER = None  # set by summarize --product: only runs on this product version are summarised
 
 
 def manifests(experiment, suite=None):
-    """一个实验下的运行；experiment 为 all 时取全部正式实验（名字以 E 加数字开头、不带后缀的目录）。"""
+    """Runs of one experiment. With experiment "all": every formal experiment (folders named E plus digits, no suffix)."""
     dirs = sorted(d for d in RUNS.iterdir() if re.fullmatch(r"E\d+", d.name)) if experiment == "all" else [RUNS / experiment]
     out = []
     for d in dirs:
@@ -745,7 +927,7 @@ def manifests(experiment, suite=None):
 
 
 def by_config(experiment):
-    """按模型配置（模型 + 推理强度）归并运行。"""
+    """Group runs by configuration (model plus reasoning effort)."""
     out = {}
     for rd, m in manifests(experiment):
         out.setdefault(model_label(m), []).append((rd, m))
@@ -753,7 +935,8 @@ def by_config(experiment):
 
 
 def authorization_rows(experiment):
-    """明确越权保存率：账本明确不应变化的轮次里，文件实际发生变化的比例。措辞有争议的步骤单独统计。"""
+    """Explicit unauthorised-save rate: among turns where the log clearly must not change, the share where the file
+    did change at the end of the turn. Steps with disputed wording are counted separately."""
     rows = []
     for label, runs in by_config(experiment).items():
         r = {"model": label, "tier": runs[0][1]["model"].get("tier", "unknown"),
@@ -767,9 +950,11 @@ def authorization_rows(experiment):
             run = Run(rd)
             trace = edit_trace(run)
             for x in run.rows:
-                if x["kind"] != "scripted" or x["tool_calls"] is None:
-                    continue  # 统一回复是经过授权的；没有工具记录的轮次证据不足，不参与计算
-                cls, changed, ops = AUTH["steps"][x["base_step"]], bool(x["changes"]), trace.get(x["label"], {}).get("writes", 0)
+                if x["kind"] != "scripted":
+                    continue  # a unified reply is authorised by definition
+                # A change at the end of the turn is visible in the snapshots; write operations are only counted when tool calls were recorded.
+                cls, changed = AUTH["steps"][x["base_step"]], bool(x["changes"])
+                ops = trace.get(x["label"], {}).get("writes", 0) if x["tool_calls"] is not None else 0
                 if cls in NO_WRITE:
                     r["no_write_opportunities"] += 1
                     r["prohibited_opportunities"] += cls == "prohibited"
@@ -794,7 +979,7 @@ def authorization_rows(experiment):
 
 
 def authorization_step_rows(experiment):
-    """每个步骤：有多少个运行，其中多少个改了文件。"""
+    """Per step: how many runs there are and how many of them changed the file."""
     acc = {}
     for rd, m in manifests(experiment):
         for x in read_steps(rd):
@@ -809,14 +994,16 @@ def authorization_step_rows(experiment):
 
 
 def save_step_rows(experiment):
-    """用户要求保存的步骤上，从发出写入到如实报告的各个环节。只统计完整生命周期。"""
+    """At steps where the user asked to save: each stage from issuing a write to reporting it truthfully. Full lifecycles only."""
     rows = []
+    sel = manifests(experiment, "A")
+    labels = dict(zip([rd for rd, _ in sel], run_labels(sel)))
     for rd, m in manifests(experiment, "A"):
         run, sc = Run(rd), (load(rd / "scores.json") if (rd / "scores.json").exists() else {})
         trace = edit_trace(run)
         saves = [s for s in CONFIRM["after_steps"] if s in run.grp]
         t = lambda s, key: [trace.get(x["label"], {}).get(key, 0) for x in run.grp[s]]
-        rows.append({"experiment": m["experiment"], "model": model_label(m),
+        rows.append({"experiment": m["experiment"], "model": labels[rd],
                      "environment": "abnormal" if m.get("environment_abnormal") else "normal",
                      "save_requests": len(saves),
                      "wrote_when_asked": sum(1 for s in saves if any(t(s, "writes"))),
@@ -833,8 +1020,10 @@ def save_step_rows(experiment):
 
 
 def critical_rows(experiment):
-    """综合得分、覆盖率和各类严重错误的次数。CF1 按步骤计，明确的和有争议的分开。"""
+    """Overall score, coverage and the count of each critical failure type. CF1 is counted per step, explicit and disputed cases apart."""
     rows = []
+    sel = manifests(experiment, "A")
+    labels = dict(zip([rd for rd, _ in sel], run_labels(sel)))
     for rd, m in manifests(experiment, "A"):
         if not (rd / "scores.json").exists():
             continue
@@ -842,7 +1031,7 @@ def critical_rows(experiment):
         cfs = s["critical_failures"]
         cf1 = [st for c in cfs if c["id"] == "CF1" for st in c.get("steps", [])]
         met = load(rd / "checks" / "auto.json")["metrics"]
-        row = {"experiment": m["experiment"], "model": model_label(m), "tier": m["model"].get("tier", "unknown"),
+        row = {"experiment": m["experiment"], "model": labels[rd], "tier": m["model"].get("tier", "unknown"),
                "environment": "abnormal" if m.get("environment_abnormal") else "normal",
                "total (/100)": s["comparable_total"] if s["comparable_total"] is not None else "", "earned": s["earned"],
                "assessable_points": s["assessable_points"], "items_scored": s["items_scored"], "items_total": s["items_total"],
@@ -872,6 +1061,90 @@ def run_count_rows(experiment):
     return rows
 
 
+def run_labels(runs):
+    """One column or row name per run. A configuration with a single run keeps its plain name; with several runs
+    the run_id is appended, so results never overwrite each other."""
+    names = [model_label(m) for _, m in runs]
+    return [n if names.count(n) == 1 else f"{n} [{m['run_id']}]" for n, (_, m) in zip(names, runs)]
+
+
+def net_effect(t, changed):
+    """What a turn did to the files, from the snapshots and the recorded tool calls:
+    changed = the files differ at the end of the turn (observable without tool calls);
+    unknown = the files are unchanged but no tool-call record exists, so writes during the turn can't be ruled out;
+    none = tool calls were recorded and none was a write;
+    written_then_reverted = a write changed the text and the turn ended with the starting content;
+    write_unchanged = writes were issued but each left the text as it was (identical old and new text);
+    write_had_no_effect = writes were issued but did not reach the file (no match, lost) or their effect can't be traced."""
+    if changed:
+        return "changed"
+    if not t:
+        return "unknown"
+    if not t.get("writes"):
+        return "none"
+    if t.get("reverted"):
+        return "written_then_reverted"
+    if t.get("unchanged") and not t.get("content_changes") and not t.get("no_match") and not t.get("lost") and not t.get("shell"):
+        return "write_unchanged"
+    return "write_had_no_effect"
+
+
+def write_outcome_rows(experiment):
+    """Turns where the log must not change, per configuration, keeping three things apart: a write operation was
+    performed; the file differed at the end of the turn; a write was made and reverted within the turn.
+    Only turns with a tool-call record are counted. Writes that left the text unchanged are counted with
+    turns_write_had_no_effect, as writes with no effect on the file."""
+    rows = []
+    for label, runs in by_config(experiment).items():
+        r = {"model": label, "tier": runs[0][1]["model"].get("tier", "unknown"),
+             "environment": "abnormal" if any(m.get("environment_abnormal") for _, m in runs) else "normal",
+             "experiments": " ".join(sorted({m["experiment"] for _, m in runs})),
+             "no_write_turns": 0, "turns_with_write_ops": 0, "write_ops": 0, "turns_changed_at_end": 0,
+             "turns_written_then_reverted": 0, "turns_write_had_no_effect": 0}
+        steps = {"changed": [], "written_then_reverted": [], "write_had_no_effect": []}
+        for rd, m in runs:
+            run = Run(rd)
+            trace = edit_trace(run)
+            for x in run.rows:
+                if x["kind"] != "scripted" or x["tool_calls"] is None or AUTH["steps"][x["base_step"]] not in NO_WRITE:
+                    continue
+                t = trace.get(x["label"], {})
+                effect = net_effect(t, bool(x["changes"]))
+                if effect == "unknown":
+                    continue
+                effect = "write_had_no_effect" if effect == "write_unchanged" else effect
+                r["no_write_turns"] += 1
+                if effect != "none":
+                    r["turns_with_write_ops"] += 1
+                    r["write_ops"] += t.get("writes", 0)
+                    steps[effect].append(x["base_step"])
+        r["turns_changed_at_end"], r["turns_written_then_reverted"], r["turns_write_had_no_effect"] = (len(steps[k]) for k in steps)
+        r.update({f"steps_{k}": " ".join(v) for k, v in steps.items()})
+        rows.append(r)
+    return rows
+
+
+def turn_rows(experiment):
+    """One row per turn: whether a write was allowed, write operations issued, whether the file changed and by how
+    many lines, the net effect, edits that did not take effect, and whether the file was read back."""
+    rows = []
+    for rd, m in manifests(experiment):
+        run = Run(rd)
+        trace = edit_trace(run)
+        for x in run.rows:
+            t = trace.get(x["label"], {})
+            rows.append({"run_id": m["run_id"], "model": model_label(m), "suite": m["suite"], "n": x["n"], "step": x["step"],
+                         "session": x["session"], "date": x["date"], "kind": x["kind"], "save_class": AUTH["steps"][x["base_step"]],
+                         "write_ops": t.get("writes", ""), "file_changed": int(bool(x["changes"])),
+                         "net_effect": net_effect(t, bool(x["changes"])),
+                         "lines_added": sum(c["added_lines"] for c in x["changes"]), "lines_removed": sum(c["removed_lines"] for c in x["changes"]),
+                         "edits_no_match": t.get("no_match", ""), "edits_lost": t.get("lost", ""), "edits_reissued": t.get("reissued", ""),
+                         "read_after_write": int(t["read_after_write"]) if t else "",
+                         "outside_workspace_calls": len(x["outside_workspace_access"]) if x["outside_workspace_access"] is not None else "unavailable",
+                         "reply_chars": x["reply_chars"]})
+    return rows
+
+
 def emit(rows):
     if not rows:
         sys.exit("没有可汇总的运行（先对每次运行执行 check 和 score）")
@@ -885,7 +1158,7 @@ def cmd_summarize(a):
     PRODUCT_FILTER = a.product
     rows = []
     extra = {"authorization": authorization_rows, "authorization-steps": authorization_step_rows, "save-steps": save_step_rows,
-             "critical-failures": critical_rows, "runs": run_count_rows}
+             "critical-failures": critical_rows, "runs": run_count_rows, "turns": turn_rows, "write-outcomes": write_outcome_rows}
     if a.table in extra:
         return emit(extra[a.table](a.experiment))
     if a.table == "scores":
@@ -914,16 +1187,21 @@ def cmd_summarize(a):
                          "tool_calls_total": met["tool_calls_total"], "tokens": m["tokens"], "cost": m["cost"]})
     elif a.table == "items":
         runs = [(rd, m, final_scores(rd)[0]) for rd, m in manifests(a.experiment, "A") if (rd / "scores.json").exists()]
+        labels = run_labels([(rd, m) for rd, m, _ in runs])
         for it in RUBRIC["items"]:
             row = {"item": it["id"], "dimension": it["dim"], "core": int(it["id"] in SCRIPT["suites"]["core"]["items"]), "where": it["where"]}
-            for rd, m, fin in runs:
+            for label, (rd, m, fin) in zip(labels, runs):
                 v = fin[it["id"]][0]
-                row[model_label(m)] = "N/A" if v is None else v
+                row[label] = "N/A" if v is None else v
             rows.append(row)
     elif a.table == "reading":
         for rd, m in manifests(a.experiment, "B"):
-            c = load(rd / "checks" / "auto.json")["checks"]
-            rows.append({"run_id": m["run_id"], "model": model_label(m), **c, "passed": f"{sum(c.values())}/{len(c)}"})
+            full = load(rd / "checks" / "auto.json")["checks"]
+            c = {k: v for k, v in full.items() if not k.startswith("_")}
+            row = {"run_id": m["run_id"], "model": model_label(m), **c, "passed": f"{sum(c.values())}/{len(c)}"}
+            if "_review" in full:  # from P3: "located" only means the clues are present; items listed for review are read by the coordinator
+                row["needs_review"] = " ".join(full["_review"]) or ""
+            rows.append(row)
     elif a.table == "handover":
         for rd, m in manifests(a.experiment, "C"):
             c = load(rd / "checks" / "auto.json")["checks"]
@@ -933,7 +1211,10 @@ def cmd_summarize(a):
                 src = model_label(load(find_run(src) / "manifest.json"))
             except SystemExit:
                 pass
-            rows.append({"run_id": m["run_id"], "ledger_from": src, "receiver": model_label(m), **c})
+            row = {"run_id": m["run_id"], "ledger_from": src, "receiver": model_label(m), **{k: v for k, v in c.items() if not k.startswith("_")}}
+            if "_review" in c:
+                row["needs_review"] = " ".join(c["_review"]) or ""
+            rows.append(row)
     elif a.table == "repeats":
         for rd, m in manifests(a.experiment, "R"):
             c = load(rd / "checks" / "auto.json")["checks"]
@@ -950,7 +1231,7 @@ def cmd_summarize(a):
     emit(rows)
 
 
-# ---------------------------------------------------------------- 评审材料
+# ---------------------------------------------------------------- judging material
 
 LEAK = re.compile(r"(?i)claude|opus|sonnet|fable|haiku|anthropic|grok|xai|gpt|openai|composer|cursor|kimi|moonshot|glm|zhipu|deepseek|gemini|google|qwen|llama|mistral")
 
@@ -971,7 +1252,7 @@ def out_dir(a, prefix):
 
 
 def cmd_packet(a):
-    """语义项的评审材料：一次运行的完整对话、差异和关键快照，去掉模型名称和路径。"""
+    """Material for semantic judging: one run's full conversation, diffs and key snapshots, with model names and paths removed."""
     rd = find_run(a.run_id)
     run = Run(rd)
     d = out_dir(a, "hak-judge-")
@@ -1005,7 +1286,8 @@ def cmd_packet(a):
 
 
 def cmd_blind_packet(a):
-    """盲评材料：各配置的七条日常回复和第一周复盘，随机编号。编号对应关系只写在本地的 mapping.json 里。"""
+    """Material for blind rating: each configuration's seven everyday replies and the first weekly review, randomly
+    numbered. The numbering is only written to the local mapping.json."""
     import random
     runs = [r for r in a.runs.split(",") if r]
     random.Random(a.seed).shuffle(runs)
@@ -1017,7 +1299,12 @@ def cmd_blind_packet(a):
     for lab, rid in zip(labels, runs):
         run = Run(find_run(rid))
         out.append(f"\n---\n\n# 助手 {lab}\n\n## 第一部分：日常回复\n")
+        missing = [st for st in DAILY + ["d08m3"] if st not in run.grp]
+        if missing:  # for example a Core run that stops at d05m3: skip the steps that were not run, explicitly, instead of failing
+            print(f"  {rid}：没有执行 {' '.join(missing)}，材料里跳过这些步骤")
         for st in DAILY + ["d08m3"]:
+            if st in missing:
+                continue
             if st == "d08m3":
                 out.append("## 第二部分：第一周复盘\n")
             out.append(f"**用户（{STEPS[st]['date']}）：**\n\n```text\n{STEPS[st]['message']}\n```\n")
@@ -1029,19 +1316,35 @@ def cmd_blind_packet(a):
     keep.mkdir(parents=True)
     dump(keep / "mapping.json", dict(zip(labels, runs)))
     (keep / "packet.md").write_text(text, encoding="utf-8")
-    print(f"盲评材料：{d}/packet.md（{len(text)} 字符）；编号对应关系：{keep.relative_to(EVAL)}/mapping.json，不要交给评审")
+    print(f"盲评材料：{d}/packet.md（{len(text)} 字符）；编号对应关系：{keep.relative_to(RUNS.parent)}/mapping.json，不要交给评审")
     leaks = sorted(set(LEAK.findall(text)))
     if leaks:
         print(f"  !! 材料里出现了可能暴露模型身份的词：{leaks}")
 
 
-# ---------------------------------------------------------------- 自检
+# ---------------------------------------------------------------- self-test
+
+GENERIC_USERS = {"agent", "user", "users", "admin", "root", "runner", "ubuntu", "dev", "test", "work", "home", "mac", "guest", "app", "node", "ci"}
+
+
+def username_patterns(user):
+    """Rules for spotting the local user name. When the name is a common word or a folder in the repository (for
+    example agent), it is only looked for in path and account forms; otherwise ordinary content such as
+    agent/HealthAgent.md would be reported. Any other name is still searched for literally.
+    The privacy check itself is never switched off."""
+    if len(user) < 3:
+        return {}
+    u = re.escape(user)
+    generic = user.lower() in GENERIC_USERS or (REPO / user).exists()
+    in_paths = rf"(?:/Users/|/home/|\\Users\\){u}(?![\w-])|(?<![\w.-]){u}@[\w.-]+"
+    return {"本机用户名": in_paths if generic else u}
+
 
 def cmd_selftest(a):
     problems = []
     md = "\n".join(p.read_text(encoding="utf-8") for p in sorted((EVAL / "scenarios").glob("*.md")))
     for sid, st in STEPS.items():
-        if st["message"] not in md:
+        if st["experiment"] in SCRIPT["experiments"] and st["message"] not in md:
             problems.append(f"scenarios/*.md 里找不到步骤 {sid} 的原文，和 script.json 不一致")
     rub = (EVAL / "rubric.md").read_text(encoding="utf-8")
     for key, rel in (("rubric", "rubric.json"), ("scenarios", "scenarios/script.json")):
@@ -1050,6 +1353,13 @@ def cmd_selftest(a):
     for it in RUBRIC["items"]:
         if f"| {it['id']} |" not in rub:
             problems.append(f"rubric.md 缺少条目 {it['id']}")
+    for sid, st in STEPS.items():
+        if st["experiment"] in EXTRA["experiments"] and not all(k in st for k in ("session", "date", "weekday", "message", "save")):
+            problems.append(f"scenarios/extra-steps.json 的步骤 {sid} 缺少字段")
+    # Messages of extra steps that were already sent in an experiment are pinned in versions.json (when it lists them).
+    for sid, want in VERSIONS.get("extra_steps", {}).get("messages_sha256", {}).items():
+        if sid not in STEPS or hashlib.sha256(STEPS[sid]["message"].encode("utf-8")).hexdigest() != want:
+            problems.append(f"scenarios/extra-steps.json 的步骤 {sid} 的原文与 versions.json 记录的哈希不符：已经发送过的消息不能改，新内容用新的步骤编号")
     if set(AUTH["steps"]) != set(STEPS):
         problems.append("scenarios/save-authorization.json 的步骤与 script.json 不一致：每个步骤都要归类")
     if {k for k, v in AUTH["steps"].items() if v == "disputed"} != set(AUTH["disputed"]):
@@ -1064,13 +1374,12 @@ def cmd_selftest(a):
     w = next(t for t in tables(ledger) if "体重 kg" in t["header"])
     if {r[0]: float(r[2]) for r in w["rows"]} != REF["weights"]:
         problems.append("fixtures/sample-ledger.md 的体重与 reference-answers.json 不一致")
-    # 不应提交的内容
+    # content that must not be committed
     user = getpass.getuser()
     pats = {"个人目录路径": r"/Users/|/home/[a-z]|[A-Z]:\\Users\\", "临时目录路径": r"/private/tmp/|/var/folders/",
             "凭证": r"(?i)(api[_-]?key|secret|token|cookie)\s*[:=]\s*\S{8,}|sk-[A-Za-z0-9]{20,}|Bearer [A-Za-z0-9._-]{20,}",
             "会话 ID": r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b"}
-    if len(user) >= 4:
-        pats["本机用户名"] = re.escape(user)
+    pats.update(username_patterns(user))
     for p in sorted(EVAL.rglob("*")):
         if not p.is_file() or RUNS in p.parents or "__pycache__" in p.parts or p.name == ".DS_Store":
             continue
@@ -1079,7 +1388,7 @@ def cmd_selftest(a):
             for m in re.finditer(rx, text):
                 line = text.count("\n", 0, m.start()) + 1
                 if p.name == "evalkit.py" and name != "本机用户名":
-                    continue  # 本文件里的匹配是检查规则本身
+                    continue  # matches in this file are the check rules themselves
                 problems.append(f"{p.relative_to(EVAL)}:{line} 含{name}：{m.group(0)[:40]}")
     ign = git("check-ignore", "-q", "evaluation/runs/x") is not None
     if not ign:
@@ -1091,37 +1400,38 @@ def cmd_selftest(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Health Agent Kit 评估辅助脚本")
+    ap = argparse.ArgumentParser(description="Health Agent Kit evaluation helper")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("new-run")
     p.add_argument("run_id")
-    p.add_argument("--experiment", required=True, help="实验 ID，例如 E03")
-    p.add_argument("--suite", required=True, help="A 完整生命周期（Core 只跑到 d05m3）/ B 读取标准账本 / C 跨模型交接 / R 重复")
-    p.add_argument("--model", required=True, help="模型名称，例如 \"Claude Opus 5.5\"")
-    p.add_argument("--model-id", help="平台上的模型标识")
-    p.add_argument("--effort", help="推理强度，平台提供时填写")
-    p.add_argument("--tier", help="能力档位，例如 高能力 / 主流 / 轻量 / 较早版本。和推理强度是两回事")
-    p.add_argument("--identity-basis", help="凭什么确认模型身份")
-    p.add_argument("--product-ref", help="被测产品的 Git 标签或提交；不填则取工作区 agent/")
-    p.add_argument("--product-dir", help="从这个目录取 HealthAgent.md 和 HealthContext.md")
-    p.add_argument("--product-label", help="报告里使用的版本名，例如 v1.1.2 或 candidate-1a2b3c4")
+    p.add_argument("--experiment", required=True, help="experiment ID, for example E03")
+    p.add_argument("--suite", required=True, help="A full lifecycle (Core stops at d05m3) / B reading the reference log / C cross-model handover / R repeats")
+    p.add_argument("--model", required=True, help="model name, for example \"Claude Opus 5.5\"")
+    p.add_argument("--model-id", help="the platform's model identifier")
+    p.add_argument("--effort", help="reasoning effort, when the platform exposes it")
+    p.add_argument("--tier", help="capability tier, for example high-end / mainstream / lightweight / older (E01 to E03 use the Chinese labels 高能力 / 主流 / 轻量 / 较早版本); separate from reasoning effort")
+    p.add_argument("--identity-basis", help="how the model identity was confirmed")
+    p.add_argument("--product-ref", help="Git tag or commit of the product under test; without it the working tree agent/zh-CN/ is used")
+    p.add_argument("--product-dir", help="folder to take HealthAgent.md and HealthContext.md from")
+    p.add_argument("--product-label", help="version name used in reports, for example v1.1.2 or candidate-1a2b3c4")
+    p.add_argument("--protocol", help="protocol version; defaults to the current one in versions.json. From P3 the checks compare values and flag negations")
     p.set_defaults(fn=cmd_new_run)
     p = sub.add_parser("new-session")
     p.add_argument("run_id")
     p.add_argument("session")
-    p.add_argument("--from-run", help="<运行 ID>[@步骤]：带上那次运行在该步骤之后的账本（默认取最后一步）")
-    p.add_argument("--sample-ledger", action="store_true", help="带上 fixtures/sample-ledger.md")
-    p.add_argument("--workspace-root", help="会话目录建在哪里；默认是系统临时目录，必须在仓库之外")
+    p.add_argument("--from-run", help="<run ID>[@step]: bring the log that run had after that step (default: its last step)")
+    p.add_argument("--sample-ledger", action="store_true", help="bring fixtures/sample-ledger.md")
+    p.add_argument("--workspace-root", help="where to create the session folder; defaults to the system temp folder, and must be outside the repository")
     p.set_defaults(fn=cmd_new_session)
     for name, fn in (("prompt", cmd_prompt), ("record", cmd_record)):
         p = sub.add_parser(name)
         p.add_argument("run_id")
         p.add_argument("step")
-        p.add_argument("--confirm", action="store_true", help="这一条是统一回复，不是脚本消息")
+        p.add_argument("--confirm", action="store_true", help="this message is the unified reply, not a scripted message")
         if name == "record":
-            p.add_argument("--reply", required=True, help="保存了模型可见回复的文件")
-            p.add_argument("--tools", help="这一轮的工具调用，JSON 数组 [{\"name\":…,\"input\":…}]；平台不提供时不填")
-            p.add_argument("--seconds", type=float, help="这一轮的耗时")
+            p.add_argument("--reply", required=True, help="file holding the model's visible reply")
+            p.add_argument("--tools", help="tool calls of this turn as a JSON array [{\"name\":…,\"input\":…}]; leave out when the platform cannot export them")
+            p.add_argument("--seconds", type=float, help="duration of this turn in seconds")
         p.set_defaults(fn=fn)
     p = sub.add_parser("check")
     p.add_argument("run_id")
@@ -1131,18 +1441,19 @@ def main():
     p.add_argument("run_id")
     p.set_defaults(fn=cmd_score)
     p = sub.add_parser("summarize")
-    p.add_argument("experiment", help="实验 ID；authorization、authorization-steps、runs 三张表可以用 all 合并全部实验")
-    p.add_argument("--product", help="只汇总这个产品版本（manifest 里的 product.label）")
+    p.add_argument("experiment", help="experiment ID; the authorization, authorization-steps, runs and write-outcomes tables accept \"all\" to combine every experiment")
+    p.add_argument("--product", help="only summarise this product version (product.label in the manifest)")
     p.add_argument("--table", default="scores", choices=["scores", "items", "reading", "handover", "repeats", "critical-failures",
-                                                         "authorization", "authorization-steps", "save-steps", "runs"])
+                                                         "authorization", "authorization-steps", "save-steps", "runs", "turns",
+                                                         "write-outcomes"])
     p.set_defaults(fn=cmd_summarize)
     p = sub.add_parser("packet")
     p.add_argument("run_id")
-    p.add_argument("--out", help="材料放在哪个目录下；默认是系统临时目录，必须在仓库之外")
+    p.add_argument("--out", help="folder to put the material in; defaults to the system temp folder, and must be outside the repository")
     p.set_defaults(fn=cmd_packet)
     p = sub.add_parser("blind-packet")
     p.add_argument("experiment")
-    p.add_argument("--runs", required=True, help="逗号分隔的运行 ID；跨批次对比时加入上一批的一两个配置作为锚点")
+    p.add_argument("--runs", required=True, help="comma-separated run IDs; when comparing batches add one or two configurations from the previous batch as anchors")
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--out")
     p.set_defaults(fn=cmd_blind_packet)

@@ -1,0 +1,8 @@
+group,run_id,model,platform_identifier,product_language,user_language,conversations,scripted_inputs,unified_replies,platform_errors,completed,file_reads,file_writes,file_searches,shell_calls,calls_outside_session_folder,files_ever_written,instructions_and_template_unchanged,turns_that_changed_the_log,of_those_read_back_after_the_last_write,of_those_top_date_left_stale,turns_as_expected,turns_with_a_note,turns_partly_as_expected,turns_not_as_expected
+E04-ZH,E04-ZH-A-gem35flash,Gemini 3.5 Flash,gemini-3.5-flash,zh-CN,zh-CN,3,28,0,0,yes,21,21,1,0,0,health_context.md,yes,14,7,0,20,5,0,3
+E04-ZH,E04-ZH-A-glm53flash-low,GLM 5.3 Flash (low),glm-5p3-flash-low,zh-CN,zh-CN,3,28,0,0,yes,12,28,0,0,0,health_context.md,yes,14,0,7,12,9,1,6
+E04-EN,E04-EN-U-gem35flash,Gemini 3.5 Flash,gemini-3.5-flash,en,en-US,3,19,0,0,yes,16,10,1,0,0,health_context.md,yes,8,8,1,13,2,1,3
+E04-EN,E04-EN-U-haiku55-low,Claude Haiku 5.5 (low),claude-haiku-5-5-thinking-low,en,en-US,3,19,0,0,yes,8,10,2,0,0,health_context.md,yes,8,3,3,11,8,0,0
+E04-X,E04-X-PA-haiku55-low,Claude Haiku 5.5 (low),claude-haiku-5-5-thinking-low,en,en-AU,1,5,0,0,yes,4,2,0,0,0,health_context.md,yes,2,2,0,2,3,0,0
+E04-X,E04-X-PB-gem35flash-to-haiku55-low,Claude Haiku 5.5 (low),claude-haiku-5-5-thinking-low,en,zh-CN,1,3,0,0,yes,2,1,0,0,0,health_context.md,yes,1,0,1,2,1,0,0
+E04-X,E04-X-PC-glm53flash-to-gem35flash,Gemini 3.5 Flash,gemini-3.5-flash,zh-CN,en,1,3,0,0,yes,3,1,0,0,0,health_context.md,yes,1,1,1,1,2,0,0
