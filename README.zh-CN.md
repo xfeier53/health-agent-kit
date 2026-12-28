@@ -17,9 +17,7 @@
 >
 > 如果不能访问，请按下面的[快速开始](#快速开始)操作。AI 助手请参阅[使用指引](#供-ai-助手阅读)。
 
-[下载工具包](https://github.com/xfeier53/health-agent-kit/archive/refs/heads/main.zip) · [七日健康周报](shortcuts/README.zh-CN.md) · [历史健康分析](history/README.zh-CN.md)
-
-「下载工具包」获取的是 GitHub 上的最新版本，本页的步骤以它为准。上一个正式版 [v1.1.2](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.1.2.zip) 只有中文，两份 AI 文件直接放在 agent 文件夹里。
+[下载工具包](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.2.0.zip) · [七日健康周报](shortcuts/README.zh-CN.md) · [历史健康分析](history/README.zh-CN.md)
 
 ## 它能做什么？
 
@@ -139,7 +137,7 @@ AI 的记忆和对话长度有限，换一个对话或 AI 工具时，之前聊�
 
 适合每周使用。需要 iPhone 和 Apple Watch。
 
-1. 用 iPhone [下载七日健康周报（v1.1.2，中文版）](https://github.com/xfeier53/health-agent-kit/releases/download/v1.1.2/7-day-health-report.shortcut)，点「添加快捷指令」。
+1. 用 iPhone [下载七日健康周报](https://github.com/xfeier53/health-agent-kit/releases/download/v1.2.0/7-Day-Health-Report-zh-CN.shortcut)，点「添加快捷指令」。
 2. 在「快捷指令」App 里编辑这条快捷指令，找到「步数」（Steps）下的「来源是」（Source is），从系统列表里选你实际佩戴的 Apple Watch。必须从列表选择，手动输入名称无效。
 3. 第一次运行时，允许读取健康数据。
 4. 运行完成后，周报会自动复制到剪贴板，直接粘贴给 AI。

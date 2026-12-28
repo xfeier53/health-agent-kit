@@ -8,14 +8,12 @@ An iPhone shortcut that sums up seven days of Apple Health data up to yesterday,
 
 ## Download and requirements
 
-A signed English version hasn't been released yet. The signed download available now is the Chinese version:
+[Download the 7-Day Health Report](https://github.com/xfeier53/health-agent-kit/releases/download/v1.2.0/7-Day-Health-Report.shortcut)
 
-[Download the 7-Day Health Report (v1.1.2, Chinese, signed)](https://github.com/xfeier53/health-agent-kit/releases/download/v1.1.2/7-day-health-report.shortcut)
-
-It works the same way as the English version described on this page, but its labels and the report it produces are in Chinese. The setup steps below give the Chinese text where it differs.
+A [Simplified Chinese version](https://github.com/xfeier53/health-agent-kit/releases/download/v1.2.0/7-Day-Health-Report-zh-CN.shortcut) is also available. It works the same way, with Chinese labels and report text; the setup steps below give the Chinese text where it differs.
 
 - Best used with an Apple Watch, which is how it was tested. It only needs to be on your iPhone; you don't need a Mac or the full toolkit.
-- Install the signed version. The files in this folder, 7-day-health-report.shortcut (English) and 7-day-health-report-zh-CN.shortcut (Chinese), are unsigned sources that an iPhone can't install directly. The signed download keeps the file name 7-day-health-report.shortcut even though it's the Chinese version. You don't need to sign anything yourself.
+- Install the signed version. The files in this folder, 7-day-health-report.shortcut (English) and 7-day-health-report-zh-CN.shortcut (Chinese), are unsigned sources that an iPhone can't install directly. You don't need to sign anything yourself.
 
 ## Install and set up
 

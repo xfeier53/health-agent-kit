@@ -17,9 +17,7 @@ Track your nutrition, exercise, sleep and progress through everyday conversation
 >
 > If it can't, follow the [Quick start](#quick-start) below. AI assistants: see [For AI assistants](#for-ai-assistants).
 
-[Download the toolkit](https://github.com/xfeier53/health-agent-kit/archive/refs/heads/main.zip) · [7-Day Health Report](shortcuts/README.md) · [Health history analysis](history/README.md)
-
-"Download the toolkit" gets the latest version on GitHub, which is what this page describes. The previous release, [v1.1.2](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.1.2.zip), is in Chinese only, doesn't include the English files, and keeps its two AI files directly in the agent folder.
+[Download the toolkit](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.2.0.zip) · [7-Day Health Report](shortcuts/README.md) · [Health history analysis](history/README.md)
 
 ## What can it do?
 
@@ -139,9 +137,7 @@ With Apple Health data, the AI can also look at your activity, sleep patterns an
 
 For a weekly check-in. You need an iPhone and an Apple Watch.
 
-A signed English version of the shortcut hasn't been released yet. The current download, [7-Day Health Report v1.1.2](https://github.com/xfeier53/health-agent-kit/releases/download/v1.1.2/7-day-health-report.shortcut), is the Chinese version: it works the same way, but its labels and the report it produces are in Chinese.
-
-1. On your iPhone, download the shortcut and tap "Add Shortcut".
+1. On your iPhone, [download the 7-Day Health Report](https://github.com/xfeier53/health-agent-kit/releases/download/v1.2.0/7-Day-Health-Report.shortcut) and tap "Add Shortcut".
 2. In the Shortcuts app, edit the shortcut, find "Source is" under Steps, and choose the Apple Watch you actually wear from the system list. It has to come from the list; typing a name won't work.
 3. The first time you run it, allow access to your health data.
 4. When it finishes, the report is copied to the clipboard. Paste it straight into your AI chat.
