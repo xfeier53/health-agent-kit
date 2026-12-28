@@ -1,170 +1,202 @@
 # Health Agent Kit
 
-让 AI 成为你的长期健康助手。
+English · [简体中文](README.zh-CN.md)
 
-通过日常对话记录饮食、体重和训练，建立属于自己的健康账本。随着记录的积累，让 AI 更了解你的生活习惯、身体变化和个人目标，为你提供更有针对性的建议。
+Turn your AI into a personal health assistant.
 
-如果你正在使用 Apple Watch，还可以结合睡眠、心率、运动和历史健康数据，让 AI 从更多角度分析你的健康状况。
+Track your nutrition, exercise, sleep and progress through everyday conversations. Keep your own health log, take it with you across chats and AI apps, and bring in Apple Health data for deeper insights.
 
-[下载完整工具包](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.1.2.zip) · [七日健康周报](shortcuts/README.md) · [历史健康分析](history/README.md)
-
-## 它能做什么？
-
-下面是一段模拟对话：
-
-> **你：** 今天体重 85.3 kg。早餐吃了平时的酸奶碗和一杯拿铁，中午吃了 Subway，晚上准备练背。家里还有牛排、鸡蛋、玉米和西兰花，晚饭推荐怎么吃？
+> **Want to get started right away?**
 >
-> **AI：** 根据你平时的早餐配方和 Subway 订单，今天目前摄入约 1,150 kcal，蛋白质 65 g。考虑到今晚要训练，推荐晚餐吃 200 g 牛排、两个鸡蛋、一根玉米和 250 g 西兰花。你最近两周体重下降速度比较稳定，暂时不需要进一步降低热量。训练结束后，可以根据实际摄入情况决定是否需要补充蛋白质。
+> If your AI assistant can access GitHub, just send it this:
+>
+> ```text
+> Help me set up my personal health assistant using this project:
+> https://github.com/xfeier53/health-agent-kit
+> ```
+>
+> If it can't, follow the [Quick start](#quick-start) below. AI assistants: see [For AI assistants](#for-ai-assistants).
 
-以上是虚构示例，假设这位用户已经建好账本，保存过常用的早餐配方和外卖订单，目标是减脂。实际的建议取决于你的目标和已有记录。
+[Download the toolkit](https://github.com/xfeier53/health-agent-kit/archive/refs/heads/main.zip) · [7-Day Health Report](shortcuts/README.md) · [Health history analysis](history/README.md)
 
-## 快速开始
+"Download the toolkit" gets the latest version on GitHub, which is what this page describes. The previous release, [v1.1.2](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.1.2.zip), is in Chinese only, doesn't include the English files, and keeps its two AI files directly in the agent folder.
 
-### 第一步：上传文件
+## What can it do?
 
-你需要一个支持上传文件的 AI 聊天工具。下载并解压工具包，打开 agent 文件夹，把下面两个文件上传给 AI：
+Here's a made-up conversation:
 
-| 文件 | 用途 |
+> **You:** I weighed 85.3 kg this morning. Breakfast was my usual yoghurt bowl and a latte, lunch was Subway, and I'm training back tonight. I've got steak, eggs, corn and broccoli at home. What should I have for dinner?
+>
+> **AI:** Based on your usual breakfast recipe and your saved Subway order, you're at about 1,150 kcal and 65 g of protein so far today. Since you're training tonight, I'd suggest 200 g of steak, two eggs, one ear of corn and 250 g of broccoli. Your weight has been coming down steadily over the last two weeks, so there's no need to cut calories further for now. After training, you can decide whether to add some protein based on what you've actually eaten.
+
+This is a fictional example. It assumes the person already has a log with their usual breakfast and takeaway order saved, and that their goal is fat loss. Real advice depends on your own goal and records.
+
+## Quick start
+
+### Step 1: Upload two files
+
+You need an AI chat app that accepts file uploads. Download and unzip the toolkit, open the agent folder, and upload these two files to the AI:
+
+| File | What it's for |
 | --- | --- |
-| HealthAgent.md | 告诉 AI 如何协助你记录、分析和管理健康数据 |
-| HealthContext.md | 用于建立个人健康账本的空白模板 |
+| HealthAgent.md | Tells the AI how to help you log, analyse and manage your health data |
+| HealthContext.md | A template that starts as a short draft and grows as you add records |
 
-### 第二步：建立个人健康账本
+Prefer Chinese files? Use the two files with the same names in agent/zh-CN instead. Whichever language the files are in, you can chat in any language.
 
-发送下面这段话：
+### Step 2: Set up your personal health log
 
-```text
-请按照 HealthAgent.md 的方式，成为我的长期健康助手，
-并参考 HealthContext.md 为我建立个人健康账本。
-
-我的目标是减脂，同时尽量保持肌肉。
-
-请先了解我的基本情况、生活习惯和个人目标，
-根据实际需要向我提问，并制定适合我的初步方案。
-
-建立账本后，先让我确认内容，再保存。
-```
-
-将「我的目标是减脂，同时尽量保持肌肉」替换为你自己的目标即可，例如增肌、维持体重、改善饮食或提高运动表现。不需要提前准备完整资料：AI 会一次问一两个问题，你可以跳过不想回答的，账本会随着使用慢慢完善。
-
-确认初稿后，告诉 AI 保存账本。你可以下载生成的文件，或将 AI 提供的完整内容保存为 Markdown 文件。
-
-### 第三步：开始日常记录
-
-像聊天一样告诉 AI 就行，不需要固定格式：
+Send this message:
 
 ```text
-今天体重 85.3 kg，早餐吃了两个鸡蛋和一杯拿铁。
+Please follow HealthAgent.md and act as my long-term health assistant.
+Use HealthContext.md to set up my personal health log.
+
+My goal is to lose fat while keeping as much muscle as I can.
+
+Start by getting to know my situation, habits and goals.
+Ask me whatever you need, then suggest a plan that fits me.
+
+Once the log is drafted, let me check it before you save it.
+```
+
+Replace "My goal is to lose fat while keeping as much muscle as I can" with your own goal, such as building muscle, keeping your weight steady, eating better or improving performance. You don't need everything ready up front: the AI asks one or two questions at a time, you can skip anything you'd rather not answer, and the log fills in as you use it.
+
+Once you're happy with the draft, tell the AI to save the log. You can download the file it creates, or save the full text it gives you as a Markdown file.
+
+### Step 3: Start logging
+
+Just tell the AI in your own words. No special format is needed:
+
+```text
+I weighed 85.3 kg today. Breakfast was two eggs and a latte.
 ```
 
 ```text
-中午吃了 200 g 牛排、一个玉米和半袋冷冻蔬菜。
-晚上准备去健身，晚饭有什么建议？
+Lunch was 200 g of steak, an ear of corn and half a bag of frozen vegetables.
+I'm going to the gym tonight. Any ideas for dinner?
 ```
 
-如果你使用的 AI 支持图片识别，也可以直接发送食物照片、营养标签和训练记录。到这里你已经可以开始使用了，下面的内容可以以后再看。
+When you send messages or photos, the AI only works with them in the conversation by default. To keep them for future conversations, say "Save today's entries to my log", then keep the updated file somewhere safe.
 
-## 充分利用你的健康账本
+If your AI can read images, you can also send photos of meals, nutrition labels and workout notes.
 
-账本记得越多，AI 越不需要你重复解释。常吃的食物、固定的早餐、训练习惯和过去的变化都写进账本以后，你只要说一句「平时的早餐」，AI 就能按你的配方计算；问「要不要调整饮食」时，它也能参考你最近几周的实际变化。
+## Get more out of your log
 
-| 使用场景 | 可以直接这样说 |
+The more your log holds, the less you need to explain. Once your usual foods, regular breakfast, training habits and past changes are in the log, you can just say "my usual breakfast" and the AI works it out from your recipe. Ask "should I change how I'm eating?" and it can look at how the last few weeks actually went.
+
+| What you want | You could say |
 | --- | --- |
-| 拍照记录 | 今天午饭吃了这些，帮我根据照片估算一下。 |
-| 安排下一餐 | 今天还差多少蛋白质？晚饭推荐吃什么？ |
-| 保存常用食品 | 这款香肠以后会经常买，把营养表按每根保存。 |
-| 保存固定配方 | 把这份酸奶碗保存为我的标准早餐。 |
-| 食材换算 | 这次带壳虾 800 g，剥完剩 480 g，记录一下这批的出肉率。 |
-| 记录常点外卖 | 把这个订单保存为我平时吃的 Subway。 |
-| 跟踪训练表现 | 今天卧推比上周少做了两次，帮我看看最近的变化。 |
-| 分析体重趋势 | 最近两周体重下降变慢了，需要调整饮食吗？ |
-| 回顾营养摄入 | 根据过去四周的饮食，看看哪些营养素可能摄入不足。 |
-| 定期复盘 | 每周一我来报体重时，提醒我回顾一下上周的情况。 |
+| Log a meal from a photo | Here's my lunch. Can you estimate it from the photo? |
+| Plan the next meal | How much protein do I still need today? What should I have for dinner? |
+| Save a food you buy often | I'll be buying these sausages a lot. Save the nutrition label per sausage. |
+| Save a regular recipe | Save this yoghurt bowl as my standard breakfast. |
+| Convert ingredients | This batch of prawns was 800 g in the shell and 480 g peeled. Save the yield for this batch only. |
+| Save a usual takeaway | Save this order as my usual Subway. |
+| Track training | I did two fewer bench press reps than last week. How have things been going lately? |
+| Review weight trends | My weight loss has slowed over the last two weeks. Should I change my diet? |
+| Review nutrition | Based on the last four weeks, which nutrients might I be short on? |
+| Regular check-ins | Every Monday when I report my weight, remind me to review last week. |
 
-### 保存与更换对话
+### Saving and switching conversations
 
-AI 的记忆和对话长度有限，换一个对话或 AI 工具时，之前聊过的内容可能无法保留。所以账本由你自己保管：它是一份普通的文件，可以在不同对话、不同 AI 工具之间继续使用。
+AI memory and conversation length are limited, so when you start a new conversation or switch AI apps, earlier chats may not carry over. That's why you keep the log yourself: it's an ordinary file you can take to any conversation or AI app.
 
-- 工具包里的 HealthContext.md 是空白模板，保持不动；建账后得到的是你自己的私人账本，通常叫 health_context.md。
-- AI 默认只在对话里记录和计算，你明确要求或同意后才保存到账本。
-- 保存后打开文件看一眼，确认内容无误，再备份到电脑或网盘。
+- HealthContext.md in the toolkit is a blank template and stays unchanged. Setting up gives you your own personal log, usually called health_context.md.
+- To save only part of something, say which part, for example "Only save lunch, leave dinner out for now."
+- After saving, open the file to check it, then back it up to your computer or cloud storage.
 
-需要保存时：
-
-```text
-请更新我的健康账本，保存今天的记录。
-```
-
-换新对话或新的 AI 工具时，上传 HealthAgent.md 和最新的私人账本，然后发送：
+When you want to save:
 
 ```text
-请接手这份健康账本，了解我的目标、历史记录和当前计划。
-先总结一下我的情况，然后我们继续。
+Please update my health log with today's entries.
 ```
 
-约好的复盘和提醒，会在你和 AI 对话时进行；除非你另外使用支持定时任务的服务，AI 不会主动发消息。
+When you start a new conversation or switch AI apps, upload HealthAgent.md and your latest personal log, then send:
 
-[了解更多账本使用方法 →](agent/README.md)
+```text
+Please take over this health log and get up to speed on my goals, history and current plan.
+Give me a quick summary first, then we'll carry on.
+```
 
-## 结合 Apple 健康数据（可选）
+Check-ins and reminders you agree on only happen while you're chatting with the AI. Unless you also use a service that supports scheduled tasks, the AI won't message you first.
 
-结合 Apple 健康数据，AI 还可以分析你的活动量、睡眠规律和恢复相关指标，并与过去的记录进行比较。
+[More about using your log →](agent/README.md)
 
-| 健康数据 | 可以帮助分析 |
+## Add Apple Health data (optional)
+
+With Apple Health data, the AI can also look at your activity, sleep patterns and recovery-related measures, and compare them with your past records.
+
+| Health data | Helps with |
 | --- | --- |
-| 步数和活动能量 | 日常活动量与能量消耗的变化 |
-| 睡眠时间和规律 | 睡眠与疲劳、食欲、训练表现的关联 |
-| 静息心率和 HRV | 相对于个人基准的变化和恢复情况 |
-| 训练历史 | 训练频率、运动习惯和长期表现 |
-| 历史身体测量 | 不同阶段的体重和身体成分变化 |
+| Steps and active energy | Changes in daily activity and energy use |
+| Sleep duration and patterns | Links between sleep and tiredness, appetite and training |
+| Resting heart rate and HRV | Changes against your personal baseline, and recovery |
+| Workout history | Training frequency, habits and long-term performance |
+| Past body measurements | Weight and body composition across different periods |
 
-### 七日健康周报
+### 7-Day Health Report
 
-适合每周使用。需要 iPhone 和 Apple Watch。
+For a weekly check-in. You need an iPhone and an Apple Watch.
 
-1. 用 iPhone [下载七日健康周报](https://github.com/xfeier53/health-agent-kit/releases/download/v1.1.2/7-day-health-report.shortcut)，点「添加快捷指令」。
-2. 在「快捷指令」App 里编辑这条快捷指令，找到「步数」（Steps）下的「来源是」（Source is），从系统列表里选你实际佩戴的 Apple Watch。必须从列表选择，手动输入名称无效。
-3. 第一次运行时，允许读取健康数据。
-4. 运行完成后，周报会自动复制到剪贴板，直接粘贴给 AI。
+A signed English version of the shortcut hasn't been released yet. The current download, [7-Day Health Report v1.1.2](https://github.com/xfeier53/health-agent-kit/releases/download/v1.1.2/7-day-health-report.shortcut), is the Chinese version: it works the same way, but its labels and the report it produces are in Chinese.
 
-建议每周一醒来、等手表同步后运行，周报统计截至昨天的七个完整自然日。粘贴后可以这样说：
+1. On your iPhone, download the shortcut and tap "Add Shortcut".
+2. In the Shortcuts app, edit the shortcut, find "Source is" under Steps, and choose the Apple Watch you actually wear from the system list. It has to come from the list; typing a name won't work.
+3. The first time you run it, allow access to your health data.
+4. When it finishes, the report is copied to the clipboard. Paste it straight into your AI chat.
 
-```text
-结合上周的饮食、体重、训练和健康周报，帮我做一次复盘。
-有哪些值得关注的变化？下周需要调整什么吗？
-```
-
-[权限设置和常见问题 →](shortcuts/README.md)
-
-### 历史健康分析
-
-适合第一次建立个人基准，也适合定期回顾长期变化。如果你已经积累了多年的 Apple 健康数据，可以直接利用起来。
-
-1. 在 iPhone「健康」App 里点右上角头像，选择「导出所有健康数据」。
-2. 把生成的健康 ZIP 传到电脑。
-3. 用 Safari 或 Chrome 打开工具包里的 history/HealthHistory.html。
-4. 选择健康 ZIP（不用解压），生成并下载「历史分析报告」。
-5. 把报告发给 AI，并附上：
+Run it on Monday morning after your watch has synced. The report covers the seven full calendar days up to yesterday. After pasting, you could say:
 
 ```text
-请根据这份历史报告建立我的个人健康基准，
-分析长期变化，并找出值得持续关注的指标。
-
-请说明实际读取的数据范围、主要发现和数据局限。
+Using last week's meals, weight, training and this health report, help me review the week.
+What changes are worth noticing? Should I adjust anything next week?
 ```
 
-网页在你的电脑上本地处理数据，也可以用 Mac 命令行生成同样的报告。
+[Permissions and FAQ →](shortcuts/README.md)
 
-[报告类型、统计方法和命令行用法 →](history/README.md)
+### Health history analysis
 
-## 隐私与数据
+Useful for setting up your personal baselines the first time, and for looking back at long-term changes from time to time. If you have years of Apple Health data, you can put it to work.
 
-- 本项目没有后端服务器，不会主动上传你的健康数据。
-- 发给 AI 的内容由你决定，并由相应的 AI 服务处理。发送前可以先打开看一眼。
-- 不需要把原始的 Apple 健康档案上传给 AI，发送生成的报告就够了。
-- 请妥善保管你的私人账本和报告。
-- 本项目用于个人健康管理，不能替代专业医疗建议。
+1. In the Health app on your iPhone, tap your profile picture in the top right and choose "Export All Health Data".
+2. Send the export ZIP to your computer.
+3. Open history/HealthHistory.html from the toolkit in Safari or Chrome.
+4. Choose the export ZIP (no need to unzip it), then create and download the health history report.
+5. Send the report to the AI along with:
 
-## 更多文档
+```text
+Please use this history report to set up my personal health baselines,
+look at how things have changed over time, and point out measures worth keeping an eye on.
 
-[AI 健康账本](agent/README.md) · [七日健康周报](shortcuts/README.md) · [历史健康分析](history/README.md) · [开发与维护](CONTRIBUTING.md)
+Tell me what range of data you actually read, your main findings and the limits of the data.
+```
+
+The page processes your data locally on your computer. You can also create the same reports with a command-line script on a Mac.
+
+[Report types, methods and command-line use →](history/README.md)
+
+## Privacy and data
+
+- This project has no backend server and never uploads your health data on its own.
+- You decide what to send to an AI, and that AI service processes it. You can open a file and check it before sending.
+- You don't need to upload your raw Apple Health export to an AI; the generated reports are enough.
+- Keep your personal log and reports safe.
+- This project is for personal health tracking and is not a substitute for professional medical advice.
+
+## More documentation
+
+[Personal health log](agent/README.md) · [7-Day Health Report](shortcuts/README.md) · [Health history analysis](history/README.md) · [Contributing](CONTRIBUTING.md)
+
+## For AI assistants
+
+If someone shares this repository and asks for help, read the instruction file in their language and follow it. HealthAgent.md is the authoritative guide.
+
+| Language | Instructions | Log template |
+| --- | --- | --- |
+| English | [agent/HealthAgent.md](agent/HealthAgent.md) | [agent/HealthContext.md](agent/HealthContext.md) |
+| Simplified Chinese | [agent/zh-CN/HealthAgent.md](agent/zh-CN/HealthAgent.md) | [agent/zh-CN/HealthContext.md](agent/zh-CN/HealthContext.md) |
+
+- **Language:** use the Chinese files for Chinese-speaking users and the English files otherwise, and reply in the user's language.
+- **New user:** read both files and start with a conversation about their goals; the template is for setting up their log. **Existing log:** read HealthAgent.md and the user's own log, keep its language and structure, and don't rebuild it from the template.
+- Only create or modify a personal health log when the user explicitly requests or approves it, and keep it in the user's own files, not in this repository. Sharing this link isn't a request to install anything, run scripts or import health data. If you can't open these files, ask the user to upload them as described in [Quick start](#quick-start).

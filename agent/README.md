@@ -1,190 +1,193 @@
-# AI 健康账本
+# Personal health log
 
-[← 返回项目首页](../README.md)
+English · [简体中文](README.zh-CN.md)
 
-AI 的记忆和对话长度有限，更换对话或 AI 服务时，之前聊过的内容可能无法完整保留。健康账本是一份由你自己保管的 Markdown 文件，记录目标、饮食和训练习惯、每天的记录、常吃的食物和重要结论。开新对话时把它交给 AI，就可以接着之前的进度继续。
+[← Back to the home page](../README.md)
 
-## 每次上传什么
+AI memory and conversation length are limited, so when you start a new conversation or switch AI services, earlier chats may not fully carry over. Your health log is a Markdown file that you keep yourself. It holds your goals, eating and training habits, daily entries, foods you eat often and important conclusions. Give it to the AI in a new conversation and you can pick up where you left off.
 
-| 你想做的事 | 上传的文件 |
+## What to upload
+
+| What you want to do | Files to upload |
 | --- | --- |
-| 第一次建账 | HealthAgent.md + 空白模板 HealthContext.md |
-| 接着用已有账本 | HealthAgent.md + 你最新的私人账本 |
-| 只分析一份周报或历史报告 | 报告本身即可，不需要建账 |
+| Set up a log for the first time | HealthAgent.md + the blank template HealthContext.md |
+| Keep using an existing log | HealthAgent.md + your latest personal log |
+| Only analyse a weekly report or history report | Just the report; no log needed |
 
-HealthAgent.md 告诉 AI 怎样协助你；HealthContext.md 是空白模板。建账后，你会得到自己的私人账本，通常叫 health_context.md。以后用的是这份私人账本，空白模板保持不动。私人账本请存放在工具包以外的位置。
+HealthAgent.md tells the AI how to help you; HealthContext.md is a blank template. After setup you get your own personal log, usually called health_context.md. From then on you use that personal log, and the blank template stays unchanged. Keep your personal log outside the toolkit folder.
 
-已经有私人账本时，直接上传它和 HealthAgent.md，AI 会接着用原来的结构和约定，不会重新走一遍建账流程。
+The Chinese versions of both files are in agent/zh-CN. If you already have a personal log, upload it with HealthAgent.md. The AI carries on with its existing structure and conventions and doesn't go through setup again.
 
-## 第一次建账
+The AI replies in the language you write in. You can use the English HealthAgent.md and chat in Chinese, or the other way round. Your log keeps its original language and structure, and switching the language you chat in doesn't make the AI rewrite or translate it.
 
-上传 HealthAgent.md 和 HealthContext.md，发送首页的启动提示词，把目标换成你自己的：
+## Setting up for the first time
+
+Upload HealthAgent.md and HealthContext.md, then send the starter message from the home page with your own goal:
 
 ```text
-请按照 HealthAgent.md 的方式，成为我的长期健康助手，
-并参考 HealthContext.md 为我建立个人健康账本。
+Please follow HealthAgent.md and act as my long-term health assistant.
+Use HealthContext.md to set up my personal health log.
 
-我的目标是减脂，同时尽量保持肌肉。
+My goal is to lose fat while keeping as much muscle as I can.
 
-请先了解我的基本情况、生活习惯和个人目标，
-根据实际需要向我提问，并制定适合我的初步方案。
+Start by getting to know my situation, habits and goals.
+Ask me whatever you need, then suggest a plan that fits me.
 
-建立账本后，先让我确认内容，再保存。
+Once the log is drafted, let me check it before you save it.
 ```
 
-**接下来通常会这样进行：**
+**What usually happens next:**
 
-1. AI 先问一两个和目标最相关的问题，例如你的身高体重、平时怎么吃、多久运动一次。不想回答的可以跳过。
-2. 它可能还会问你想跟踪哪些指标、要不要算热量、喜欢简短还是详细的回复、要不要定期复盘。
-3. 信息够用后，它会给出初步方案和账本初稿，并标出还不确定的地方。
-4. 你看完觉得可以，明确告诉 AI 保存账本，例如「好，保存」。你可以下载生成的文件，或将 AI 提供的完整内容保存为 Markdown 文件。只说「先看看方案」不算同意保存。
+1. If it needs more information, the AI asks one or two questions first. If you only want to track strength training, for example, you can start by saying what you usually train.
+2. You see a short draft of the log in the conversation, with a suggested next step. Anything you haven't recorded yet can be added later.
+3. Check the draft, then say "Yes, save it." Download the personal log it creates, or save the full text as a Markdown file. Saying "let me see the plan first" doesn't count as agreeing to save.
 
-不需要一次把资料说全。只记训练时，可以不提饮食和体重；以后想加什么，随时告诉 AI，再让它保存到账本。
+You don't have to give everything at once. If you only log training, you can leave out food and weight; whenever you want to add something, tell the AI and ask it to save it to your log.
 
-**已经有多年的 Apple 健康数据？** 可以先导出[历史分析报告](../history/README.md)，建账时一起发给 AI。它能从报告里了解你过去的体重、活动和睡眠，少问一些问题。也可以先开始记录，以后再补。
+**Already have years of Apple Health data?** You can export a [health history report](../history/README.md) first and send it along during setup. The AI can learn your past weight, activity and sleep from it and ask fewer questions. You can also start logging now and add the report later.
 
-**保存和备份。** 不同 AI 处理文件的能力不同：能直接生成文件时，下载新版本；不能时，请它给出完整内容，你自己保存成文件。建议放在网盘或常用的文件夹里，并保留一两个旧版本。
+**Saving and backups.** AI apps handle files differently. If yours can create files, download the new version. If not, ask for the full text and save it as a file yourself. Keep it in cloud storage or a folder you use often, and keep one or two older versions.
 
-## 日常记录
+## Daily logging
 
-用自己的话说就行，不用每次复制模板。下面是虚构的例子：
-
-```text
-今天早上体重 72.4 kg。午饭 150 g 熟米饭、一份清炒西兰花、200 g 生重鸡胸肉，用了一勺橄榄油。
-```
+Use your own words; there's no need to copy the template each time. Some made-up examples:
 
 ```text
-今天练腿：深蹲 80 kg 5×5，罗马尼亚硬拉 60 kg 3×10，最后一组有点吃力。晚饭吃什么好？家里有鸡蛋、豆腐和番茄。
+72.4 kg this morning. Lunch was 150 g cooked rice, a serving of stir-fried broccoli and 200 g raw chicken breast, with a tablespoon of olive oil.
 ```
 
 ```text
-补记昨天晚饭：两片全麦吐司和一碗燕麦牛奶。
+Leg day: squats 80 kg 5×5, Romanian deadlifts 60 kg 3×10, the last set was tough. What should I have for dinner? I've got eggs, tofu and tomatoes.
 ```
-
-补记会算到昨天，不会算进今天。说「打算」「准备」的内容先当作计划，吃完、练完再告诉 AI 实际情况。
-
-## 让下一次记录更简单
-
-下面的数字都是虚构示例。按需要选一项就行。想跨对话复用时，请明确保存相应资料，并在新对话里提供最新账本。
-
-**常买的食品，拍一次标签。** 把包装和营养表拍清楚，告诉 AI 你习惯怎么报份量。
-
-> 这款鸡肉肠每根 25 g。请保存为「小鸡肠」，以后按根算。今天还没吃。
-
-假设标签写每 100 g 含 160 kcal、蛋白质 20 g，两根共 50 g，约 80 kcal、蛋白质 10 g。保存时保留原标签数据和每根重量。以后说「吃了两根小鸡肠」就能换算。换规格或换口味时，先核对新标签。
-
-**常点的外卖、固定的早餐，也可以有简称。**
-
-> 请把燕麦 40 g、牛奶 200 mL、香蕉一根保存成「平常的燕麦杯」。今天吃的是这份，多加了半根香蕉，这次加的香蕉只在聊天里算，不用保存今天的餐次。
-
-下次说「平常的燕麦杯」，仍按一根香蕉算。外卖也可以记常点的规格、加料和酱料。偶尔换配料只影响那一餐。
-
-**带壳食材、整锅分餐，先说清称的是什么。**
-
-> 这批带壳虾 500 g，剥完剩 300 g 虾肉。帮我算出肉率，只用于这批。
-
-这批出肉率为 60%。已经报了虾肉净重的那一餐，直接用净重，不再乘一次 60%。生米煮成饭也可以记录同一锅的生重和熟重。
-
-> 炖菜做好共 900 g，昨天吃了整锅的三分之一，今天吃了剩下的一半。今天这份有多少？
-
-昨天吃了 300 g，今天吃了 300 g，还剩 300 g。整锅的油和酱料按实际分配估算，整锅配方只用于换算，记当天实际吃的份量就好。
-
-**告诉 AI 哪些值得继续跟进。**
-
-> 日常只报热量和蛋白质。接下来几次练背，帮我留意同样负重和休息时间下，第一组能做几次。请把这个偏好和观察计划存到账本。
-
-有些问题只需要观察几次。得到答案后，可以结束跟进。
-
-## 保存、更正和部分保存
-
-AI 默认只在对话里记录和计算。你明确要求或同意保存时，它才修改账本，不需要固定口令。
-
-- **只在对话里更正**：「刚才说错了，中午的鸡胸肉是 150 g」。AI 会更正这次对话里的估算，不改文件。
-- **更正到账本**：「请把账本里昨天午餐那行改成 150 g」。AI 会改那一条和受影响的合计。
-- **只保存一部分**：
 
 ```text
-请把这次周报和醒后的感受更新到账本。只改这两部分和对应的周汇总，其他内容保持原样。告诉我实际保存了什么。
+Yesterday's dinner was two slices of wholemeal toast and a bowl of oats with milk.
 ```
 
-保存后请打开文件，看一眼更新日期、AI 说改过的地方，以及记录有没有无故变少。
+This meal counts towards yesterday. To write it to the file, say "Please add yesterday's dinner to my log." Anything you say you "plan" or "are going to" do is treated as a plan; tell the AI what actually happened once you've eaten or trained.
 
-## 配合七日健康周报
+## Make the next entry easier
 
-运行[七日健康周报](../shortcuts/README.md)后，把周报粘贴给 AI，可以顺便补充睡眠质量、精神和训练感受。同一周的周报重发或跨天重跑时，HealthAgent.md 要求 AI 按日期对齐，相同的数据只算一次，缺项可以补。保存后检查同一个活动日期没有重复，周汇总反映了补上的数据。
+All numbers below are made up. Pick whatever helps. To reuse something in future conversations, ask the AI to save it, and give it your latest log in the new conversation.
 
-只在新对话里分析一份周报时，可以这样问：
+**For foods you buy often, photograph the label once.** Take a clear photo of the packaging and nutrition panel, and tell the AI how you usually count portions.
+
+> These chicken sausages are 25 g each. Save them as "chicken sausages" and count them by the sausage from now on. I haven't eaten any today.
+
+If the label says 160 kcal and 20 g of protein per 100 g, two sausages are 50 g, about 80 kcal and 10 g of protein. The saved entry keeps the original label values and the weight per sausage. Next time, "I had two chicken sausages" is enough. If the size or flavour changes, check the new label first.
+
+**Usual takeaway orders and regular breakfasts can have short names too.**
+
+> Please save 40 g oats, 200 mL milk and one banana as "my usual oat cup". That's what I had today, with an extra half banana. Count the extra banana in this chat only, and don't save today's meal.
+
+Next time "my usual oat cup" still counts one banana. For takeaway, you can save the size, extras and sauces you usually order. An occasional change only affects that meal.
+
+**For food in the shell or batch cooking, say what you weighed.**
+
+> This batch of prawns was 500 g in the shell and 300 g peeled. Work out the yield for this batch only.
+
+The yield for this batch is 60%. If you've already given the peeled weight for a meal, the AI uses that weight directly and doesn't apply the 60% again. You can also record the raw and cooked weight of one pot of rice.
+
+> The stew came to 900 g in total. I ate a third of the pot yesterday and half of what was left today. How much did I have today?
+
+300 g yesterday, 300 g today, 300 g left. Oil and sauce for the whole pot are shared out by the amount eaten; the full recipe is only for working out portions, so log what you actually ate that day.
+
+**Tell the AI what's worth following up.**
+
+> For daily updates I only need calories and protein. For the next few back sessions, keep track of how many reps I get on the first set at the same weight and rest time. Please save this preference and the plan to my log.
+
+Some questions only need a few sessions. Once you have the answer, you can stop following up.
+
+## Saving, corrections and partial saves
+
+HealthAgent.md tells the AI to log and calculate in the conversation by default. When you already have a log, requests that clearly name what to record, such as "log this total for me" or "add yesterday's dinner", also count as permission to save. Permission covers only what you named this time. If you just want to talk something through, say "don't write to the file yet."
+
+- **Correct it in this chat only:** "Sorry, lunch was 150 g of chicken breast." The AI corrects its estimate in this conversation and leaves the file alone.
+- **Correct the log:** "Please change yesterday's lunch in my log to 150 g." The AI changes that entry and any affected totals.
+- **Save only part of something:**
 
 ```text
-请读这份周报，指出最值得留意的变化和缺测。只有这一周时就描述这周，不猜我平时的水平。步数来源〔填写所选设备类别，或写未核实〕。
+Please update my log with this weekly report and how I felt after waking. Only change those two things and leave everything else as it is. Tell me what you actually saved.
 ```
 
-## 调整记录偏好
+After saving, open the file and check the update date, the places the AI says it changed, and that no entries have gone missing.
 
-用过一段时间后，可以随时调整 AI 的回复方式，并让它保存到账本，换对话后也能沿用：
+## Using the 7-Day Health Report
 
-> 以后日常只报热量和蛋白质，不用列三大营养素比例。请把这个偏好存到账本。
+After running the [7-Day Health Report](../shortcuts/README.md), paste the report into the AI and add how you slept, your energy and how training felt. If you resend the same week's report or rerun it the next day, HealthAgent.md tells the AI to line things up by date, count the same data once and fill in what was missing. In a newer log that stores daily values, weekly averages are calculated only when needed. After saving, check that no date appears twice and that resent values landed on the right dates. If an older log already has weekly summaries, check those totals too.
 
-> 不用再提醒我保存常用食品了，我需要时会自己说。
-
-## 约好什么时候一起回顾
-
-这些提醒只在你打开对话并发消息时进行。你可以改时间、暂停或跳过。想让新对话沿用约定，请单独说明要保存这个偏好。
-
-**每周一次。** 如果你常在周一称重，可以这样约定：
-
-> 每周一醒来后，我第一次报体重时，如果还没给你上周周报，提醒我等手表同步后贴一次。这周跳过就别再问。请把这个约定存到账本。
-
-周一运行快捷指令通常对应上周一到周日。周二运行就会变成上周二到本周一。让 AI 按周报列出的实际日期对齐。没有手表也可以直接说：
-
-> 只看账本，回顾上周的饮食和训练。先说记全了几天，选一个最值得留意的变化，再说下周可以保持或调整什么。先别保存。
-
-**偶尔看看微量营养素。** 饮食记录比较完整时，可以先做一次，觉得有用再约定频率。
-
-> 回顾最近四周记录较完整的日子，看看钙、镁等主要来自哪些食物。列出能估算的天数、缺少的资料和一个实际可行的调整。补充剂只算我确认吃过的，单独列。先别保存。
-
-想定期回顾，可以说「每四周复盘时问我一次要不要看营养，资料太少就跳过。请保存这个提醒偏好。」
-
-四周只是一个例子。只有热量和蛋白质合计时，很难回算微量营养素。先看看有没有食物种类、份量和配料资料。摄入估算不能诊断营养缺乏。
-
-## 配合历史分析报告
-
-把[历史分析报告](../history/README.md)发给 AI，可以建立你的个人基准、回顾长期变化。以后再导出新报告时，新旧日期会重叠，HealthAgent.md 要求 AI 以日期为准，重叠的日期只算一次。
-
-担心 AI 没有读完时，可以问：
+To analyse a single weekly report in a new conversation, you could ask:
 
 ```text
-请区分报告声明的表数与行数、你实际读到的内容，以及你已复核的行数。如果只看到部分内容，请说明哪些结论还不能做。
+Please read this weekly report and point out the changes most worth noticing and any missing data. With only this week, describe this week and don't guess my usual levels. Step source: [the device category you chose, or "unverified"].
 ```
 
-看到文末的【报告结束】只说明读到了末尾，不代表中间的表都读过。
+## Adjusting how you log
 
-## 换新对话或新的 AI
+Once you've used it for a while, you can change how the AI replies at any time and ask it to save that to your log so new conversations follow it:
 
-上传 HealthAgent.md 和最近保存的私人账本，发送：
+> From now on, daily updates only need calories and protein; skip the macro percentages. Please save this preference to my log.
+
+> You don't need to remind me to save foods I eat often. I'll ask when I want to.
+
+## Agreeing on when to review
+
+These reminders only happen when you open a conversation and send a message. You can change the timing, pause them or skip one. To carry an agreement into new conversations, say separately that you want it saved.
+
+**Once a week.** If you usually weigh yourself on Mondays, you could agree:
+
+> Every Monday morning, the first time I report my weight, if I haven't given you last week's report yet, remind me to paste one after my watch syncs. If I skip it that week, don't ask again. Please save this agreement to my log.
+
+Running the shortcut on Monday usually covers last Monday to Sunday. On Tuesday it covers last Tuesday to this Monday. Have the AI line things up by the dates shown in the report. Without a watch, you can simply say:
+
+> Using only my log, review last week's eating and training. Tell me how many days were fully logged, pick the one change most worth noticing, then say what to keep or adjust next week. Don't save anything yet.
+
+**Look at micronutrients now and then.** Once your food records are fairly complete, try it once and agree on how often if it's useful.
+
+> Look at the well-logged days over the last four weeks and tell me which foods my calcium, magnesium and similar nutrients mostly come from. List how many days could be estimated, what information is missing, and one practical change. Count only supplements I've confirmed taking, and list them separately. Don't save anything yet.
+
+To make it regular, you could say: "At every four-week review, ask me once whether to look at nutrition, and skip it if there isn't enough data. Please save this reminder preference."
+
+Four weeks is only an example. With only calorie and protein totals, micronutrients are hard to work out. First check whether your records include the kinds of food, amounts and ingredients. Intake estimates can't diagnose a nutrient deficiency.
+
+## Using the health history report
+
+Send the [health history report](../history/README.md) to the AI to set up your personal baselines and look back at long-term changes. When you export a new report later, the dates will overlap with the old one; HealthAgent.md tells the AI to go by date and count overlapping dates once.
+
+If you're worried the AI didn't read everything, ask:
 
 ```text
-请接手这份账本，沿用原来的约定。先说说我的目标、各项记录到哪一天、最近哪些内容还不完整，以及有没有待办。先不改文件。
+Please separate the number of tables and rows the report says it has, what you actually read, and how many rows you checked. If you only saw part of it, tell me which conclusions can't be drawn yet.
 ```
 
-旧对话已经满了或打不开也没关系，用最近保存的账本即可，之后补上中间漏掉的日期。核对时，可以问最后一条完整记录和最近一条未完整的记录分别是什么，和你记得的一致再继续。
+Seeing [END OF REPORT] at the end (【报告结束】 in Chinese reports) only shows the AI reached the end; it doesn't mean every table in between was read.
 
-## 常见问题
+## New conversation or new AI
 
-**AI 无法保存文件怎么办？**
-请它给出完整的新版账本，你复制后保存为同名文件。如果它只给了一段修改内容，确认它写明了替换哪里，不要用这一段覆盖整本账本。
+Upload HealthAgent.md and the personal log you saved most recently, then send:
 
-**AI 好像忘了之前的内容？**
-对话太长时可能出现。重新上传最新账本，或者开新对话按上面的步骤接手。
+```text
+Please take over this log and keep our existing agreements. Tell me my goal, the last date each type of record covers, anything recent that's incomplete and any open to-dos. Don't change any files yet.
+```
 
-**两份账本不知道哪份是最新的？**
-看文件最上面的更新日期和各项「记录截至」的日期，再对比最后几天的记录。不确定时先别覆盖，把两份都交给 AI，请它指出差异。
+If the old conversation is full or won't open, that's fine: use the latest saved log and fill in the missing dates afterwards. To check, ask what the last complete entry and the most recent incomplete entry are, and carry on once they match what you remember.
 
-**换一个 AI 还能用吗？**
-通常可以，账本是普通的 Markdown 文件。不同 AI 读取和生成文件的能力、遵循说明的程度不同，换用后先按上面的方法确认它读对了账本。
+## FAQ
 
-**必须有 Apple Watch 吗？**
-不需要。只记饮食、体重和训练时完全用不到手表。七日周报需要手表；历史分析有 iPhone 的健康数据也能用。
+**What if the AI can't save files?**
+Ask it for the complete new version of the log, copy it and save it under the same file name. If it only gives you a changed section, make sure it says exactly where that section goes, and don't overwrite the whole log with it.
 
-**怎么备份？**
-每次保存后保留最新版本，再留一两个旧版本。账本很长时，AI 会先征得你同意，再把较早的明细移到按年份命名的存档文件，例如 health_log_2026.md，存档也请一起保管。
+**What if the AI seems to have forgotten things?**
+This can happen when a conversation gets long. Upload your latest log again, or start a new conversation and take over as described above.
+
+**Not sure which of two logs is the latest?**
+Check the update date at the top of each file, then the last few entries of each kind of record and any recent corrections. The one saved more recently might still be missing some records. If you're unsure, don't overwrite either; give both to the AI and ask it to point out the differences.
+
+**Can I switch to a different AI?**
+Usually, yes; the log is an ordinary Markdown file. AI apps differ in how well they read and create files and how closely they follow instructions, so after switching, check that it read your log correctly as described above.
+
+**Do I need an Apple Watch?**
+No. If you only log food, weight and training, you don't need a watch at all. The weekly report needs a watch; health history analysis also works with iPhone health data alone.
+
+**How should I back up?**
+Keep the latest version after every save, plus one or two older ones. When your log gets long, the AI asks for your agreement before moving older details to an archive file named by year, for example health_log_2026.md. Keep the archives too.

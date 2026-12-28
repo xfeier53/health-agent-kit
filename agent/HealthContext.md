@@ -1,131 +1,74 @@
-# 我的健康账本
+# My health log
 
-最后更新 —　｜　当地时区 —
-记录截至：饮食 —　｜　体重与测量 —　｜　训练 —　｜　周报 —
+This is the template for setting up a log. If a personal log already exists, keep its structure and its history. For a new log, start from the short draft below, keep only lines that have content, and replace the brackets with what the person has confirmed. The field notes further down are for reference and are not copied into the personal log.
 
-**怎么用这份模板。** 首次建账时只启用和目标有关的章节，例如只记训练时只建第 1 章和训练表，以后需要再加。没启用的项目可以删除或写「未启用」。已有私人账本沿用原来的结构，不必按这份模板重排。
+```markdown
+# My health log
 
-**记录约定。** 「最后更新」写保存日期。「截至」指该项最后一条有记录的日期，当天没记完时注明，例如“截至 3 月 5 日午餐，未完整”。只更新某一项时，不改其他项的截止日期。空缺填「—」，估算标「约」，缺失不填 0。每个日期只保留一条每日营养汇总；同一天的多次称重、多次训练和多餐分别记录。获准更正账本时，只更新指定条目和授权范围内能核实的合计，保留更正依据。
+Last updated [local date saved] · Time zone [known local time zone]
 
-## 1. 目标与约定
+## Goals and arrangements
 
-| 项目 | 当前情况 | 最近确认日期 |
-| --- | --- | --- |
-| 目标与优先级 | — | — |
-| 当前策略（例如热量与蛋白质参考、训练安排）及依据 | — | — |
-| 临时安排及有效期 | — | — |
-| 基本情况：年龄、身高、单位、时区 | — | — |
-| 健康限制、过敏和饮食禁忌 | — | — |
-| 日常活动、作息与训练习惯 | — | — |
-| 饮食偏好 | — | — |
-| 回复偏好（语言、详略、是否列热量和供能比、是否希望收到建议） | — | — |
-| 记录与保存习惯 | 只在我明确要求或同意时保存 | — |
-| 周报来源与复盘重点 | — | — |
+- Goal: [what the person wants to work on]
+- Background: [relevant details the person has shared, such as age, height, sex or daily routine; give the year for age]
+- Current approach: [confirmed approach and when it started]
+- Recording preferences: [what to track, how replies should look]
+- Saving: save only what I name in that request, and only when I clearly ask or agree.
+```
 
-偏好只记录我确认过的长期习惯，一次购买或尝试不算。
+Leave out the update date until the draft is saved, and leave out the time zone if it's unknown. Include "Background" only with details the person offered and agreed to keep; otherwise leave the line out, and don't ask extra questions or guess to fill it. Weight and other measurements go in their own records, not here. If there are already measurements or meals, add them right after the short draft. Create a table for each kind of record only once its first entry exists. Don't create empty sections, don't write "no records yet", and don't treat examples as facts.
 
-### 对话中的提醒（按需）
+## Content to add when needed (reference for building tables only)
 
-| 事项 | 频率与触发条件 | 启用或暂停 | 最近提醒或跳过的周期 | 最近完成的周期 |
-| --- | --- | --- | --- | --- |
+Keep each thing in one place. To find the latest weight, how far each kind of record goes or how much was eaten on a day, look at the relevant records. Update the date at the top only when the file content actually changes. History entries keep the date they actually happened.
 
-只填写我约定并同意保存的事项。用起止日期标明周期。收到周报、完成复盘和保存到账本分开判断。
+### 1. Goals and arrangements
 
-## 2. 历史记录
+Add to the short draft as needed, keeping long-term habits, temporary arrangements and things that already happened apart.
 
-### 2.1 体重与身体测量
+- Background, schedule, training habits, food preferences or restrictions: keep only what relates to the goal and what the person provided. The starting weight is the first valid measurement of this phase, or a record the person names; don't copy it here.
+- When the approach changes, write the date it takes effect. Mark the period an old plan applied to and keep the reasons for important changes. Temporary arrangements get start and end dates; after they end they're no longer current, and don't assume training has resumed.
+- Write devices, wearing habits and willingness to import historical data separately. Owning a device doesn't mean reminders are on or that a report's source has been verified.
+- For conversation reminders, write only reminders the person agreed to save: what each is for, the trigger, how often, and any agreed pause or skip. Whether a weekly report has arrived or a review is done is found in the corresponding records. A reminder by itself never triggers a file update.
 
-| 日期 | 时间 | 体重 kg | 腰围 cm | 测量条件 | 来源 | 备注 |
-| --- | --- | ---: | ---: | --- | --- | --- |
+### 2. Daily records
 
-测量条件写「晨起空腹」「饭后」等，来源写「体重秤」「手动记录」「历史报告」等，两者分开填写。同一天多次测量分行记录。历史报告中的每日代表值不自动当作晨重。
+Fields below are separated by "|"; real tables use Markdown tables. Pick the columns you need. A new log uses the units the person actually gives; an existing log keeps its units and converts correctly when needed. Never put a value in lb into a kg column. Use "—" for a single missing item, keep recorded zeros, and mark estimates with "about". Keep several meals, measurements or workouts on the same day as separate entries.
 
-### 2.2 每日营养汇总
+**Weight and measurements**  Date | Weight (in the unit given)
 
-| 日期 | 已记录到 | kcal | 蛋白质 g | 碳水 g | 脂肪 g | 供能比（可选） | 完整度与估算依据 |
-| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+This is the simplest form, for example "Date | Weight kg" or "Date | Weight lb". Time, waist, device, measurement conditions and notes are optional columns; add them only when the person actually gives them or they're needed. Time, fasting state and the device used can't be inferred from each other.
 
-「已记录到」写最后一餐，例如「晚餐」「午餐（未完整）」。
+**Food**  Date | Meal | Food and amount actually eaten | Energy kcal | Protein g | Notes
 
-### 2.3 餐次明细
+- Write each meal once, keeping raw or cooked weight, oil, edible portion and the basis of the estimate where they matter. When a usual recipe was used, write its short name, the version that applies and this time's changes. Add carbohydrate and fat columns if needed; work out energy percentages when needed.
+- Without a separately reported whole-day total, add up the known meals. Note completeness in the last entry of the day, and move the note to the new last entry when a meal is added. If the day isn't fully logged or can't be confirmed, mark it "partial". Logging up to dinner doesn't mean the day is complete.
+- When the person gives a whole-day total, write one "Day total" row in the same table with its source. Food added later that the total already includes is marked "included" in the notes and not added again. If the details aren't enough, keep the original total and note that it can't be recalculated independently.
+- If daily summaries really need to be kept, use at most one per date and note whether it comes from the details or from the person. When correcting, recalculate only derived values that are affected and allowed to be updated; summaries and details are never added together.
 
-| 日期 | 餐次 | 实际食物与个人份量 | 生熟、用油及换算 | kcal | 蛋白质 g | 碳水 g | 脂肪 g | 估算依据 |
-| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+**Training**  Date | Exercises and order | Load, sets and reps or duration | Rest, effort and how it felt
 
-每餐营养列可以留空，缺数值时不补零，也无法用来复算每日合计。
+Record only training that actually happened. Device exercise minutes stay in the daily health table. How a workout felt goes in that workout's row. Separate notes on sleep quality, hunger, tiredness or discomfort go on the date they happened, with the related night if needed; don't infer causes.
 
-### 2.4 训练记录
+**Daily health table**  Activity date | Steps | Exercise minutes | Active energy kcal | Time asleep | Sleep start–end | Resting heart rate bpm | HRV ms | Source and notes
 
-| 日期 | 时间或次序 | 项目与顺序 | 重量、组数和次数或时长 | 休息与主观难度 | 备注 |
-| --- | --- | --- | --- | --- | --- |
+- One row per local activity date. Sleep belongs to the night it starts; start and end times that cross midnight include dates. When a report is resent, fill gaps and correct by date and metric; don't append a duplicate week of rows.
+- One batch of data can share a note giving the dates covered, the known generation and receipt times and the step source category. If unverified, write "unverified". A resent report changes only the related entries and keeps the basis for important differences. Device names and serial numbers aren't needed.
+- With a daily table, work out weekly averages and valid days for each metric when needed. With only weekly summaries, keep the original values, units, period and coverage; don't split them into made-up daily numbers. Note any important difference between a report's original value and a recalculation.
 
-记录实际完成的训练，同一天多次训练分行。备注区分主动减量、状态波动和忘记结束训练。设备的锻炼分钟只记在 2.5 的日表里，不在这里重复。
+### 3. Reference data
 
-### 2.5 健康周报
+Use the person's own short names. Saving reference data doesn't mean it was eaten that day. When a recipe, label or package size changes, note when the change applies; earlier meals keep the version used at the time.
 
-| 起止日期 | 日均步数 | 日均活动能量 kcal | 锻炼总分钟 | 平均已睡 | 静息心率 bpm | HRV ms | 各项有效天数 | 步数来源 | 生成时间 | 接收日期 | 待核对 |
-| --- | ---: | ---: | ---: | --- | ---: | ---: | --- | --- | --- | --- | --- |
+- Foods and takeaway: Short name | Brand, size or order | Label values and units | Usual portion and conversion | Source and date checked
+- Recipes: Name | Default ingredients, oil and method | Finished amount and portion size | Estimated nutrition per portion | Applies from
+- Raw-to-cooked and edible-portion ratios: Ingredient or batch | Starting weight and state | Weight and state after preparation | Ratio | Basis, date and scope
+- Batch cooking: record how the batch was made and its total once; meals note which batch and the amount actually taken. When taking from what's left, work out what's left first.
+- Historical baselines: Metric and unit | Period | Per day, per night or per workout | Valid count | Useful statistics | Source and limitations
+- Nutrition and supplement information: Date | Topic or product | Original ingredients and doses | Basis and limitations. Record what was actually taken separately by date.
 
-| 活动日期 | 步数 | 活动能量 kcal | 锻炼分钟 | 睡眠合计 | 首段睡眠开始 至 末段睡眠结束 | 静息心率 bpm | HRV ms | 步数来源 | 缺测与待核对 |
-| --- | ---: | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+### 4. Reviews and follow-ups
 
-周表由日表汇总，不另外累计。各项有效天数可以分开写，例如「步 7/7、睡 6/7、HRV 5/7」。生成时间看周报第二行，接收日期是发给 AI 的日期。生成时间只用来分辨版本，不能单凭它替换已确认的数据。日表按当地活动日期，每个日期一行；补发或跨天重跑时按日期对齐，不重复。跨天重跑的周期会互相重叠，周表按实际起止日期记录，重叠的周期不能相加。步数来源只写设备类别，例如「Apple Watch」「iPhone」，未核实写「未核实」，不保存设备名称或序列号。睡眠起止写实际日期，可能包含午睡。
+When a review was done and saving was allowed, record the period, data coverage, main findings, the adjustments the person confirmed and why, and the next step. Mark AI suggestions and options not yet decided as such, and keep them out of the current approach. Refer to the relevant dates rather than copying the daily table or the current approach.
 
-### 2.6 历史个人基准
-
-| 指标与单位 | 时间范围 | 统计粒度 | 有效样本 | P10 | 中位数 | P90 | 来源与限制 |
-| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-
-只摘录我关心、会影响判断的指标，不必搬入报告里的全部窗口。统计粒度写「按天」「按晚」或「按次」；按次统计的训练区分次数和有训练的天数。
-
-### 2.7 主观感受
-
-| 发生日期 | 相关入夜日（可选） | 睡眠质量、精神、饥饿、疲劳、训练感受或不适 | 相关背景 |
-| --- | --- | --- | --- |
-
-只记录描述，不推断生理机制。与睡眠无关的感受不必填入夜日。
-
-## 3. 个人知识库
-
-### 3.1 常用食物
-
-| 常用叫法 | 品牌、产品与规格 | 原始计量基准 | 能量（含单位） | 蛋白质 g | 碳水 g | 脂肪 g | 日常单位及换算 | 依据与核对日期 |
-| --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-
-营养列对应原始基准，保留标签原单位和原值。日常单位可用根、片、勺或半袋。只记录已知的换算，换规格后区分新旧版本。
-
-### 3.2 自制配方与份量换算
-
-| 名称或简称 | 默认配方、原料与用油 | 成品量与默认份量 | 每份营养估算 | 依据与适用范围 |
-| --- | --- | --- | --- | --- |
-
-单次加减写在餐次里。多次分餐或常用换算有需要时再用下面的表。
-
-| 食材或批次 | 起始重量及状态 | 处理后重量及状态 | 出肉率或生熟换算 | 依据、日期与适用范围 |
-| --- | --- | --- | --- | --- |
-
-| 批次与制作日期 | 整批成品量 | 本次取用日期与份量 | 剩余量 | 对应餐次 |
-| --- | --- | --- | --- | --- |
-
-区分实测和估算，分清按整批还是按剩余量取用。吃掉的份量只在餐次里计一次。
-
-### 3.3 营养资料与补充剂（按需）
-
-| 日期 | 主题或产品 | 结论、规格或每份含量 | 来源及适用限制 |
-| --- | --- | --- | --- |
-
-正在执行的方案写在第 1 章，这里保存资料和历史依据。
-
-## 4. 阶段复盘与交接
-
-| 周期 | 趋势与数据覆盖 | 营养及恢复 | 已确认的决定与理由 | 待验证的假设和下一步 |
-| --- | --- | --- | --- | --- |
-
-正在等待的信息 —（完成后移出）
-
-### 还想观察什么（按需）
-
-| 问题 | 观察起点与背景 | 需要对比的记录 | 何时回看 | 状态或结论 |
-| --- | --- | --- | --- | --- |
-
-需要跨几次复盘跟进时再填。已有结论可引用上面的复盘，避免重复抄写。
+Keep a to-do only for things that need watching across conversations, with when to look again. Once resolved, keep the useful conclusion and remove the finished to-do. At handover, build the summary from the content above; there's no need to maintain a separate status section.
