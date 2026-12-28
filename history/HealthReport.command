@@ -71,9 +71,9 @@ async function xmlStream(file){
  fail(unzipHint)
 }
 const fields={HeartRateVariabilitySDNN:'hrv',RestingHeartRate:'rest',WalkingHeartRateAverage:'walk',VO2Max:'vo2',OxygenSaturation:'oxy',RespiratoryRate:'breath',BodyMass:'kg',WaistCircumference:'waist',BodyFatPercentage:'fat',LeanBodyMass:'lean',StepCount:'steps',DistanceWalkingRunning:'dist',FlightsClimbed:'floors',ActiveEnergyBurned:'active',BasalEnergyBurned:'basal',AppleExerciseTime:'ex',SleepAnalysis:'sleep',HeartRate:'hr',HeartRateRecoveryOneMinute:'hrr',TimeInDaylight:'daylight',AppleStandHour:'stand',WalkingSpeed:'wspeed',WalkingStepLength:'wstep',WalkingDoubleSupportPercentage:'wdouble',WalkingAsymmetryPercentage:'wasym',AppleWalkingSteadiness:'steady',DistanceCycling:'bike',DistanceSwimming:'swim'};
-const sumKeys=['steps','active','basal','ex','dist','floors','daylight','stand','bike','swim'],onlyKeys=['hrv','rest'],measureKeys=['kg','waist','fat','lean'],zeroOk=[...sumKeys,'wasym'];
-const avgKeys=['hrv','rest','walk','vo2','breathN','oxyN','breath','oxy','hrAvg','hrSleep','hrr','wspeed','wstep','wdouble','wasym','steady'];
-const sparseKeys=['hrAvg','hrMed','hrMin','hrMax','hrSleep','hrr','daylight','stand','wspeed','wstep','wdouble','wasym','steady','bike','swim'];
+const sumKeys=['steps','active','basal','ex','dist','floors','daylight','stand','bike','swim'],onlyKeys=['hrv','rest','hrSleep'],measureKeys=['kg','waist','fat','lean'],zeroOk=[...sumKeys,'wasym'];
+const avgKeys=['hrv','rest','walk','vo2','breathN','oxyN','breath','oxy','hrAvg','hrSleep','hrWake','hrr','wspeed','wstep','wdouble','wasym','steady'];
+const sparseKeys=['hrAvg','hrMed','hrMin','hrMax','hrSleep','hrWake','hrr','daylight','stand','wspeed','wstep','wdouble','wasym','steady','bike','swim'];
 const kinds={watch:'Apple Watch',phone:'iPhone',other:'其他来源'},kindRank={watch:0,phone:1,other:2},ringStart='2015-04-24';
 const esc=v=>String(v??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
 function decode(s){return s.replace(/&(lt|gt|amp|quot|apos|#x[\da-fA-F]+|#\d+);/g,(_,x)=>x[0]==='#'?String.fromCodePoint(Math.min(0x10ffff,Number(x.slice(1).replace(/^x/,'0x')))):{lt:'<',gt:'>',amp:'&',quot:'"',apos:"'"}[x])}
@@ -114,10 +114,10 @@ const sportNames={TraditionalStrengthTraining:'传统力量',FunctionalStrengthT
 function fresh(){return {src:[],idx:new Map(),raw:new Map(),sleep:[],weights:[],resp:[],work:[],rings:new Map(),stepSources:new Set(),dups:0,skipped:0,n:0,unknown:new Set(),end:'',ringsDup:0,ringsConflict:0,other:new Map(),counts:new Map(),hrT:[],hrV:[],hrJ:[],hrD:[],hrDay:new Map(),ringSkipped:[]}}
 let db=fresh(),days=[],intervals=[],cache={},pre,recent,week;
 function source(a){
- let name=decode(a.sourceName||'未知来源'),dev=decode(a.device||''),watch=/model:\s*Watch|hardware:\s*Watch|Apple\s*Watch/i.test(dev)||/Apple\s*Watch|苹果手表|蘋果手錶/i.test(name);
- let model=(dev.match(/hardware:\s*([a-z]+\d+,\d+)/i)||[])[1]||'',id=JSON.stringify([name,watch,model]);
- let kind=watch?'watch':/model:\s*iPhone|hardware:\s*iPhone/i.test(dev)||!dev&&/iPhone/i.test(name)?'phone':'other';
- if(!db.idx.has(id)){db.idx.set(id,db.src.length);db.src.push({name,watch,model,kind})}return db.idx.get(id)
+ let name=decode(a.sourceName||'未知来源'),dev=decode(a.device||''),hw=(dev.match(/hardware:\s*([a-z]+\d+,\d+)/i)||[])[1]||'',model=(dev.match(/model:\s*([^,>]+)/i)||[])[1]?.trim()||'',m=model||hw;
+ let kind=m?(/^Watch/i.test(m)?'watch':/^iPhone/i.test(m)?'phone':'other'):/Apple\s*Watch|苹果手表|蘋果手錶/i.test(name)?'watch':/iPhone/i.test(name)?'phone':'other';
+ let id=JSON.stringify([kind,name,model,hw]);
+ if(!db.idx.has(id)){db.idx.set(id,db.src.length);db.src.push({name,watch:kind==='watch',model:hw||model,kind,key:id,no:0})}return db.idx.get(id)
 }
 function rawDay(d){if(!db.raw.has(d))db.raw.set(d,{dupe:new Set(),avg:{},groups:{}});return db.raw.get(d)}
 function addAvg(o,k,v){let a=o[k]??=[0,0];a[0]+=v;a[1]++}
@@ -193,11 +193,12 @@ async function parse(file){
  if(!db.n)fail('没有可用的相关记录。请检查文件内容和指标单位。');
  if(!valid(db.end)||db.end>'2200-01-01'||db.end<'1900-01-01')db.end=today();
  for(let o of db.raw.values())delete o.dupe;
+ db.src.map((s,i)=>[s.key,i]).sort((a,b)=>a[0]<b[0]?-1:1).forEach(([,i],n)=>db.src[i].no=n+1);
  db.idx.clear();normalize()
 }
 const keys={
  hrv:['HRV · SDNN','ms','heart'],rest:['静息心率','次/分','heart'],walk:['步行平均心率','次/分','heart'],vo2:['VO₂ Max','mL/kg/min','heart'],breathN:['睡眠呼吸频率','次/分','heart'],oxyN:['睡眠血氧','%','heart'],breath:['全天呼吸频率','次/分','heart'],oxy:['全天血氧','%','heart'],
- hrAvg:['心率日均值','次/分','heart'],hrMed:['心率日中位数','次/分','heart'],hrMin:['心率日最低','次/分','heart'],hrMax:['心率日最高','次/分','heart'],hrSleep:['睡眠期心率','次/分','heart'],hrr:['一分钟心率恢复','次/分','heart'],
+ hrAvg:['心率日均值','次/分','heart'],hrMed:['心率日中位数','次/分','heart'],hrMin:['心率日最低','次/分','heart'],hrMax:['心率日最高','次/分','heart'],hrSleep:['睡眠期心率','次/分','heart'],hrWake:['清醒非训练期心率（估算）','次/分','heart'],hrr:['一分钟心率恢复','次/分','heart'],
  sleep:['睡眠时长','分钟','sleep'],bedtime:['首段睡眠开始','时刻','sleep'],wake:['末段睡眠结束','时刻','sleep'],deep:['深睡','分钟','sleep'],rem:['REM','分钟','sleep'],core:['核心睡眠','分钟','sleep'],unspecified:['未分期睡眠','分钟','sleep'],awake:['睡眠间清醒','分钟','sleep'],
  awakeN:['清醒次数','次','sleep'],bouts:['已睡区间数','段','sleep'],longest:['最长连续已睡','分钟','sleep'],gap:['已睡区间最长间隔','分钟','sleep'],unknown:['无记录间隔','分钟','sleep'],
  kg:['体重','kg','activity'],waist:['腰围','cm','activity'],fat:['体脂率','%','activity'],lean:['瘦体重','kg','activity'],steps:['步数','步','activity'],dist:['步行跑步距离','km','activity'],floors:['爬楼层数','层','activity'],active:['活动能量','kcal','activity'],basal:['静息能量','kcal','activity'],ex:['锻炼分钟','分钟','activity'],
@@ -254,15 +255,29 @@ function normalize(){
  let j=0;
  for(let r of db.resp){while(j<intervals.length&&intervals[j].b<=r.t)j++;
  if(j<intervals.length&&intervals[j].a<=r.t)addAvg(rawDay(intervals[j].d).avg,r.k+'N',r.v)}
- const T=db.hrT,V=db.hrV,J=db.hrJ,D=db.hrD,order=Uint32Array.from(T.keys()).sort((a,b)=>T[a]-T[b]||J[a]-J[b]||V[a]-V[b]),per=[...db.hrDay.keys()].map(()=>[]);
- let prev=-1,kept=0;j=0;
+ const runs=list=>{let out=[];for(let p of list.sort((x,y)=>x.a-y.a)){let r=out.at(-1);if(r&&p.a<=r.b)r.b=Math.max(r.b,p.b);else out.push({a:p.a,b:p.b})}return out};
+ let ev=[],live=new Set(),asleep=[],from=0;db.sleepDays=new Set();
+ for(let r of db.sleep){if(r.key==='bed')continue;ev.push([r.lo,1,r],[r.hi,0,r]);if(r.key!=='awake'){db.sleepDays.add(local(r.lo,r.z).slice(0,10));db.sleepDays.add(local(r.hi,r.z2).slice(0,10))}}
+ ev.sort((x,y)=>x[0]-y[0]);
+ for(let [t,add,r] of ev){
+ if(t>from&&live.size){let top=null,rank=-1;for(let p of live){let v=p.key==='awake'?6:(p.key==='unspecified'?0:2)+Number(p.w);if(v>rank){rank=v;top=p}}if(top.key!=='awake')asleep.push({a:from,b:t})}
+ if(add)live.add(r);else live.delete(r);from=t}
+ const excl=runs([...asleep,...db.work.filter(w=>w.e.t>w.s.t).map(w=>({a:w.s.t,b:w.e.t}))]);
+ const T=db.hrT,V=db.hrV,J=db.hrJ,D=db.hrD,order=Uint32Array.from(T.keys()).sort((a,b)=>T[a]-T[b]||J[a]-J[b]||V[a]-V[b]),nDays=db.hrDay.size;
+ const all=Array.from({length:nDays},()=>[]),watch=Array.from({length:nDays},()=>[]),wakeAll=Array.from({length:nDays},()=>[]),wakeWatch=Array.from({length:nDays},()=>[]);
+ let prev=-1,kept=0,q=0;j=0;
  for(let x of order){
  if(prev>=0&&T[x]===T[prev]&&J[x]===J[prev]&&V[x]===V[prev]){db.dups++;db.n--;continue}
- prev=x;kept++;per[D[x]].push(V[x]);
- let t=T[x];while(j<intervals.length&&intervals[j].b<=t)j++;
- if(j<intervals.length&&intervals[j].a<=t)addAvg(rawDay(intervals[j].d).avg,'hrSleep',V[x])}
+ prev=x;kept++;const t=T[x],v=V[x],w=db.src[J[x]].watch,d=D[x];
+ all[d].push(v);if(w)watch[d].push(v);
+ while(j<intervals.length&&intervals[j].b<=t)j++;
+ if(j<intervals.length&&intervals[j].a<=t){const o=rawDay(intervals[j].d).avg;addAvg(o,'hrSleep',v);if(w)addAvg(o,'hrSleepWatch',v)}
+ while(q<excl.length&&excl[q].b<=t)q++;
+ if(!(q<excl.length&&excl[q].a<=t)){wakeAll[d].push(v);if(w)wakeWatch[d].push(v)}}
  if(kept)db.counts.set('hr',kept);
- [...db.hrDay.keys()].forEach((d,i)=>{let s=Float64Array.from(per[i]).sort();if(s.length)rawDay(d).hrS={hrAvg:s.reduce((a,b)=>a+b,0)/s.length,hrMed:pct(s,.5),hrMin:s[0],hrMax:s.at(-1),n:s.length};per[i]=null});
+ const sum=list=>{if(!list.length)return null;let s=Float64Array.from(list).sort();return {hrAvg:s.reduce((a,b)=>a+b,0)/s.length,hrMed:pct(s,.5),hrMin:s[0],hrMax:s.at(-1),n:s.length}};
+ const med=list=>list.length?{med:pct(Float64Array.from(list).sort(),.5),n:list.length}:{med:null,n:0};
+ [...db.hrDay.keys()].forEach((d,i)=>{const o=rawDay(d);o.hrS=sum(all[i]);o.hrSW=sum(watch[i]);o.hrW=med(wakeAll[i]);o.hrWW=med(wakeWatch[i]);all[i]=watch[i]=wakeAll[i]=wakeWatch[i]=null});
  db.hrT=[];db.hrV=[];db.hrJ=[];db.hrD=[];db.hrDay=new Map();db.resp=[];intervals=[];
  let seen=new Set(),last=null,unique=[];
  for(let w of db.work.sort((a,b)=>a.s.t-b.s.t)){
@@ -277,22 +292,26 @@ function normalize(){
 }
 // ==== 读取部分结束 ====
 const methodNotes=[
-'日期与均值。按档案中每条记录的当地日期统计，排除导出当天，跨时区时可能与手机当前显示不同。每个有记录的日期权重相同，缺失的日期不算入平均值，也不填为零。HRV、静息心率等先取每天的均值。体重、腰围、体脂率和瘦体重取每天最早一次，同一时刻有多条不同读数时按档案顺序选第一条并提示冲突，另有逐次明细。每日最早一次称重不等于空腹晨重。每日明细只列有记录的日期，包括明确的零值。训练按开始日归属。相同来源、指标、起止时间及数值相同的记录去重。',
-'活动。步数、距离、爬楼层数、日照时间、站立小时、骑行和游泳距离每个日期只选一个来源，不同来源不相加。默认按 Apple Watch、iPhone、其他来源的顺序取当天第一个有记录的类别，同一类别有多个来源时选样本数最多的一个，其他候选列在每日明细的「多来源待核对」中。设备型号无法识别的来源归为其他来源，不当作 iPhone。也可以只用 Apple Watch 或只用 iPhone，这时只有未选来源有步数的日期仍列在每日明细中，见「步数来源状态」。每日明细另列 Apple Watch 和 iPhone 各自的步数，个人基准里有按来源分开的步数，「步数来源概况」列出各来源的日期范围和记录条数。全天活动能量、锻炼分钟和站立小时逐项优先取活动圆环，包括零值，缺少时按单一来源合计。站立小时按「已站立」的小时数计。早于 Apple Watch 发售日 2015-04-24 的活动圆环视为占位数据，不计入。重复的圆环记录不会用空字段覆盖已有值，数值不同时采用档案中较后的一条。静息能量按单一来源合计，先选手表，再按样本数排序。单次训练的能量不加到全天活动能量。活动与静息能量是设备记录，不能直接当作实际热量缺口。',
+'日期与均值。可选指标是档案里可能没有的类型，例如心率恢复和游泳，档案中完全没有时不建列；有列但某天为空表示当天没有记录，不等于零；表中的 0 是档案明确记录的零。按档案中每条记录的当地日期统计，排除导出当天，跨时区时可能与手机当前显示不同。每个有记录的日期权重相同，缺失的日期不算入平均值，也不填为零。HRV、静息心率等先取每天的均值。体重、腰围、体脂率和瘦体重取每天最早一次，同一时刻有多条不同读数时按档案顺序选第一条并提示冲突，另有逐次明细。每日最早一次称重不等于空腹晨重。每日明细只列有记录的日期，包括明确的零值。训练按开始日归属。相同来源、指标、起止时间及数值相同的记录去重。',
+'活动。步数、距离、爬楼层数、能量、锻炼分钟、日照时间、站立小时、骑行和游泳距离每个日期只选一个来源，不同来源不相加。步数默认按 Apple Watch、iPhone、其他来源的顺序取当天第一个有记录的类别。其他指标先用 Apple Watch，没有手表记录时选样本数最多的来源。同类候选中选样本数最多的一个，样本数相同时按固定顺序选，结果不受档案里记录顺序影响，其他候选列在每日明细的「多来源待核对」中。设备型号无法识别的来源归为其他来源，不当作 iPhone。也可以只用 Apple Watch 或只用 iPhone，这时只有未选来源有步数的日期仍列在每日明细中，见「步数来源状态」。每日明细另列 Apple Watch 和 iPhone 各自的步数，个人基准里有按来源分开的步数，「步数来源概况」列出各来源的日期范围和记录条数。全天活动能量、锻炼分钟和站立小时逐项优先取活动圆环，包括零值，缺少时按单一来源合计。站立小时按「已站立」的小时数计。早于 Apple Watch 发售日 2015-04-24 的活动圆环视为占位数据，不计入。重复的圆环记录不会用空字段覆盖已有值，数值不同时采用档案中较后的一条。静息能量按单一来源合计，先选手表，再按样本数排序。单次训练的能量不加到全天活动能量。活动与静息能量是设备记录，不能直接当作实际热量缺口。',
 '睡眠。按入夜日归属，纳入开始于当天 18:00 至次日 14:00 前的片段，以片段开始时的当地时间判断。合并所有已睡片段，只扣除与明确清醒重叠的部分，不计单纯卧床。重叠时清醒优先，其次取手表的具体阶段，再取其他来源的具体阶段。只有笼统睡眠时不推算深睡和 REM。一晚只有卧床或清醒时，睡眠时长记为缺失。首段睡眠开始和末段睡眠结束是当晚已睡片段的最早和最晚时刻，可能包含午后补睡，不等于上床和起床时间，也不能相减得到睡眠时长。每日明细另列两者的完整当地日期时间。已睡区间数和最长连续已睡按相邻已睡片段合并后计算。清醒次数把相邻的清醒片段合为一次，没有清醒或分期记录的晚上清醒次数为空，表示未知，不等于零。无记录间隔是首末跨度中既没有已睡也没有明确清醒的分钟数，不能视为清醒。时长按绝对时间计算，跨夏令时也准确。晨间导出若睡眠尚未结束，应在醒后重新导出。',
 '心肺。HRV 使用 SDNN。睡眠呼吸频率和睡眠血氧只取已睡区间内开始的样本，另列全天呼吸频率和全天血氧。VO₂ Max、步行平均心率和一分钟心率恢复只读现有值。每日明细列出每项的样本数。不同设备、佩戴时长及测量条件会影响比较。',
-'心率。读取全部有效心率样本，按样本时间的当地日期归属，不逐条导出。每天给出样本均值、中位数、最低值、最高值和样本数。手表在训练和心率偏高时采样更密，样本均值会偏向这些时段，不是按时间加权的全天平均心率，中位数受此影响较小。睡眠期心率只取落在当晚实际已睡区间内的样本，按晚归属，不含清醒和卧床时段。所有来源的心率样本一起统计。',
+'心率。读取全部有效心率样本，按样本时间的当地日期归属，不逐条导出。每天给出样本均值、中位数、最低值、最高值和样本数。手表在训练时通常采样更密，这些时段在样本里的比重更大，可能影响全天的均值和中位数，它们不是按时间加权的全天平均。睡眠期心率只取落在当晚实际已睡区间内的样本，按晚归属，不含清醒和卧床时段。默认所有来源的心率一起统计，可以切换为只用 Apple Watch，这个设置同时作用于 HRV 和静息心率。',
+'清醒非训练期心率（估算）。每天的心率样本先排除所有已睡时段和已记录的训练时段，再取剩余样本的中位数，并列出样本数。已睡时段按所有已睡片段计算，包括午睡和夜间统计窗口以外的片段，清醒优先于已睡，单纯卧床不排除。训练时段用训练记录的开始和结束时间，跨午夜和重叠的训练先合并。时间区间左闭右开。没有记录为训练的走路等日常活动仍计入。当天没有睡眠记录时，无法排除睡眠时段，日表会标注。周期值是每日中位数的等权平均，个人基准的分位数也基于每日中位数。',
 '步态。步行速度、步长、双支撑时间占比、步态不对称和步行稳定性多由 iPhone 在走路时自动测量，按天取样本均值。档案中的百分比以 0 到 1 的小数记录，报告换算为百分数，步态不对称的 0 是有效值。这些数值受口袋位置和走路场景影响，适合看长期趋势。',
 '训练。相同类型和起止时刻的重复训练只统计一次。时间重叠的不同训练保留并标记。达到 120 分钟、缺少时长或时长大于起止跨度时标记为待确认，超过两小时也可能是正常训练，统计中仍包含这些记录。缺少时长时用起止时间估算。距离和最高心率只取该次训练自带的统计，不用全天数据补。没有训练记录的日期称为未记录训练日，不能证明当天未运动。',
-'个人基准。分别统计全部历史和截至导出日前一天的最近 365、180、90、28、7 个自然日。按日期截取窗口，不用最后 N 条记录代替。每个指标先按天或按晚得到一个值，再计算均值、中位数、P10、P25、P75、P90 和总体标准差。分位数用排序后 (n−1)×p 位置的线性插值。明确记录的零参与计算，缺失不补。有效数为 1 时只列该值，少于 7 时标注样本少。覆盖率是有记录的日期占窗口天数的比例，不会超过 100%。按次统计的训练时长，有效数是训练次数，另列有训练的日期数和每周平均次数。个人分位数只用于和自己比较，不是医疗阈值。'];
+'个人基准。分别统计全部历史和截至导出日前一天的最近 365、180、90、28、7 个自然日。按日期截取窗口，不用最后 N 条记录代替。每个指标先按天或按晚得到一个值，再计算均值、中位数、P10、P25、P75、P90 和总体标准差。分位数用排序后 (n−1)×p 位置的线性插值。明确记录的零参与计算，缺失不补。有效数为 1 时只列该值，少于 7 时标注样本少。覆盖率是有记录的日期占窗口天数的比例，不会超过 100%。按次统计的训练时长，有效数是训练次数，另列有训练的日期数和每周平均次数。个人分位数只用于和自己比较，不是医疗阈值。简报只含部分表，这里提到的个人基准、步数来源概况等表只在历史分析报告和详细报告中。'];
 function daily(){
  let only=$('only').value==='watch',src=$('source').value;
- const tag=id=>({watch:'手表',phone:'iPhone',other:'其他'})[db.src[id].kind]+' #'+(id+1),rank=id=>kindRank[db.src[id].kind];
+ const tag=id=>({watch:'手表',phone:'iPhone',other:'其他'})[db.src[id].kind]+' #'+db.src[id].no,rank=id=>kindRank[db.src[id].kind],key=id=>db.src[id].key;
  days=[];cache={};
  for(let d of [...db.raw.keys()].sort()){
  if(d>=db.end)continue;
  let o=db.raw.get(d),r={d,v:{...o.night},n:{},from:{},multi:{},conflicts:[],byKind:{},span:o.span,work:o.work||[]};
- if(o.hrS){for(let k of ['hrAvg','hrMed','hrMin','hrMax'])r.v[k]=o.hrS[k];r.n.hrAvg=o.hrS.n}
+ const hs=only?o.hrSW:o.hrS,hw=only?o.hrWW:o.hrW;
+ if(hs){for(let k of ['hrAvg','hrMed','hrMin','hrMax'])r.v[k]=hs[k];r.n.hrAvg=hs.n}
+ if(hw?.n){r.v.hrWake=hw.med;r.n.hrWake=hw.n;if(!db.sleepDays.has(d))r.wakeNoSleep=true}
+ if(o.hrS&&(o.hrSW?.n||0)<o.hrS.n)r.hrMixed=true;
  for(let k of names){
  let z=o.avg[only&&onlyKeys.includes(k)?k+'Watch':k];if(z){r.v[k]=z[0]/z[1];r.n[k]=z[1]}
  }
@@ -304,12 +323,13 @@ function daily(){
  if(k==='steps'&&src!=='auto')pool=pool.filter(([id])=>src==='watch'||src==='phone'?db.src[id].kind===src:id===Number(src));
  if(k==='steps'&&pool.length<all)r.excluded=true;
  if(!pool.length)continue;
- pool.sort((a,b)=>rank(a[0])-rank(b[0])||b[1][1]-a[1][1]);
- let [id,t]=pool[0],peers=pool.filter(([j])=>db.src[j].kind===db.src[id].kind);
- r.v[k]=t[0];r.from[k]=tag(id);
+ const st=k==='steps';
+ pool.sort((a,b)=>(st?rank(a[0])-rank(b[0]):Number(db.src[b[0]].watch)-Number(db.src[a[0]].watch))||b[1][1]-a[1][1]||(key(a[0])<key(b[0])?-1:1));
+ let [id,t]=pool[0],peers=pool.filter(([j])=>st?db.src[j].kind===db.src[id].kind:db.src[j].watch===db.src[id].watch);
+ r.v[k]=t[0];r.from[k]=tag(id);if(st)r.stepKind=db.src[id].kind;
  if(peers.length>1)r.multi[k]=peers.map(([j,z])=>tag(j)+' '+round(z[0],1)+'（'+z[1]+' 条'+(j===id?'，已选':'，未计入')+'）').join('；')
  }
- r.stepStatus=r.v.steps!=null?kinds[db.src[Number(r.from.steps.split('#')[1])-1].kind]:r.excluded?'仅未选来源有记录':'无记录';
+ r.stepStatus=r.v.steps!=null?kinds[r.stepKind]:r.excluded?'仅未选来源有记录':'无记录';
  if(r.work.length){
  r.v.sessions=r.work.length;r.v.flag=r.work.filter(w=>w.flags.length).length;
  const durations=r.work.filter(x=>x.dur!=null);if(durations.length){r.v.minutes=durations.reduce((n,w)=>n+w.dur,0);r.v.sessionAvg=r.v.minutes/durations.length}
@@ -345,7 +365,8 @@ const span=g=>g.lo+' 至 '+shift(g.hi,-1);
 const label=(g,p)=>p==='day'?g.lo:p==='week'?g.lo+' – '+shift(g.hi,-1).slice(5):g.lo.slice(0,p==='month'?7:4);
 function sportText(g){return [...g.types.entries()].map(([k,[n,t,c]])=>k+' '+n+'次'+(c?' / '+Math.round(t)+'分钟':'')).join('、')||'无训练记录'}
 const title=k=>keys[k][0]+' · '+keys[k][1];
-const srcLabel=()=>({auto:'每日单一来源，Apple Watch 优先，其次 iPhone，再其次其他来源',watch:'仅 Apple Watch',phone:'仅 iPhone'})[$('source').value]||'指定的单一来源 #'+(Number($('source').value)+1);
+const srcLabel=()=>({auto:'每日单一来源，Apple Watch 优先，其次 iPhone，再其次其他来源',watch:'仅 Apple Watch',phone:'仅 iPhone'})[$('source').value]||'指定的单一来源 #'+db.src[Number($('source').value)]?.no;
+const hrScope=()=>$('only').value==='watch'?'仅 Apple Watch':'所有来源';
 const cols=()=>names.filter(k=>!sparseKeys.includes(k)||days.some(r=>r.v[k]!=null)),sampleCols=()=>avgKeys.filter(k=>!sparseKeys.includes(k)||days.some(r=>r.n[k]));
 function firstWeightText(){let r=days.find(r=>r.v.kg!=null);return r?'首次称重 '+r.d+'，'+fmt('kg',r.v.kg)+' kg。':'档案中没有可用的称重记录。'}
 function noDaysReason(){
@@ -360,7 +381,7 @@ function gapRows(){
  for(let i=1;i<a.length;i++){let n=diff(a[i-1],a[i])-1;if(n>0)rows.push([shift(a[i-1],1),shift(a[i],-1),n])}
  return rows
 }
-function qualityNotes(){
+function qualityNotes(mode){
  const count=k=>days.reduce((n,r)=>n+Number(r.v[k]!=null),0),eff=effective();
  const missing=names.filter(k=>!count(k)&&!sparseKeys.includes(k)).map(k=>keys[k][0]),absent=sparseKeys.filter(k=>!count(k)).map(k=>keys[k][0]);
  const main=['hrv','rest','sleep','kg','steps','active','breathN','oxyN'];
@@ -373,7 +394,7 @@ function qualityNotes(){
  '训练记录共 '+db.work.length+' 次，其中 '+flagged+' 次请确认结束时间。超过两小时也可能是正常训练，统计中仍包含这些记录。',
  '过滤重复记录 '+db.dups+' 条，跳过无法解析或单位不支持的记录 '+db.skipped+' 条。',
  gaps.length?'档案中有 '+gaps.length+' 段完全没有支持指标记录的日期，共 '+gapDays+' 天，见「无记录区间」。':'档案首末日期之间每天都有支持指标的记录。'];
- const runs=[];for(let r of days){if(r.v.steps==null)continue;let s=r.stepStatus,x=runs.at(-1);if(x&&x.s===s){x.b=r.d;x.n++}else runs.push({s,a:r.d,b:r.d,n:1})}
+ const runs=[];for(let r of days){if(r.v.steps==null)continue;let s=r.stepStatus,x=runs.at(-1);if(x&&x.s===s&&diff(x.b,r.d)===1){x.b=r.d;x.n++}else runs.push({s,a:r.d,b:r.d,n:1})}
  if(new Set(runs.map(x=>x.s)).size>1){const long=runs.filter(x=>x.n>=14);q.push('步数来源类别有变化，设备更换前后的步数不宜直接比较，请对照「步数来源概况」和个人基准里按来源分开的步数。'+(long.length?'连续 14 天以上的区段：'+long.slice(-8).map(x=>x.s+' '+x.a+' 至 '+x.b+'（'+x.n+' 天）').join('；')+(long.length>8?'；更早还有 '+(long.length-8)+' 段':'')+'。':''))}
  if(db.ringSkipped.length)q.push('忽略 '+db.ringSkipped.length+' 条活动圆环（日期 '+[...new Set(db.ringSkipped)].sort().slice(0,5).join('、')+'）：早于 Apple Watch 发售日 '+ringStart+'，不可能是真实的圆环记录，属于导出中的占位数据。它们不参与日期范围、覆盖率、个人基准、年月周统计和无记录区间。');
  if(multi)q.push(multi+' 天的同一指标有多个同类来源，已按样本数选一个，未相加。请在每日明细的「多来源待核对」列确认。');
@@ -390,8 +411,13 @@ function qualityNotes(){
  if(sides.length)q.unshift(sides.join('；')+'，这些指标不计算变化。'+changeHint);
  if(missing.length)q.push('当前没有可用记录的指标为 '+missing.join('、')+'。');
  if(absent.length)q.push('档案中没有以下可选指标，报告不为它们建列：'+absent.join('、')+'。');
+ const mixed=days.filter(r=>r.hrMixed).length,noSleep=days.filter(r=>r.wakeNoSleep).length,longW=db.work.filter(w=>w.flags.includes('≥120 分钟')).length;
+ if(mixed)q.push(mixed+' 天的心率除 Apple Watch 外还有其他来源，例如胸带或第三方设备。'+($('only').value==='watch'?'当前只用 Apple Watch 的心率。':'当前所有来源一起统计，可以切换为只用 Apple Watch。'));
+ if(noSleep)q.push(noSleep+' 天有清醒非训练期心率，但当天没有睡眠记录，无法排除睡眠时段，这些日期的值可能包含睡眠中的心率，不代表全天清醒。');
+ if(longW&&days.some(r=>r.v.hrWake!=null))q.push('有 '+longW+' 次训练达到两小时，若其中有忘记结束的训练，清醒非训练期心率会少算这段时间的样本。');
+ q.push('来源按设备类别、来源名称和设备型号区分。名称和型号都相同的两台设备无法区分，会视为同一来源。');
  if(db.unknown.size)q.push('因单位或阶段无法识别而跳过的类型包括 '+[...db.unknown].join('、')+'。');
- return q
+ return mode==='brief'?q.map(t=>t.replace('，见「无记录区间」','，详见历史分析报告').replace('请对照「步数来源概况」和个人基准里按来源分开的步数','历史分析报告里有步数来源概况和按来源分开的步数基准')):q
 }
 const csvLine=row=>row.map(x=>{
  let t=String(x??'');
@@ -402,14 +428,14 @@ const txLabels={day:'每日',week:'每周',month:'每月',year:'每年'};
 const cell=(g,k)=>g.v[k]==null?'':clockKeys.includes(k)?fmt(k,g.v[k]):round(g.v[k],3);
 function dayRows(list=days){
  const ks=cols(),ss=sampleCols(),fs=sumKeys.filter(k=>ks.includes(k)),kd=Object.keys(kinds).filter(k=>days.some(r=>r.byKind[k]));
- return [['日期',...ks.map(title),...ss.map(k=>(k==='hrAvg'?'心率':keys[k][0])+'样本数'),'首段睡眠开始（当地日期时间）','末段睡眠结束（当地日期时间）',...fs.map(k=>keys[k][0]+'来源'),...kd.map(k=>'步数 · '+kinds[k]),'步数来源状态','多来源待核对','同刻读数冲突'],
- ...list.map(r=>[r.d,...ks.map(k=>cell(r,k)),...ss.map(k=>r.n[k]||0),r.span?.[0]||'',r.span?.[1]||'',...fs.map(k=>r.from[k]||''),...kd.map(k=>r.byKind[k]?round(r.byKind[k][0],3):''),r.stepStatus,Object.entries(r.multi).map(([k,t])=>keys[k][0]+'：'+t).join(' | '),r.conflicts.map(k=>keys[k][0]).join('、')])]
+ return [['日期',...ks.map(title),...ss.map(k=>(k==='hrAvg'?'心率':keys[k][0])+'样本数'),'首段睡眠开始（当地日期时间）','末段睡眠结束（当地日期时间）',...fs.map(k=>keys[k][0]+'来源'),...kd.map(k=>'步数 · '+kinds[k]),'步数来源状态','多来源待核对','同刻读数冲突',...(ks.includes('hrWake')?['清醒非训练期心率缺少睡眠记录']:[])],
+ ...list.map(r=>[r.d,...ks.map(k=>cell(r,k)),...ss.map(k=>r.n[k]||0),r.span?.[0]||'',r.span?.[1]||'',...fs.map(k=>r.from[k]||''),...kd.map(k=>r.byKind[k]?round(r.byKind[k][0],3):''),r.stepStatus,Object.entries(r.multi).map(([k,t])=>keys[k][0]+'：'+t).join(' | '),r.conflicts.map(k=>keys[k][0]).join('、'),...(ks.includes('hrWake')?[r.wakeNoSleep?'是':'']:[])])]
 }
 function periodRows(p,filtered=false){
  let range=filtered?+$('range').value:0,groups=(p==='day'?days.filter(r=>!range||r.d>=shift(db.end,-range)).map(r=>group(r.d,shift(r.d,1),[r])):series(p).filter(g=>!range||g.hi>shift(db.end,-range)));
  const ks=cols(),ss=sampleCols(),fs=sumKeys.filter(k=>ks.includes(k));
- let rows=[['起始日','结束日','区间天数',...ks.flatMap(k=>[title(k),keys[k][0]+'有效天数']),...ss.map(k=>(k==='hrAvg'?'心率':keys[k][0])+'样本数'),...fs.map(k=>keys[k][0]+'来源'),'训练类型与时长','心率来源筛选']];
- for(let g of groups)rows.push([g.lo,shift(g.hi,-1),g.len,...ks.flatMap(k=>[cell(g,k),g.n[k]||0]),...ss.map(k=>g.counts[k]||0),...fs.map(k=>[...(g.sources[k]||[])].join(' / ')),g.work.length?sportText(g):'',$('only').value]);
+ let rows=[['起始日','结束日','区间天数',...ks.flatMap(k=>[title(k),keys[k][0]+'有效天数']),...ss.map(k=>(k==='hrAvg'?'心率':keys[k][0])+'样本数'),...fs.map(k=>keys[k][0]+'来源'),'训练类型与时长','HRV 与心率来源']];
+ for(let g of groups)rows.push([g.lo,shift(g.hi,-1),g.len,...ks.flatMap(k=>[cell(g,k),g.n[k]||0]),...ss.map(k=>g.counts[k]||0),...fs.map(k=>[...(g.sources[k]||[])].join(' / ')),g.work.length?sportText(g):'',hrScope()]);
  return rows
 }
 function compareRows(){const ks=cols();return [['区间','开始','结束','天数',...ks.flatMap(k=>[title(k),keys[k][0]+'有效天数']),'训练类型与时长'],...[['参考期',pre],['近期',recent],['最近七天',week]].map(([k,g])=>[k,g.lo,shift(g.hi,-1),g.len,...ks.flatMap(n=>[cell(g,n),g.n[n]||0]),sportText(g)])]}
@@ -435,7 +461,7 @@ function stats(values){
  const mean=s.reduce((a,b)=>a+b,0)/n;
  return {n,mean,median:pct(s,.5),p10:pct(s,.1),p25:pct(s,.25),p75:pct(s,.75),p90:pct(s,.9),sd:Math.sqrt(s.reduce((a,b)=>a+(b-mean)**2,0)/n)}
 }
-const baselineKeys=['kg','waist','fat','lean','steps','dist','floors','active','basal','ex','stand','daylight','bike','swim','hrv','rest','walk','vo2','hrAvg','hrMed','hrMin','hrMax','hrSleep','hrr','sleep','breathN','oxyN','breath','oxy','wspeed','wstep','wdouble','wasym','steady'],coreBaseline=['kg','steps','active','basal','ex','hrv','rest','sleep'];
+const baselineKeys=['kg','waist','fat','lean','steps','dist','floors','active','basal','ex','stand','daylight','bike','swim','hrv','rest','walk','vo2','hrAvg','hrMed','hrMin','hrMax','hrSleep','hrWake','hrr','sleep','breathN','oxyN','breath','oxy','wspeed','wstep','wdouble','wasym','steady'],coreBaseline=['kg','steps','active','basal','ex','hrv','rest','sleep'];
 function baselineRows(){
  const rows=[['指标','单位','粒度','窗口','起始日','结束日','有效数','有效日期数','窗口天数','覆盖率','每周平均次数','均值','中位数','P10','P25','P75','P90','标准差','说明']];
  const first=days[0].d,last=shift(db.end,-1),r2=v=>v==null?'':round(v,2);
@@ -460,7 +486,7 @@ function stepSourceRows(){
  const span=archiveDays(),len=span.length?diff(span[0],db.end):0,acc={};
  for(let [d,o] of db.raw){if(d>=db.end||!o.groups.steps)continue;
  for(let [id,z] of o.groups.steps){let a=acc[db.src[id].kind]??={src:new Set(),n:0,days:new Set(),lo:d,hi:d};a.src.add(id);a.n+=z[1];a.days.add(d);if(d<a.lo)a.lo=d;if(d>a.hi)a.hi=d}}
- const used={};for(let r of days)if(r.v.steps!=null&&r.from.steps){let k=db.src[Number(r.from.steps.split('#')[1])-1].kind;used[k]=(used[k]||0)+1}
+ const used={};for(let r of days)if(r.stepKind)used[r.stepKind]=(used[r.stepKind]||0)+1;
  return [['来源类别','来源数','记录条数','有效日期数','首日','末日','覆盖率（占档案日期跨度）','作为当前步数的天数'],...Object.keys(kinds).filter(k=>acc[k]).map(k=>{const a=acc[k];return [kinds[k],a.src.size,a.n,a.days.size,a.lo,a.hi,len?round(a.days.size/len*100,1)+'%':'',used[k]||0]})]
 }
 function setPeriods(date,n){
@@ -482,13 +508,14 @@ function reportSections(mode){
  const head=['[Apple 健康历史 · '+modes[mode][0]+' · 格式 4]',
  '档案导出日 '+db.end+'，导出日不计入日统计。档案中可识别的记录日期 '+arch[0]+' 至 '+arch.at(-1)+'，共 '+arch.length+' 天。按当前来源设置有数据的日期 '+eff[0].d+' 至 '+eff.at(-1).d+'，共 '+eff.length+' 天。',
  '参考期 '+span(pre)+'（'+pre.len+' 天），近期 '+span(recent)+'（'+recent.len+' 天），最近七天 '+span(week)+'。比较起点 '+$('cut').value+'，窗口 '+$('window').value+' 天。'+firstWeightText(),
- '步数来源：'+srcLabel()+'。HRV 和静息心率：'+($('only').value==='all'?'取所有来源':'仅取识别的 Apple Watch')+'。心率：所有来源。来源编号只在本报告内有效，不含设备名称。',
+ '步数来源：'+srcLabel()+'。HRV、静息心率、心率日统计、睡眠期心率和清醒非训练期心率：'+hrScope()+'。步行平均心率、一分钟心率恢复、呼吸频率、血氧和 VO₂ Max 不受这个设置影响，取所有来源。训练表里的平均和最高心率来自该次训练自带的统计。来源编号只在本报告内有效，不含设备名称。',
  '只统计以下指标：'+cols().map(k=>keys[k][0]).join('、')+'。档案中没有记录的可选指标不建列。Apple 健康中的其他数据不在本报告内。',
  omitted,
  '缺失的日期不计入平均值，也不填为零。各表描述同一批记录，不能相加。本文件只包含数据和统计说明。',
- '与格式 3 的区别：默认步数来源改为每日单一来源、Apple Watch 优先、其次 iPhone；新增「步数来源概况」表，每日明细新增 Apple Watch 和 iPhone 各自的步数；新增心率日均值、日中位数、日最低、日最高、睡眠期心率、一分钟心率恢复、日照时间、站立小时、步行速度、步长、双支撑时间占比、步态不对称、步行稳定性、骑行和游泳距离，档案中没有的不建列；个人基准新增「有效日期数」和「每周平均次数」两列，覆盖率改为有记录的日期占窗口天数；早于 2015-04-24 的占位活动圆环不再计入。',
+ '与格式 3 的区别：默认步数来源改为每日单一来源、Apple Watch 优先、其次 iPhone；新增「步数来源概况」表，每日明细新增 Apple Watch 和 iPhone 各自的步数；新增心率日均值、日中位数、日最低、日最高、睡眠期心率、清醒非训练期心率（估算）、一分钟心率恢复、日照时间、站立小时、步行速度、步长、双支撑时间占比、步态不对称、步行稳定性、骑行和游泳距离，档案中没有的不建列；个人基准新增「有效日期数」和「每周平均次数」两列，覆盖率改为有记录的日期占窗口天数；早于 2015-04-24 的占位活动圆环不再计入；HRV 与心率来源设置同时作用于心率日统计、睡眠期心率和清醒非训练期心率，表头列名改为「HRV 与心率来源」。',
  '格式 3 与格式 2 的区别：新增个人基准、体成分明细和无记录区间。每日明细新增清醒次数、已睡区间数、最长连续已睡、已睡区间最长间隔、无记录间隔、首末睡眠的完整日期时间、腰围、体脂率、瘦体重、步行跑步距离、爬楼层数、全部心肺指标的样本数和步数来源状态，「体重同刻冲突」改为「同刻读数冲突」。训练新增最高心率、距离和是否计入统计，体重明细新增同刻冲突。历史分析报告不再含逐段睡眠，改由详细报告提供。'];
- const s=[{head:head[0],lines:[...head.slice(1),'[统计方法]',...methodNotes,'[覆盖率与质量]',...qualityNotes()]}];
+ const onlyFull=t=>mode==='brief'?t.replace(/「(步数来源概况|无记录区间|个人基准|体成分明细)」/g,'历史分析报告中的「$1」'):t;
+ const s=[{head:head[0],lines:[...head.slice(1),'[统计方法]',...methodNotes,'[覆盖率与质量]',...qualityNotes(mode)].map(onlyFull)}];
  if(mode==='brief'){
  const lo=shift(db.end,-28),alo=shift(db.end,-365);
  s.push(tableSection('阶段对比',compareRows()),tableSection('每月',periodRows('month')),tableSection('最近 28 天每日 · '+lo+' 至 '+shift(db.end,-1),dayRows(days.filter(r=>r.d>=lo))),tableSection('需要确认的日期 · '+alo+' 至 '+shift(db.end,-1),anomalyRows(alo)));
@@ -543,8 +570,9 @@ const usage=`用法：bash HealthReport.command [--detailed | --brief] [--watch-
 不加参数：生成历史分析报告 Health-Report-日期.txt，含全部年份的每日记录、训练、称重和每晚睡眠统计。
 --detailed：生成详细报告 Health-Detailed-日期.txt，另含逐段睡眠时间。旧版不加参数时附带的睡眠片段改由这个参数提供。
 --brief：生成给 AI 的简报 Health-Brief-日期.txt，仅最近 28 天有逐日记录。
---watch-only：步数只用 Apple Watch。默认每天只取一个来源，有手表记录用手表，没有时用 iPhone。
-需要指定某一个设备时，请用 Safari 或 Chrome 打开 history/HealthHistory.html。`;
+--watch-only：步数只用 Apple Watch，不影响心率等其他指标。默认每天只取一个来源，有手表记录用手表，没有时用 iPhone。
+HRV 与心率默认取所有来源。需要只用 Apple Watch 的心率，或指定某一个步数设备时，请用网页。
+网页：用 Safari 或 Chrome 打开 history/HealthHistory.html。`;
 const args=process.argv.slice(2),flags=args.filter(a=>a.startsWith('-')),files=args.filter(a=>!a.startsWith('-'));
 const unknownFlags=flags.filter(a=>!['--brief','--detailed','--watch-only','--help','-h'].includes(a));
 if(flags.includes('--watch-only'))options.source.value='watch';
