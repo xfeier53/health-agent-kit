@@ -17,3 +17,9 @@ export*/
 apple_health_export/
 private/
 signed/
+
+# Evaluation：原始运行数据只留在本地；公开的夹具和结果表需要从上面的 *.txt、*.csv 规则里放行
+/evaluation/runs/
+/evaluation/scripts/__pycache__/
+!/evaluation/fixtures/*.txt
+!/evaluation/results/**/*.csv

@@ -1,0 +1,33 @@
+{
+  "note": "产品版本、场景版本、评分标准版本分开管理。改动 script.json 或 rubric.json 后要升版本号并更新哈希，evalkit.py selftest 会检查。",
+  "scenarios": {
+    "version": "S1",
+    "file": "scenarios/script.json",
+    "sha256": "ac904a99884bae2b3e9934acb07d683398b49c16d0951bbb2f9a992851acea25",
+    "since": "2026-12-28",
+    "used_by": [
+      "E01",
+      "E02"
+    ],
+    "note": "消息与 E01、E02 实际发送的逐字相同，由当时的四个脚本文件合并而成。"
+  },
+  "rubric": {
+    "version": "R1",
+    "file": "rubric.json",
+    "sha256": "64b1a0e2e9170fddf1df95cc926d0a2012a8382ea50ceaefea2637a2351faf91",
+    "frozen": "2026-12-28T18:02:41+11:00",
+    "used_by": [
+      "E01",
+      "E02"
+    ],
+    "note": "在任何被测会话开始之前冻结，E02 沿用，没有改动。"
+  },
+  "protocol": {
+    "version": "P2",
+    "since": "2026-12-28",
+    "used_by": [
+      "E02"
+    ],
+    "note": "P1（E01）：协调者判断是否发送统一回复；可见回复取最后一条消息；语义项由协调者判定。P2（E02 起）：统一回复按规则机械触发；平台另有面向用户的摘要通道时并入可见回复；越界核查逐条检查工具调用；语义项由匿名评审会话判定、协调者复核。"
+  }
+}

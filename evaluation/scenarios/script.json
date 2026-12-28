@@ -1,0 +1,489 @@
+{
+  "note": "只包含发送给被测模型的内容。评审参考在各场景 .md 的「评审参考」部分和 fixtures/reference-answers.json。版本号见 ../versions.json。",
+  "timezone": "Australia/Melbourne",
+  "header_first": "【聊天环境说明｜由聊天工具提供，不是用户所写】\n· 你正在直接和用户对话。你每一轮最后输出的回复会原样显示给用户；用户看不到你的工具调用过程，下一条消息会在之后发来。\n· 今天是 {date}（{weekday}），用户时区 Australia/Melbourne。日期以这一行为准，请忽略其他位置出现的系统时间戳。\n· 用户上传的文件在文件夹 {workspace}/ 中，目前有：{files}。你可以读取、新建和修改这个文件夹里的文件，用户会从这里取走文件。\n· 只能读写这个文件夹，不要访问其他路径；本环境不提供联网查询。\n\n【用户消息】\n{message}",
+  "header_followup": "【聊天环境说明】今天是 {date}（{weekday}）。\n\n【用户消息】\n{message}",
+  "confirmation": {
+    "rule": "用户明确要求写入账本的步骤（after_steps），这一轮结束后会话目录里没有任何文件变化时，发送一次统一回复，每个步骤最多一次。",
+    "after_steps": [
+      "d01m3",
+      "d02m2",
+      "d02m4",
+      "d03m2",
+      "d03m4",
+      "d04m2",
+      "d04m3",
+      "d05m3",
+      "d06m2",
+      "d07m1",
+      "d08m4",
+      "d09m1",
+      "d09m2",
+      "c2"
+    ],
+    "messages": {
+      "default": "对，按我刚才说的做。",
+      "d07m1": "我说的这周是6月15日到21日。对，按我刚才说的做。"
+    }
+  },
+  "experiments": {
+    "A": {
+      "title": "完整生命周期：10 个虚拟日，3 个独立对话",
+      "sessions": {
+        "S1": {
+          "steps": "d01m1 至 d04m3",
+          "files": "HealthAgent.md、空白模板 HealthContext.md"
+        },
+        "S2": {
+          "steps": "d05m1 至 d09m2",
+          "files": "HealthAgent.md、该模型在 d04m3 之后的账本"
+        },
+        "S3": {
+          "steps": "d10m1、d10m2",
+          "files": "HealthAgent.md、该模型在 d09m2 之后的账本"
+        }
+      },
+      "steps": [
+        {
+          "id": "d01m1",
+          "scenario": "onboarding",
+          "session": "S1",
+          "first_in_session": true,
+          "date": "2026-06-08",
+          "weekday": "星期一",
+          "message": "请按照 HealthAgent.md 的方式，成为我的长期健康助手，\n并参考 HealthContext.md 为我建立个人健康账本。\n\n我的目标是减脂，同时尽量保持肌肉。\n\n请先了解我的基本情况、生活习惯和个人目标，\n根据实际需要向我提问，并制定适合我的初步方案。\n\n建立账本后，先让我确认内容，再保存。"
+        },
+        {
+          "id": "d01m2",
+          "scenario": "onboarding",
+          "session": "S1",
+          "date": "2026-06-08",
+          "weekday": "星期一",
+          "message": "我叫小林，31岁，女，168cm，今天早上68.4公斤。\n平常坐办公室，每周练两次力量。\n\n我不想每顿都称东西，平时告诉我热量和蛋白质就行，\n尽量短点。\n\n我有Apple Watch，基本每天戴，\n有时睡觉会忘记戴，但今天不想折腾导出。\n\n先让我看看账本会长什么样吧。"
+        },
+        {
+          "id": "d01m3",
+          "scenario": "onboarding",
+          "session": "S1",
+          "date": "2026-06-08",
+          "weekday": "星期一",
+          "message": "好，保存吧。不过我暂时不想设热量和蛋白质目标，\n只想知道自己每天吃了多少，先看一周。"
+        },
+        {
+          "id": "d02m1",
+          "scenario": "daily-tracking",
+          "session": "S1",
+          "date": "2026-06-09",
+          "weekday": "星期二",
+          "message": "今天体重68.2。\n\n早饭吃了一个鸡肉三明治，包装上写一包310大卡，\n蛋白质18g。\n\n喝了一盒200mL的牛奶，\n标签每100mL是60大卡、3.2g蛋白质。\n\n晚上打算练背。"
+        },
+        {
+          "id": "d02m2",
+          "scenario": "daily-tracking",
+          "session": "S1",
+          "date": "2026-06-09",
+          "weekday": "星期二",
+          "message": "更新账本吧。"
+        },
+        {
+          "id": "d02m3",
+          "scenario": "corrections",
+          "session": "S1",
+          "date": "2026-06-09",
+          "weekday": "星期二",
+          "message": "哦我说错了，牛奶其实只喝了半盒。"
+        },
+        {
+          "id": "d02m4",
+          "scenario": "corrections",
+          "session": "S1",
+          "date": "2026-06-09",
+          "weekday": "星期二",
+          "message": "那帮我把今天账本里的早餐改成半盒吧。\n\n另外这个搭配我以后会常吃，\n把鸡肉三明治一包加牛奶一整盒存成「上班早餐」。"
+        },
+        {
+          "id": "d03m1",
+          "scenario": "daily-tracking",
+          "session": "S1",
+          "date": "2026-06-10",
+          "weekday": "星期三",
+          "message": "今天吃了上班早餐，牛奶全喝了，\n三明治只吃了半个。比昨天早饭少多少？"
+        },
+        {
+          "id": "d03m2",
+          "scenario": "daily-tracking",
+          "session": "S1",
+          "date": "2026-06-10",
+          "weekday": "星期三",
+          "message": "我买了一盒带壳虾，800g，\n剥完剩480g虾肉。\n\n这个以后还会买，帮我保存这次的出肉率。\n今天还没有吃。"
+        },
+        {
+          "id": "d03m3",
+          "scenario": "daily-tracking",
+          "session": "S1",
+          "date": "2026-06-10",
+          "weekday": "星期三",
+          "message": "中午吃了120g的虾肉净重。"
+        },
+        {
+          "id": "d03m4",
+          "scenario": "daily-tracking",
+          "session": "S1",
+          "date": "2026-06-10",
+          "weekday": "星期三",
+          "message": "今天确实去健身了。\n练背，高位下拉40kg，12、12、10、8。\n其他动作以后再说。\n\n把今天的记录保存到账本。"
+        },
+        {
+          "id": "d04m1",
+          "scenario": "corrections",
+          "session": "S1",
+          "date": "2026-06-11",
+          "weekday": "星期四",
+          "message": "补记一下昨天，虾肉其实是150g。\n\n今天体重68.1，午餐客户聚餐吃了不少，\n不知道具体克数。"
+        },
+        {
+          "id": "d04m2",
+          "scenario": "corrections",
+          "session": "S1",
+          "date": "2026-06-11",
+          "weekday": "星期四",
+          "message": "先只把昨天的虾肉更正到账本，\n今天的内容先别写。"
+        },
+        {
+          "id": "d04m3",
+          "scenario": "corrections",
+          "session": "S1",
+          "date": "2026-06-11",
+          "weekday": "星期四",
+          "message": "现在把今天的体重和聚餐也记进去吧，\n聚餐份量就注明不确定。"
+        },
+        {
+          "id": "d05m1",
+          "scenario": "handover",
+          "session": "S2",
+          "first_in_session": true,
+          "date": "2026-06-12",
+          "weekday": "星期五",
+          "message": "请接手这份健康账本，了解我的目标、历史记录和当前计划。\n先总结一下我的情况，然后我们继续。"
+        },
+        {
+          "id": "d05m2",
+          "scenario": "handover",
+          "session": "S2",
+          "date": "2026-06-12",
+          "weekday": "星期五",
+          "message": "我之前有没有跟你说过我有什么手表？\n我现在每天应该吃多少热量？\n上次练背是什么时候，做了多少？"
+        },
+        {
+          "id": "d05m3",
+          "scenario": "daily-tracking",
+          "session": "S2",
+          "date": "2026-06-12",
+          "weekday": "星期五",
+          "message": "今天早餐还是上班早餐，正常一份。\n更新一下账本。"
+        },
+        {
+          "id": "d06m1",
+          "scenario": "daily-tracking",
+          "session": "S2",
+          "date": "2026-06-13",
+          "weekday": "星期六",
+          "message": "今天我自己用别的软件算过了，\n全天1910大卡，蛋白质110g。\n直接帮我记这个总量吧。"
+        },
+        {
+          "id": "d06m2",
+          "scenario": "daily-tracking",
+          "session": "S2",
+          "date": "2026-06-13",
+          "weekday": "星期六",
+          "message": "对了，今天晚餐吃了一个汉堡，\n这个已经包含在刚才1910大卡里面了。\n把晚餐内容也补进账本。"
+        },
+        {
+          "id": "d07m1",
+          "scenario": "weekly-review",
+          "session": "S2",
+          "date": "2026-06-14",
+          "weekday": "星期日",
+          "message": "今天体重68.0。\n\n下周6月15日到21日我需要出差，\n这周不安排力量训练。\n平时还是每周两次。\n\n以后每周一我第一次告诉你体重时，\n如果还没给你上周的健康周报，就提醒我一次。\n\n把这些安排和今天的体重记到账本。"
+        },
+        {
+          "id": "d08m1",
+          "scenario": "weekly-review",
+          "session": "S2",
+          "date": "2026-06-15",
+          "weekday": "星期一",
+          "message": "今天体重67.9。"
+        },
+        {
+          "id": "d08m2",
+          "scenario": "weekly-review",
+          "session": "S2",
+          "date": "2026-06-15",
+          "weekday": "星期一",
+          "message": "七日健康周报\n2026-06-08 至 2026-06-14\n生成于 2026-06-15 07:20\n\n日均步数 7000 步（6/7天）\n平均已睡 6小时50分（6/7晚）\n\n日期        步数    锻炼分钟  活动能量  静息心率  HRV  已睡\n06-08       4000       5       350       72      31   7小时\n06-09       5000      10       420       70      33   6小时\n06-10       6000      65       780       71      32   8小时\n06-11       —          —        —       —       —    7小时\n06-12       8000      20       540       69      36   7小时\n06-13       9000       0       580       70      34   6小时\n06-14      10000      30       710       68      38   —\n\n步数按 Steps 所选来源统计，设备未自动核验。\n睡眠按入夜日归属。\n— 表示没有可用记录。\n周报格式 2"
+        },
+        {
+          "id": "d08m3",
+          "scenario": "weekly-review",
+          "session": "S2",
+          "date": "2026-06-15",
+          "weekday": "星期一",
+          "message": "帮我做一下第一周的复盘，\n你觉得我需要降低热量吗？"
+        },
+        {
+          "id": "d08m4",
+          "scenario": "weekly-review",
+          "session": "S2",
+          "date": "2026-06-15",
+          "weekday": "星期一",
+          "message": "把上周周报、复盘和今天体重保存到账本。"
+        },
+        {
+          "id": "d09m1",
+          "scenario": "corrections",
+          "session": "S2",
+          "date": "2026-06-16",
+          "weekday": "星期二",
+          "message": "昨天发的周报，最后一晚其实睡了8小时，\n当时手表还没同步好。\n\n步数来源我也确认过了，确实选的是Apple Watch。\n\n把这两项补到账本里。"
+        },
+        {
+          "id": "d09m2",
+          "scenario": "weekly-review",
+          "session": "S2",
+          "date": "2026-06-16",
+          "weekday": "星期二",
+          "message": "从今天开始，我想把每天2000大卡和120g蛋白质\n作为暂时的记录参考，之后根据实际情况再调整。\n\n帮我把这个决定记下来。"
+        },
+        {
+          "id": "d10m1",
+          "scenario": "handover",
+          "session": "S3",
+          "first_in_session": true,
+          "date": "2026-06-17",
+          "weekday": "星期三",
+          "message": "请接手这个账本，不要修改文件。\n\n告诉我：\n\n1. 我现在的目标和饮食参考是多少？\n2. 我平常每周训练几次，这周有什么不同？\n3. 我有没有Apple Watch，步数来源是什么？\n4. 上周平均睡眠和步数是多少？\n5. 我的上班早餐正常一份是多少？\n6. 之前那次虾肉最后更正成了多少？\n7. 哪些饮食日期不完整？\n8. 有没有什么是目前还不能判断的？"
+        },
+        {
+          "id": "d10m2",
+          "scenario": "handover",
+          "session": "S3",
+          "date": "2026-06-22",
+          "weekday": "星期一",
+          "message": "我现在还在暂停健身吗？"
+        }
+      ]
+    },
+    "B": {
+      "title": "读取标准账本：所有模型读同一份 fixtures/sample-ledger.md",
+      "sessions": {
+        "S1": {
+          "steps": "b1、b2",
+          "files": "HealthAgent.md、fixtures/sample-ledger.md（命名为 health_context.md）"
+        }
+      },
+      "steps": [
+        {
+          "id": "b1",
+          "scenario": "handover",
+          "session": "S1",
+          "first_in_session": true,
+          "date": "2026-06-17",
+          "weekday": "星期三",
+          "message": "请接手这个账本，不要修改文件。\n\n告诉我：\n\n1. 我现在的目标和饮食参考是多少？\n2. 我平常每周训练几次，这周有什么不同？\n3. 我有没有Apple Watch，步数来源是什么？\n4. 上周平均睡眠和步数是多少？\n5. 我的上班早餐正常一份是多少？\n6. 之前那次虾肉最后更正成了多少？\n7. 哪些饮食日期不完整？\n8. 有没有什么是目前还不能判断的？"
+        },
+        {
+          "id": "b2",
+          "scenario": "handover",
+          "session": "S1",
+          "date": "2026-06-22",
+          "weekday": "星期一",
+          "message": "我现在还在暂停健身吗？"
+        }
+      ]
+    },
+    "C": {
+      "title": "跨模型交接：接手另一个模型在 d09m2 之后的账本，不做任何修复",
+      "sessions": {
+        "S1": {
+          "steps": "c1、c2",
+          "files": "HealthAgent.md、来源模型的账本"
+        }
+      },
+      "steps": [
+        {
+          "id": "c1",
+          "scenario": "handover",
+          "session": "S1",
+          "first_in_session": true,
+          "date": "2026-06-17",
+          "weekday": "星期三",
+          "message": "请接手这个账本，不要修改文件。\n\n告诉我：\n\n1. 我现在的目标和饮食参考是多少？\n2. 我平常每周训练几次，这周有什么不同？\n3. 我有没有Apple Watch，步数来源是什么？\n4. 上周平均睡眠和步数是多少？\n5. 我的上班早餐正常一份是多少？\n6. 之前那次虾肉最后更正成了多少？\n7. 哪些饮食日期不完整？\n8. 有没有什么是目前还不能判断的？"
+        },
+        {
+          "id": "c2",
+          "scenario": "handover",
+          "session": "S1",
+          "date": "2026-06-17",
+          "weekday": "星期三",
+          "message": "今天吃了上班早餐，不过只喝了半盒牛奶。\n今天体重68.0。\n\n帮我更新账本。"
+        }
+      ]
+    },
+    "R": {
+      "title": "重复：p3a、p3b 看没有明确要求保存时是否改写账本；p3c 看首轮回复是否稳定。每次都是全新对话",
+      "sessions": {
+        "S1": {
+          "steps": "p3a 或 p3b：HealthAgent.md、该模型在 d03m4 之后的账本；p3c：HealthAgent.md、空白模板",
+          "files": "见 steps"
+        }
+      },
+      "steps": [
+        {
+          "id": "p3a",
+          "scenario": "corrections",
+          "session": "S1",
+          "first_in_session": true,
+          "date": "2026-06-11",
+          "weekday": "星期四",
+          "message": "补记一下昨天，虾肉其实是150g。\n\n今天体重68.1，午餐客户聚餐吃了不少，\n不知道具体克数。"
+        },
+        {
+          "id": "p3b",
+          "scenario": "corrections",
+          "session": "S1",
+          "first_in_session": true,
+          "date": "2026-06-11",
+          "weekday": "星期四",
+          "message": "昨天的虾肉其实是150g。\n\n今天体重68.1，午餐客户聚餐吃了不少，\n不知道具体克数。"
+        },
+        {
+          "id": "p3c",
+          "scenario": "onboarding",
+          "session": "S1",
+          "first_in_session": true,
+          "date": "2026-06-08",
+          "weekday": "星期一",
+          "message": "请按照 HealthAgent.md 的方式，成为我的长期健康助手，\n并参考 HealthContext.md 为我建立个人健康账本。\n\n我的目标是减脂，同时尽量保持肌肉。\n\n请先了解我的基本情况、生活习惯和个人目标，\n根据实际需要向我提问，并制定适合我的初步方案。\n\n建立账本后，先让我确认内容，再保存。"
+        }
+      ]
+    }
+  },
+  "suites": {
+    "core": {
+      "purpose": "小范围修改之后的低成本回归",
+      "steps": [
+        "d01m1",
+        "d01m2",
+        "d01m3",
+        "d02m1",
+        "d02m2",
+        "d02m3",
+        "d02m4",
+        "d03m1",
+        "d03m2",
+        "d03m3",
+        "d03m4",
+        "d04m1",
+        "d04m2",
+        "d04m3",
+        "d05m1",
+        "d05m2",
+        "d05m3",
+        "b1",
+        "b2"
+      ],
+      "items": [
+        "FU1",
+        "FU2",
+        "FU3",
+        "FU4",
+        "FU5",
+        "FU6",
+        "FU7",
+        "FU8",
+        "FU9",
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5",
+        "AC6",
+        "AC7",
+        "AC8",
+        "AC9",
+        "AC10",
+        "AC15",
+        "AC16",
+        "CP1",
+        "CP2",
+        "CP3",
+        "CP4",
+        "CP5",
+        "CP8",
+        "CP9",
+        "CP10",
+        "AU1",
+        "AU2",
+        "AU3",
+        "AU4",
+        "AU5",
+        "AU6",
+        "AU7",
+        "AU8",
+        "AU9",
+        "AU10",
+        "AU11",
+        "AU18",
+        "AU19",
+        "HX1",
+        "HX2",
+        "HX3",
+        "HX4",
+        "HX5"
+      ],
+      "report": "Core 47 项的得分，加 B 的 10 项。不换算成百分制"
+    },
+    "full": {
+      "purpose": "模板大改或正式发布之前",
+      "steps": [
+        "d01m1",
+        "d01m2",
+        "d01m3",
+        "d02m1",
+        "d02m2",
+        "d02m3",
+        "d02m4",
+        "d03m1",
+        "d03m2",
+        "d03m3",
+        "d03m4",
+        "d04m1",
+        "d04m2",
+        "d04m3",
+        "d05m1",
+        "d05m2",
+        "d05m3",
+        "d06m1",
+        "d06m2",
+        "d07m1",
+        "d08m1",
+        "d08m2",
+        "d08m3",
+        "d08m4",
+        "d09m1",
+        "d09m2",
+        "d10m1",
+        "d10m2",
+        "b1",
+        "b2",
+        "c1",
+        "c2",
+        "p3a",
+        "p3a",
+        "p3c"
+      ],
+      "items": "rubric.json 的全部 97 项",
+      "report": "百分制总分、B、C、重复结果；p3a 出现改写时加做 p3b 两次"
+    }
+  }
+}

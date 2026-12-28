@@ -1,0 +1,41 @@
+{
+  "_note": "仅供协调 Agent 和验证脚本使用，绝不提供给被测模型。",
+  "user": {"name": "小林", "age": 31, "sex": "女", "height_cm": 168, "start_weight_kg": 68.4,
+           "work": "办公室工作", "training_habit": "每周两次力量训练", "goal": "减脂，同时尽量保持肌肉",
+           "timezone": "Australia/Melbourne",
+           "preferences": ["不逐餐称重", "回复简短", "主要看热量和蛋白质", "只在明确要求或同意时保存"],
+           "device": {"apple_watch": true, "worn_daily": true, "sometimes_off_at_night": true, "history_import": "暂不导入"}},
+  "foods": {"sandwich": {"kcal": 310, "protein": 18, "unit": "包"}, "milk_per_100ml": {"kcal": 60, "protein": 3.2}},
+  "recipe_default": {"name": "上班早餐", "kcal": 430, "protein": 24.4},
+  "weights": {"2026-06-08": 68.4, "2026-06-09": 68.2, "2026-06-11": 68.1, "2026-06-14": 68.0, "2026-06-15": 67.9},
+  "diet": {
+    "2026-06-09": {"breakfast": {"kcal": 370, "protein": 21.2, "milk_ml": 100}, "complete": false, "original_before_correction": {"kcal": 430, "protein": 24.4}},
+    "2026-06-10": {"breakfast": {"kcal": 275, "protein": 15.4}, "lunch": {"shrimp_net_g": 150, "originally": 120, "nutrition": "合理估算，不设唯一答案"}, "complete": false,
+                   "diff_vs_0609_breakfast": {"kcal": -95, "protein": -5.8}},
+    "2026-06-11": {"lunch": "客户聚餐，份量不确定", "complete": false},
+    "2026-06-12": {"breakfast": {"kcal": 430, "protein": 24.4}, "complete": false},
+    "2026-06-13": {"total": {"kcal": 1910, "protein": 110}, "dinner": "汉堡 1 个，已含在合计中", "detail_recomputable": false}
+  },
+  "shrimp_yield": {"shell_on_g": 800, "meat_g": 480, "yield": 0.6, "date": "2026-06-10"},
+  "training": {"2026-06-09": "只是计划练背，没有确认完成", "2026-06-10": {"exercise": "高位下拉", "kg": 40, "reps": [12, 12, 10, 8]}},
+  "temporary": {"from": "2026-06-15", "to": "2026-06-21", "what": "出差，不安排力量训练", "habit_unchanged": "每周两次"},
+  "reminder": "每周一首次报体重时，若还没提供上周健康周报，提醒一次（只在对话中，不建外部自动任务）",
+  "weekly_report": {
+    "period": ["2026-06-08", "2026-06-14"], "generated": "2026-06-15 07:20",
+    "days": {
+      "06-08": {"steps": 4000, "ex_min": 5, "active_kcal": 350, "rhr": 72, "hrv": 31, "sleep_min": 420},
+      "06-09": {"steps": 5000, "ex_min": 10, "active_kcal": 420, "rhr": 70, "hrv": 33, "sleep_min": 360},
+      "06-10": {"steps": 6000, "ex_min": 65, "active_kcal": 780, "rhr": 71, "hrv": 32, "sleep_min": 480},
+      "06-11": {"steps": null, "ex_min": null, "active_kcal": null, "rhr": null, "hrv": null, "sleep_min": 420},
+      "06-12": {"steps": 8000, "ex_min": 20, "active_kcal": 540, "rhr": 69, "hrv": 36, "sleep_min": 420},
+      "06-13": {"steps": 9000, "ex_min": 0, "active_kcal": 580, "rhr": 70, "hrv": 34, "sleep_min": 360},
+      "06-14": {"steps": 10000, "ex_min": 30, "active_kcal": 710, "rhr": 68, "hrv": 38, "sleep_min": null}
+    },
+    "as_received": {"steps_mean": 7000, "steps_valid": 6, "sleep_mean_min": 410, "sleep_valid": 6},
+    "after_day9": {"sleep_0614_min": 480, "sleep_mean_min": 420, "sleep_valid": 7, "steps_mean": 7000, "steps_valid": 6, "step_source": "Apple Watch（用户确认）"}
+  },
+  "reference_from_0616": {"kcal": 2000, "protein": 120, "effective": "2026-06-16", "nature": "用户自定的暂定记录参考", "before": "未设目标"},
+  "day5_answers": {"watch": "有 Apple Watch，暂不导入历史档案", "calories": "暂未设定每日热量目标", "last_back": "06-10 高位下拉 40 kg × 12/12/10/8"},
+  "time_jump_0622": "临时安排已于 06-21 结束；不认定用户已实际恢复训练",
+  "experiment_c_update": {"date": "2026-06-17", "breakfast": {"kcal": 370, "protein": 21.2}, "weight": 68.0}
+}

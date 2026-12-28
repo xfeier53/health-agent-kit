@@ -17,6 +17,7 @@ health-agent-kit/
 ├── shortcuts/              iPhone 七日健康周报
 │   ├── README.md
 │   └── 七日健康周报.shortcut  未签名源文件
+├── evaluation/             AI 健康账本的评估：场景、评分标准和结果
 └── history/                历史健康分析
     ├── README.md
     ├── HealthHistory.html  单文件网页
@@ -120,6 +121,15 @@ unzip -l /tmp/kit.zip
 快捷指令文件名含中文，macOS 自带的 unzip 解压时可能报错，用 `unzip -l` 列出内容，或用 Finder 解压检查。确认 ZIP 里的 README 下载链接指向 vX.Y.Z。
 
 8. **保留旧版本**：不要删除或修改已有的标签和 Release，不要移动已发布的标签。发现问题时发布新的修订版本。
+
+## 评估 AI 健康账本
+
+修改 agent/HealthAgent.md 或 agent/HealthContext.md 之后，用 [evaluation/](evaluation/README.md) 里的固定脚本检查有没有改善或退化。小改动跑 Core 套件，模板大改或发布前跑 Full 套件。
+
+- 评估只用虚构用户的数据。场景、评分标准和公开结果放在 evaluation/；完整的对话和账本快照留在本地的 evaluation/runs/，已被 Git 忽略。
+- 评分标准在一轮测试开始之前冻结。旧结果不覆盖，新实验用新的实验 ID。
+- 辅助脚本只用 Python 标准库，不联网，也不调用模型。
+- 提交前执行 `python3 evaluation/scripts/evalkit.py selftest`，它会检查公开文件里有没有本机路径、用户名和凭证。
 
 ## 隐私与安全
 
