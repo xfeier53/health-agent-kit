@@ -1,0 +1,17 @@
+.DS_Store
+.env*
+*.zip
+*.xml
+*.csv
+*.txt
+*.log
+*.shortcut
+!shortcuts/七日健康周报.shortcut
+health_context.*
+fat_loss_context.*
+Health-Report-*
+Health-Summary-*
+export*/
+apple_health_export/
+private/
+signed/
