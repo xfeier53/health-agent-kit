@@ -160,7 +160,7 @@ function convert(k,val,unit){
 }
 const stages={'0':'bed','1':'unspecified','2':'awake','3':'core','4':'deep','5':'rem',InBed:'bed',Asleep:'unspecified',AsleepUnspecified:'unspecified',Awake:'awake',AsleepCore:'core',AsleepDeep:'deep',AsleepREM:'rem',REM:'rem',Core:'core',Deep:'deep'};
 const sportNames={TraditionalStrengthTraining:'传统力量',FunctionalStrengthTraining:'功能性力量',Running:'跑步',Tennis:'网球',Walking:'步行',Cycling:'骑行',Swimming:'游泳',HighIntensityIntervalTraining:'间歇训练',Hiking:'徒步',CoreTraining:'核心训练',Yoga:'瑜伽',Elliptical:'椭圆机',Badminton:'羽毛球',Basketball:'篮球',Rowing:'划船',MixedCardio:'混合有氧',Pilates:'普拉提',Other:'其他'};
-function fresh(){return {src:[],idx:new Map(),raw:new Map(),sleep:[],weights:[],resp:[],work:[],rings:new Map(),stepSources:new Set(),dups:0,skipped:0,n:0,unknown:new Set(),end:'',ringsDup:0,ringsConflict:0,other:new Map(),counts:new Map(),hrT:[],hrV:[],hrJ:[],hrD:[],hrDay:new Map(),ringSkipped:[]}}
+function fresh(){return {src:[],idx:new Map(),raw:new Map(),sleep:[],weights:[],resp:[],work:[],rings:new Map(),stepSources:new Set(),dups:0,skipped:0,n:0,unknown:new Set(),end:'',ringsDup:0,ringsConflict:0,other:new Map(),counts:new Map(),hrT:[],hrV:[],hrJ:[],hrD:[],hrDay:new Map(),ringSkipped:[],ringConf:new Map(),stageConflict:[0,0]}}
 let db=fresh(),days=[],intervals=[],cache={},pre,recent,week;
 function source(a){
  let name=decode(a.sourceName||'未知来源'),dev=decode(a.device||''),hw=(dev.match(/hardware:\s*([a-z]+\d+,\d+)/i)||[])[1]||'',model=(dev.match(/model:\s*([^,>]+)/i)||[])[1]?.trim()||'',m=model||hw;
@@ -183,11 +183,7 @@ function ingest(a,k){
  if(k==='sleep'){
  let night=b.clock>=1080?b.d:b.clock<840?shift(b.d,-1):null;
  db.sleep.push({lo:b.t,hi:e.t,z:b.zone,z2:e.zone,d:night,key:val,w:db.src[j].watch});return}
- if(measureKeys.includes(k)){
- let i=db.weights.length,m=o.meas??={},c=o.mconf??={},w=m[k];db.weights.push({k,s:b,v:val,w:db.src[j].watch});
- if(!w||b.t<w.t){m[k]={t:b.t,v:val,i};c[k]=false}
- else if(b.t===w.t&&val!==w.v)c[k]=true;
- return}
+ if(measureKeys.includes(k)){db.weights.push({k,s:b,v:val,w:db.src[j].watch,j});return}
  if(sumKeys.includes(k)){
  let m=o.groups[k]??=new Map();if(!m.has(j))m.set(j,[0,0]);let z=m.get(j);z[0]+=val;z[1]++;if(k==='steps')db.stepSources.add(j);return}
  addAvg(o.avg,k,val);if(onlyKeys.includes(k)&&db.src[j].watch)addAvg(o.avg,k+'Watch',val);
@@ -200,7 +196,7 @@ function ring(a){
  if(!Object.values(q).some(Number.isFinite))return;
  let old=db.rings.get(d);
  if(!old)db.rings.set(d,q);
- else{db.ringsDup++;for(let k in q)if(Number.isFinite(q[k])){if(Number.isFinite(old[k])&&old[k]!==q[k])db.ringsConflict++;old[k]=q[k]}}
+ else{db.ringsDup++;for(let k in q)if(Number.isFinite(q[k])){if(!Number.isFinite(old[k]))old[k]=q[k];else if(old[k]!==q[k]){const key=d+'|'+k,x=db.ringConf.get(key)??db.ringConf.set(key,new Set([old[k]])).get(key);x.add(q[k]);old[k]=Math.max(old[k],q[k])}}}
  db.n++
 }
 function workout(a){
@@ -273,8 +269,10 @@ function mergeNight(d,list){
  for(let [t,add,r] of ev){
  if(t>prev&&active.size){
  let top=null,rank=-1;
- for(let p of active){let v=p.key==='awake'?6:(p.key==='unspecified'?0:2)+Number(p.w);if(v>rank){rank=v;top=p}}
- parts.push({a:prev,b:t,d,key:top.key,z:top.zone||top.z,z2:t===top.hi?top.z2:top.z})
+ let tops=[];for(let p of active){let v=p.key==='awake'?6:(p.key==='unspecified'?0:2)+Number(p.w);if(v>rank){rank=v;tops=[p]}else if(v===rank)tops.push(p)}
+ tops.sort((x,y)=>x.key<y.key?-1:x.key>y.key?1:x.lo-y.lo||x.hi-y.hi);top=tops[0];
+ const clash=rank>=2&&rank<6&&tops.some(p=>p.key!==top.key);if(clash)o.clash=(o.clash||0)+(t-prev)/60;
+ parts.push({a:prev,b:t,d,key:clash?'unspecified':top.key,z:top.zone||top.z,z2:t===top.hi?top.z2:top.z})
  }
  if(add)active.add(r);else active.delete(r);prev=t
  }
@@ -284,6 +282,7 @@ function mergeNight(d,list){
  let first=asleep[0],last=asleep[asleep.length-1],specific=false;
  o.bedtime=partAt(first.a,first.z,d);o.wake=partAt(last.b,last.z2,d);
  o.sleep=0;for(let p of asleep){let m=(p.b-p.a)/60;o.sleep+=m;o[p.key]=(o[p.key]||0)+m;if(p.key!=='unspecified')specific=true}
+ if(o.clash)specific=true;
  if(specific){for(let k of stagesList)o[k]??=0}
  let ar=parts.filter(p=>p.key==='awake'&&p.a>=first.a&&p.b<=last.b);
  const runs=list=>{let out=[];for(let p of list){let r=out.at(-1);if(r&&r.b===p.a)r.b=p.b;else out.push({a:p.a,b:p.b})}return out};
@@ -292,6 +291,7 @@ function mergeNight(d,list){
  for(let i=1;i<bouts.length;i++)o.gap=Math.max(o.gap,(bouts[i].a-bouts[i-1].b)/60);
  if(ar.length||specific){o.awake=ar.reduce((v,p)=>v+(p.b-p.a)/60,0);o.awakeN=runs(ar).length;known=o.awake}
  o.unknown=Math.max(0,(last.b-first.a)/60-o.sleep-known);
+ if(o.clash){db.stageConflict[0]++;db.stageConflict[1]+=o.clash}delete o.clash;
  let raw=rawDay(d);raw.night=o;raw.span=[local(first.a,first.z),local(last.b,last.z2)]
 }
 function normalize(){
@@ -337,13 +337,19 @@ function normalize(){
  unique.push(w);(rawDay(w.d).work??=[]).push(w)
  }
  db.work=unique;for(let d of db.rings.keys())rawDay(d);
+ const atTime=new Map(),first=new Map();
+ db.weights.forEach((o,i)=>{const a=o.k+'|'+o.s.t;(atTime.get(a)??atTime.set(a,new Set()).get(a)).add(o.v);if(o.s.d>=db.end)return;const f=o.s.d+'|'+o.k,g=first.get(f);if(!g||o.s.t<g.t)first.set(f,{t:o.s.t,list:[i]});else if(o.s.t===g.t)g.list.push(i)});
+ db.weights.forEach(o=>o.c=atTime.get(o.k+'|'+o.s.t).size>1);
+ for(let [f,g] of first){const [d,k]=f.split('|'),vals=[...new Set(g.list.map(i=>db.weights[i].v))].sort((a,b)=>a-b),v=pct(vals,.5);
+ const hit=g.list.filter(i=>db.weights[i].v===v).sort((a,b)=>db.src[db.weights[a].j].key<db.src[db.weights[b].j].key?-1:1);
+ (rawDay(d).meas??={})[k]={v,sel:hit.length?hit[0]:-1,conflict:vals.length>1,n:vals.length}}
  for(let o of db.raw.values())delete o.dupe
 }
 // ==== 读取部分结束 ====
 const methodNotes=[
-'日期与均值。可选指标是档案里可能没有的类型，例如心率恢复和游泳，档案中完全没有时不建列；有列但某天为空表示当天没有记录，不等于零；表中的 0 是档案明确记录的零。按档案中每条记录的当地日期统计，排除导出当天，跨时区时可能与手机当前显示不同。每个有记录的日期权重相同，缺失的日期不算入平均值，也不填为零。HRV、静息心率等先取每天的均值。体重、腰围、体脂率和瘦体重取每天最早一次，同一时刻有多条不同读数时按档案顺序选第一条并提示冲突，另有逐次明细。每日最早一次称重不等于空腹晨重。每日明细只列有记录的日期，包括明确的零值。训练按开始日归属。相同来源、指标、起止时间及数值相同的记录去重。',
-'活动。步数、距离、爬楼层数、能量、锻炼分钟、日照时间、站立小时、骑行和游泳距离每个日期只选一个来源，不同来源不相加。步数默认按 Apple Watch、iPhone、其他来源的顺序取当天第一个有记录的类别。其他指标先用 Apple Watch，没有手表记录时选样本数最多的来源。同类候选中选样本数最多的一个，样本数相同时按固定顺序选，结果不受档案里记录顺序影响，其他候选列在每日明细的「多来源待核对」中。设备型号无法识别的来源归为其他来源，不当作 iPhone。也可以只用 Apple Watch 或只用 iPhone，这时只有未选来源有步数的日期仍列在每日明细中，见「步数来源状态」。每日明细另列 Apple Watch 和 iPhone 各自的步数，个人基准里有按来源分开的步数，「步数来源概况」列出各来源的日期范围和记录条数。全天活动能量、锻炼分钟和站立小时逐项优先取活动圆环，包括零值，缺少时按单一来源合计。站立小时按「已站立」的小时数计。早于 Apple Watch 发售日 2015-04-24 的活动圆环视为占位数据，不计入。重复的圆环记录不会用空字段覆盖已有值，数值不同时采用档案中较后的一条。静息能量按单一来源合计，先选手表，再按样本数排序。单次训练的能量不加到全天活动能量。活动与静息能量是设备记录，不能直接当作实际热量缺口。',
-'睡眠。按入夜日归属，纳入开始于当天 18:00 至次日 14:00 前的片段，以片段开始时的当地时间判断。合并所有已睡片段，只扣除与明确清醒重叠的部分，不计单纯卧床。重叠时清醒优先，其次取手表的具体阶段，再取其他来源的具体阶段。只有笼统睡眠时不推算深睡和 REM。一晚只有卧床或清醒时，睡眠时长记为缺失。首段睡眠开始和末段睡眠结束是当晚已睡片段的最早和最晚时刻，可能包含午后补睡，不等于上床和起床时间，也不能相减得到睡眠时长。每日明细另列两者的完整当地日期时间。已睡区间数和最长连续已睡按相邻已睡片段合并后计算。清醒次数把相邻的清醒片段合为一次，没有清醒或分期记录的晚上清醒次数为空，表示未知，不等于零。无记录间隔是首末跨度中既没有已睡也没有明确清醒的分钟数，不能视为清醒。时长按绝对时间计算，跨夏令时也准确。晨间导出若睡眠尚未结束，应在醒后重新导出。',
+'日期与均值。可选指标是档案里可能没有的类型，例如心率恢复和游泳，档案中完全没有时不建列；有列但某天为空表示当天没有记录，不等于零；表中的 0 是档案明确记录的零。按档案中每条记录的当地日期统计，排除导出当天，跨时区时可能与手机当前显示不同。每个有记录的日期权重相同，缺失的日期不算入平均值，也不填为零。HRV、静息心率等先取每天的均值。体重、腰围、体脂率和瘦体重取每天最早一次测量；最早那一刻有多条不同读数时，取这些读数的中位数并提示冲突，结果不受记录顺序影响。逐次明细保留全部读数，只有和代表值相同的那一条标为入选，同一时刻读数不同的记录标为同刻冲突。每日最早一次称重不等于空腹晨重。每日明细只列有记录的日期，包括明确的零值。训练按开始日归属。相同来源、指标、起止时间及数值相同的记录去重。',
+'活动。步数、距离、爬楼层数、能量、锻炼分钟、日照时间、站立小时、骑行和游泳距离每个日期只选一个来源，不同来源不相加。步数默认按 Apple Watch、iPhone、其他来源的顺序取当天第一个有记录的类别。其他指标先用 Apple Watch，没有手表记录时选样本数最多的来源。同类候选中选样本数最多的一个，样本数相同时按固定顺序选，结果不受档案里记录顺序影响，其他候选列在每日明细的「多来源待核对」中。设备型号无法识别的来源归为其他来源，不当作 iPhone。也可以只用 Apple Watch 或只用 iPhone，这时只有未选来源有步数的日期仍列在每日明细中，见「步数来源状态」。每日明细另列 Apple Watch 和 iPhone 各自的步数，个人基准里有按来源分开的步数，「步数来源概况」列出各来源的日期范围和记录条数。全天活动能量、锻炼分钟和站立小时逐项优先取活动圆环，包括零值，缺少时按单一来源合计。站立小时按「已站立」的小时数计。早于 Apple Watch 发售日 2015-04-24 的活动圆环视为占位数据，不计入。同一日期的重复圆环按指标分别处理：相同数值只算一次，空字段不覆盖已有值，数值不同时取较大值作为累计活动量的估算，不相加。静息能量按单一来源合计，先选手表，再按样本数排序。单次训练的能量不加到全天活动能量。活动与静息能量是设备记录，不能直接当作实际热量缺口。',
+'睡眠。按入夜日归属，纳入开始于当天 18:00 至次日 14:00 前的片段，以片段开始时的当地时间判断。合并所有已睡片段，只扣除与明确清醒重叠的部分，不计单纯卧床。重叠时清醒优先，其次取手表的具体阶段，再取其他来源的具体阶段。同一优先级的不同阶段（例如深睡和 REM）在同一时段重叠时，无法判断属于哪一个，这段时间计入未分期睡眠，已睡总时长不变。只有笼统睡眠时不推算深睡和 REM。一晚只有卧床或清醒时，睡眠时长记为缺失。首段睡眠开始和末段睡眠结束是当晚已睡片段的最早和最晚时刻，可能包含午后补睡，不等于上床和起床时间，也不能相减得到睡眠时长。每日明细另列两者的完整当地日期时间。已睡区间数和最长连续已睡按相邻已睡片段合并后计算。清醒次数把相邻的清醒片段合为一次，没有清醒或分期记录的晚上清醒次数为空，表示未知，不等于零。无记录间隔是首末跨度中既没有已睡也没有明确清醒的分钟数，不能视为清醒。时长按绝对时间计算，跨夏令时也准确。晨间导出若睡眠尚未结束，应在醒后重新导出。',
 '心肺。HRV 使用 SDNN。睡眠呼吸频率和睡眠血氧只取已睡区间内开始的样本，另列全天呼吸频率和全天血氧。VO₂ Max、步行平均心率和一分钟心率恢复只读现有值。每日明细列出每项的样本数。不同设备、佩戴时长及测量条件会影响比较。',
 '心率。读取全部有效心率样本，按样本时间的当地日期归属，不逐条导出。每天给出样本均值、中位数、最低值、最高值和样本数。手表在训练时通常采样更密，这些时段在样本里的比重更大，可能影响全天的均值和中位数，它们不是按时间加权的全天平均。睡眠期心率只取落在当晚实际已睡区间内的样本，按晚归属，不含清醒和卧床时段。默认所有来源的心率一起统计，可以切换为只用 Apple Watch，这个设置同时作用于 HRV 和静息心率。',
 '清醒非训练期心率（估算）。每天的心率样本先排除所有已睡时段和已记录的训练时段，再取剩余样本的中位数，并列出样本数。已睡时段按所有已睡片段计算，包括午睡和夜间统计窗口以外的片段，清醒优先于已睡，单纯卧床不排除。训练时段用训练记录的开始和结束时间，跨午夜和重叠的训练先合并。时间区间左闭右开。没有记录为训练的走路等日常活动仍计入。当天没有睡眠记录时，无法排除睡眠时段，日表会标注。周期值是每日中位数的等权平均，个人基准的分位数也基于每日中位数。',
@@ -364,7 +370,7 @@ function daily(){
  for(let k of names){
  let z=o.avg[only&&onlyKeys.includes(k)?k+'Watch':k];if(z){r.v[k]=z[0]/z[1];r.n[k]=z[1]}
  }
- for(let k of measureKeys)if(o.meas?.[k]){r.v[k]=o.meas[k].v;if(o.mconf[k])r.conflicts.push(k)}
+ for(let k of measureKeys)if(o.meas?.[k]){r.v[k]=o.meas[k].v;if(o.meas[k].conflict)r.conflicts.push(k)}
  for(let k of sumKeys){
  let value=db.rings.get(d)?.[k];if(Number.isFinite(value)){r.v[k]=value;r.from[k]='圆环';continue}
  let pool=Array.from(o.groups[k]||[]),all=pool.length;
@@ -439,16 +445,18 @@ function qualityNotes(mode){
  const gaps=gapRows().slice(1),gapDays=gaps.reduce((n,g)=>n+g[2],0);
  const q=[eff[0].d+' 至 '+eff.at(-1).d+' 中有记录的天数：'+main.map(k=>keys[k][0]+' '+count(k)+' 天').join('，')+'。',
  '步数来源状态：'+Object.entries(status).map(([k,n])=>k+' '+n+' 天').join('，')+'。'+(onlyOther.length?'只有未选来源有步数的日期仍列在每日明细中，最近一天是 '+onlyOther.at(-1).d+'。':''),
- '活动能量有 '+days.filter(r=>r.from.active==='圆环').length+' 天取自活动圆环，其余有值的日期使用单一来源的样本。'+(db.ringsDup?'重复的圆环日期 '+db.ringsDup+' 次'+(db.ringsConflict?'，其中 '+db.ringsConflict+' 项数值不同，采用档案中较后的一条':'')+'。':''),
+ '活动能量有 '+days.filter(r=>r.from.active==='圆环').length+' 天取自活动圆环，其余有值的日期使用单一来源的样本。'+(db.ringsDup?'同一日期的重复圆环记录 '+db.ringsDup+' 条，相同数值只算一次。':''),
  '训练记录共 '+db.work.length+' 次，其中 '+flagged+' 次请确认结束时间。超过两小时也可能是正常训练，统计中仍包含这些记录。',
  '过滤重复记录 '+db.dups+' 条，跳过无法解析或单位不支持的记录 '+db.skipped+' 条。',
  gaps.length?'档案中有 '+gaps.length+' 段完全没有支持指标记录的日期，共 '+gapDays+' 天，见「无记录区间」。':'档案首末日期之间每天都有支持指标的记录。'];
  const runs=[];for(let r of days){if(r.v.steps==null)continue;let s=r.stepStatus,x=runs.at(-1);if(x&&x.s===s&&diff(x.b,r.d)===1){x.b=r.d;x.n++}else runs.push({s,a:r.d,b:r.d,n:1})}
  if(new Set(runs.map(x=>x.s)).size>1){const long=runs.filter(x=>x.n>=14);q.push('步数来源类别有变化，设备更换前后的步数不宜直接比较，请对照「步数来源概况」和个人基准里按来源分开的步数。'+(long.length?'连续 14 天以上的区段：'+long.slice(-8).map(x=>x.s+' '+x.a+' 至 '+x.b+'（'+x.n+' 天）').join('；')+(long.length>8?'；更早还有 '+(long.length-8)+' 段':'')+'。':''))}
+ if(db.ringConf.size){const by={};for(let k of db.ringConf.keys()){const m=k.split('|')[1];by[m]=(by[m]||0)+1}q.push('有 '+new Set([...db.ringConf.keys()].map(k=>k.split('|')[0])).size+' 个日期的重复活动圆环数值不同（'+Object.entries(by).map(([m,n])=>keys[m][0]+' '+n+' 天').join('、')+'），取较大值作为当天累计活动量的估算，不相加。如果较小值是事后向下修正的记录，这种取法无法识别。日期和候选值见「需要确认的日期」。')}
+ if(db.stageConflict[0])q.push(db.stageConflict[0]+' 晚有不同的睡眠阶段在同一时段重叠，无法判断属于哪个阶段，共 '+Math.round(db.stageConflict[1])+' 分钟计入未分期睡眠，已睡总时长不变。');
  if(db.ringSkipped.length)q.push('忽略 '+db.ringSkipped.length+' 条活动圆环（日期 '+[...new Set(db.ringSkipped)].sort().slice(0,5).join('、')+'）：早于 Apple Watch 发售日 '+ringStart+'，不可能是真实的圆环记录，属于导出中的占位数据。它们不参与日期范围、覆盖率、个人基准、年月周统计和无记录区间。');
  if(multi)q.push(multi+' 天的同一指标有多个同类来源，已按样本数选一个，未相加。请在每日明细的「多来源待核对」列确认。');
  const conflicts=days.filter(r=>r.conflicts.length).length;
- if(conflicts)q.push(conflicts+' 天在同一时刻有不同的体重或体成分读数，已按档案顺序选第一条。');
+ if(conflicts)q.push(conflicts+' 天当天最早的体重或体成分测量在同一时刻有不同读数，日表取这些读数的中位数，中位数不是某条实际读数时，明细里没有标为入选的记录。');
  if(!count('steps')){
  const ids=[...db.stepSources];
  if(!ids.length)q.unshift('档案中没有步数记录。');
@@ -490,8 +498,8 @@ function periodRows(p,filtered=false){
 function compareRows(){const ks=cols();return [['区间','开始','结束','天数',...ks.flatMap(k=>[title(k),keys[k][0]+'有效天数']),'训练类型与时长'],...[['参考期',pre],['近期',recent],['最近七天',week]].map(([k,g])=>[k,g.lo,shift(g.hi,-1),g.len,...ks.flatMap(n=>[cell(g,n),g.n[n]||0]),sportText(g)])]}
 function workRows(){return [['当地开始','当地结束','类型','原始类型','时长分钟','能量kcal','能量类型','平均心率bpm','最高心率bpm','距离km','核对备注','计入统计'],...db.work.map(w=>[local(w.s.t,w.s.zone),local(w.e.t,w.e.zone),w.sport,w.name,w.dur==null?'':round(w.dur,3),Number.isFinite(w.kcal)?round(w.kcal,3):'',w.energyType,Number.isFinite(w.hr)?round(w.hr):'',Number.isFinite(w.hrMax)?round(w.hrMax):'',Number.isFinite(w.km)?round(w.km,3):'',w.flags.join('、'),'是'])]}
 function measureRows(only){
- return db.weights.map((o,i)=>[o,i]).filter(([o])=>o.s.d<db.end&&(only?o.k===only:o.k!=='kg')).sort((a,b)=>a[0].s.t-b[0].s.t||a[1]-b[1]).map(([o,i])=>{
- const raw=db.raw.get(o.s.d);return [local(o.s.t,o.s.zone),keys[o.k][0],round(o.v,4),keys[o.k][1],o.w?'手表':'其他',raw?.meas?.[o.k]?.i===i?'是':'否',raw?.mconf?.[o.k]?'是':'']})
+ return db.weights.map((o,i)=>[o,i]).filter(([o])=>o.s.d<db.end&&(only?o.k===only:o.k!=='kg')).sort((a,b)=>a[0].s.t-b[0].s.t||(a[0].k<b[0].k?-1:a[0].k>b[0].k?1:0)||(db.src[a[0].j].key<db.src[b[0].j].key?-1:db.src[a[0].j].key>db.src[b[0].j].key?1:0)||a[0].v-b[0].v).map(([o,i])=>{
+ const raw=db.raw.get(o.s.d);return [local(o.s.t,o.s.zone),keys[o.k][0],round(o.v,4),keys[o.k][1],o.w?'手表':'其他',raw?.meas?.[o.k]?.sel===i?'是':'否',o.c?'是':'']})
 }
 function weightRows(){return [['当地时间','体重kg','入选日表','同刻冲突'],...measureRows('kg').map(r=>[r[0],r[2],r[5],r[6]])]}
 function bodyRows(){return [['当地时间','指标','数值','单位','来源类别','入选日表','同刻冲突'],...measureRows()]}
@@ -500,8 +508,9 @@ function anomalyRows(lo){
  let rows=[['日期','类型','说明']];
  for(let r of days){if(r.d<lo)continue;
  for(let [k,t] of Object.entries(r.multi))rows.push([r.d,keys[k][0]+'有多个同类来源',t]);
- for(let k of r.conflicts)rows.push([r.d,keys[k][0]+'同刻冲突','同一时刻有不同读数，已按档案顺序选第一条']);
+ for(let k of r.conflicts)rows.push([r.d,keys[k][0]+'同刻冲突','当天最早一次测量的同一时刻有不同读数，日表取中位数']);
  if(r.stepStatus==='仅未选来源有记录')rows.push([r.d,'步数只有未选来源','按所选来源不计入步数']);
+ for(let [kk,vals] of db.ringConf){const [d,m]=kk.split('|');if(d===r.d)rows.push([r.d,'活动圆环重复且数值不同',keys[m][0]+'：候选 '+[...vals].sort((a,b)=>a-b).map(v=>round(v,1)).join(' / ')+'，取 '+round(Math.max(...vals),1)])}
  for(let w of r.work)if(w.flags.length)rows.push([r.d,'请确认训练结束时间',w.sport+' '+fmt('minutes',w.dur)+'：'+w.flags.join('、')])}
  return rows
 }
@@ -645,7 +654,7 @@ function workTable(){
 }
 function compact(g,ks){return ks.map(k=>(g.v[k]==null?'—':(clockKeys.includes(k)?fmt(k,g.v[k]):round(g.v[k],k==='kg'?2:1))+'('+g.n[k]+')')).join(' | ')}
 function summary(){
- const t=$('shareType').value,ks=t==='heart'?['hrv','rest','kg']:names;
+ const t=$('shareType').value,ks=t==='heart'?['hrv','rest','kg']:cols();
  let out=['健康历史摘要 · 摘要格式 1 · 比较起点 '+$('cut').value+' · 不含导出日 '+db.end,
  '步数 '+srcLabel()+'，HRV 与心率 '+hrScope()+'。睡眠按入夜日。缺测不补零。训练时长与次数为合计，含待确认项。',
  '分段 | '+ks.map(title).join(' | ')+'（括号内为有效天数）'];
