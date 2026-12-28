@@ -495,14 +495,23 @@ async function convertFile(input, mode) {
     throw e;
   }
   if(process.stderr.isTTY) process.stderr.write('\n');
+  if(!days.some(r=>r.v.steps!=null)&&db.stepSources.size)console.error('提示：报告里没有步数。脚本只取识别为 Apple Watch 的步数，这份档案的步数来自其他来源，例如 iPhone。需要统计时，请用 Safari 或 Chrome 打开 history/HealthHistory.html，在「步数来源」里选择。');
   console.log(output);
 }
-const args=process.argv.slice(2),brief=args.includes('--brief'),files=args.filter(a=>a!=='--brief');
-if(files.length!==1 || ['--help','-h'].includes(files[0])){
-  console.error('用法：bash HealthReport.command [--brief] <健康档案.zip 或 export.xml>\n默认生成完整报告 Health-Report-日期.txt。加 --brief 只生成给 AI 的简报 Health-Brief-日期.txt。');
-  if(files.length!==1) process.exitCode=2;
+const usage=`用法：bash HealthReport.command [--detailed | --brief] <健康档案.zip 或 export.xml>
+不加参数：生成历史分析报告 Health-Report-日期.txt，含全部年份的每日记录、训练、称重和每晚睡眠统计。
+--detailed：生成详细报告 Health-Detailed-日期.txt，另含逐段睡眠时间。旧版不加参数时附带的睡眠片段改由这个参数提供。
+--brief：生成给 AI 的简报 Health-Brief-日期.txt，仅最近 28 天有逐日记录。
+步数默认只取识别为 Apple Watch 的来源。需要改用 iPhone 等其他来源时，请用 Safari 或 Chrome 打开 history/HealthHistory.html。`;
+const args=process.argv.slice(2),flags=args.filter(a=>a.startsWith('-')),files=args.filter(a=>!a.startsWith('-'));
+const unknownFlags=flags.filter(a=>!['--brief','--detailed','--help','-h'].includes(a));
+if(flags.includes('--help')||flags.includes('-h')){
+  console.error(usage);
+}else if(unknownFlags.length||flags.includes('--brief')&&flags.includes('--detailed')||files.length!==1){
+  console.error((unknownFlags.length?'不认识的参数：'+unknownFlags.join(' ')+'\n':flags.includes('--brief')&&flags.includes('--detailed')?'--brief 和 --detailed 只能选一个。\n':'')+usage);
+  process.exitCode=2;
 }else{
-  try{await convertFile(path.resolve(files[0]),brief?'brief':'detailed')}
+  try{await convertFile(path.resolve(files[0]),flags.includes('--detailed')?'detailed':flags.includes('--brief')?'brief':'history')}
   catch(e){console.error('\n转换失败：'+(e.code==='EACCES'?'请确认输入文件可读且所在目录可写。':e.code==='ENOENT'?'找不到这个文件，请检查路径。':e.message));process.exitCode=1}
 }
 

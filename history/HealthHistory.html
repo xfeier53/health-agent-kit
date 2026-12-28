@@ -10,11 +10,14 @@ main{max-width:1150px}body{background:#f3f5f3;color:#173234}.panel{border-radius
 #handoff h2{margin-bottom:0}
 #handoff .note{margin-bottom:0}
 #cover{font-weight:550;font-size:14px;color:#23564b}
-#aiTools{margin:16px 0 8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#aiTools button,#aiTools a{min-height:44px;margin:0}
-@media(max-width:600px){#aiTools button,#aiTools a{width:100%}}
-#aiTools a{border-radius:12px;padding:12px 20px;font-weight:650;display:inline-block;background:#0b574b;color:white;text-decoration:none;text-align:center;cursor:pointer}#aiTools a[aria-disabled=true]{opacity:.55;pointer-events:none}#aiTools a:hover{background:#083f37}#aiFile{background:#fff!important;color:#086657!important;border:1px solid #086657}#packDock{font-size:14px;overflow-wrap:anywhere}
-#share summary{font-size:17px}#share .ctrl{margin-top:12px}
+#aiTools{margin:16px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.choice{background:white;border:1px solid #c9e1d7;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.choice p{margin:0;font-size:14px}
+.choice button,.dl{min-height:44px;margin:0}
+.dl{border-radius:12px;padding:11px 18px;font-weight:650;display:inline-block;background:#0b574b;color:white;text-decoration:none;text-align:center;cursor:pointer}.dl[aria-disabled=true]{opacity:.55;pointer-events:none}.dl:hover{background:#083f37}.dl.alt{background:#fff;color:#086657;border:1px solid #086657}.dl.alt:hover{background:#edf5f1}
+@media(max-width:700px){#aiTools{grid-template-columns:1fr}.choice button,.dl{width:100%}}
+#packDock{font-size:14px;overflow-wrap:anywhere}
+#share summary,#reading summary{font-size:17px}#share .ctrl{margin-top:12px}#brief{margin:12px 0 4px}#readNotes li{margin:6px 0}
 </style></head><body>
 <main>
 <header><b><svg aria-hidden="true" style="width:32px" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#0b574b"/><path d="M4 17H10L14 8L18 24L22 14L25 17H28" fill="none" stroke="#c8fcda" stroke-width="2.3" stroke-linejoin="round"/></svg>健康历史 <small>报告格式 2</small></b><span class="badge">本机处理 · 不上传</span></header>
@@ -38,9 +41,12 @@ main{max-width:1150px}body{background:#f3f5f3;color:#173234}.panel{border-radius
 <div class="label">在本机整理报告</div>
 <h2>选择要下载的内容</h2>
 <p id="cover"></p>
-<div id="aiTools"><a id="briefFile" role="button" aria-disabled="true">下载给 AI 的简报（推荐）</a><button id="fullPrep" class="alt">准备完整报告 TXT</button><a id="aiFile" role="button" aria-disabled="true" hidden>下载完整报告 TXT</a></div>
+<div id="aiTools">
+<div class="choice"><b>历史分析报告（推荐）</b><p>保留全部年份的每日记录、训练、称重和睡眠统计，适合交给 AI 分析长期变化。</p><a id="histFile" class="dl" role="button" aria-disabled="true">下载历史分析报告</a></div>
+<div class="choice"><b>详细报告</b><p>额外包含逐段睡眠的具体时间，适合核对某一晚的记录。</p><button id="detailPrep" class="alt">准备详细报告</button><a id="detailFile" class="dl alt" role="button" aria-disabled="true" hidden>下载详细报告</a></div>
+</div>
 <p id="packDock" role="status"></p>
-<p class="note">简报包含参考期与近期的对比、逐月概览、最近 28 天每日明细和需要确认的日期，适合直接交给 AI。完整报告另含全部历史的每日与每周统计、全部训练、每次称重和逐段睡眠时间，文件较大。两者都按上方来源设置生成，不含原始 XML，但含具体日期和时间，请只分享给信任的接收方。若内置浏览器没有下载，请将此 HTML 保存到电脑，用 Safari 或 Chrome 打开。</p></section>
+<p class="note">两种报告都覆盖全部可用历史，图表的时间范围不会限制报告，都按上方来源设置生成。文件含个人健康数据和具体日期时间，工具不会自动上传。请先打开查看，再自行决定分享给谁。若内置浏览器没有下载，请将此 HTML 保存到电脑，用 Safari 或 Chrome 打开。</p></section>
 <section class="panel">
 <div class="flex"><div><div class="label">01　阶段对比</div><h2>参考期与近期</h2></div><div class="ctrl"><label>比较天数<select id="window"><option value="7">7 天</option><option value="28" selected>28 天</option><option value="90">90 天</option></select></label></div></div>
 <p id="spans"></p><div class="tops" id="cards"></div>
@@ -62,9 +68,11 @@ main{max-width:1150px}body{background:#f3f5f3;color:#173234}.panel{border-radius
 <div class="scroll" id="wTable"></div><button id="more" class="alt" hidden>再显示 100 条</button>
 <p class="note">请确认训练结束时间。达到两小时、起止时间冲突、缺少时长或与其他训练重叠时会标记。超过两小时也可能是正常训练，暂时保留原记录。单次训练的能量不计入全天活动能量。</p></section>
 <details class="panel" open><summary>数据覆盖与来源</summary><ul id="quality"></ul></details>
-<details class="panel" id="share"><summary>下载摘要和明细</summary>
+<details class="panel" id="reading"><summary>读取说明（只在本机显示）</summary><ul id="readNotes"></ul><p class="note">这里列出的类型名称和条数不会写进任何报告。</p></details>
+<details class="panel" id="share"><summary>更多导出选项</summary>
+<div id="brief"><a id="briefFile" class="dl alt" role="button" aria-disabled="true">下载给 AI 的简报</a><p class="note">仅最近 28 天提供逐日记录，更早数据以月度为主。适合只想讨论近况时使用。</p></div>
 <div class="ctrl"><select id="shareType" aria-label="摘要内容"><option value="general">阶段对比与历年概览</option><option value="heart">逐月心率与体重</option><option value="full">逐月完整统计</option></select><button id="copy">下载摘要 TXT</button><span id="feedback" role="status"></span></div>
-<p class="note">摘要是较短的文字版，交给 AI 时优先使用上方简报。下方 CSV 均覆盖全部历史，与图表范围无关。下载的文件包含个人健康数据，请妥善保存。</p><textarea id="summary" readonly aria-label="摘要预览"></textarea>
+<p class="note">摘要是较短的文字版。下方 CSV 均覆盖全部历史，与图表范围无关。下载的文件包含个人健康数据，请妥善保存。</p><textarea id="summary" readonly aria-label="摘要预览"></textarea>
 <div class="downloads"><button id="daily" class="alt">全部历史 · 每日 CSV</button><button id="weekly" class="alt">全部历史 · 每周 CSV</button><button id="monthly" class="alt">全部历史 · 每月 CSV</button><button id="yearly" class="alt">全部历史 · 每年 CSV</button><button id="weightCsv" class="alt">体重明细 CSV</button><button id="sleepCsv" class="alt">睡眠片段 CSV</button></div><div id="csvDock"></div></details>
 </div></div>
 <details class="panel"><summary>统计方法与隐私</summary><div id="methods"></div>
@@ -593,12 +601,12 @@ function exportAction(id,make){
  try{make(target)}catch{target.textContent='无法下载，请用 Safari 或 Chrome 打开本地网页再试。'}
  }
 }
-let briefUrl=null,fullUrl=null,revision=0;
+const urls={},links={history:'histFile',detailed:'detailFile',brief:'briefFile'};let revision=0;
 const kb=b=>Math.ceil(b.size/1024).toLocaleString()+' KB';
 function txClear(){
- revision++;for(let u of [briefUrl,fullUrl])if(u)URL.revokeObjectURL(u);briefUrl=fullUrl=null;
- for(let id of ['briefFile','aiFile']){$(id).removeAttribute('href');$(id).removeAttribute('download');$(id).setAttribute('aria-disabled','true')}
- $('aiFile').hidden=true;$('fullPrep').hidden=false;$('fullPrep').disabled=false;$('packDock').textContent=''
+ revision++;for(let m in urls){URL.revokeObjectURL(urls[m]);delete urls[m]}
+ for(let id of Object.values(links)){$(id).removeAttribute('href');$(id).removeAttribute('download');$(id).setAttribute('aria-disabled','true')}
+ $('detailFile').hidden=true;$('detailPrep').hidden=false;$('detailPrep').disabled=false;$('packDock').textContent=''
 }
 async function buildBlob(sections,id,progress){
  const parts=['\ufeff'],total=sections.reduce((n,s)=>n+s.lines.length,0)||1;let done=0,first=true;
@@ -612,22 +620,37 @@ async function buildBlob(sections,id,progress){
  }
  return new Blob(parts,{type:'text/plain;charset=utf-8'})
 }
-function arm(link,blob,mode){const u=URL.createObjectURL(blob);link.href=u;link.download=reportName(mode)+'.txt';link.setAttribute('aria-disabled','false');return u}
-async function prepareBrief(){
- const id=revision;
- try{const blob=await buildBlob(reportSections('brief'),id);if(!blob||id!==revision)return;briefUrl=arm($('briefFile'),blob,'brief');$('packDock').textContent='简报已就绪 · '+kb(blob)}
- catch{if(id===revision)$('packDock').textContent='无法生成简报。请展开下方「下载摘要和明细」。'}
-}
-$('fullPrep').onclick=async()=>{
- const id=revision;$('fullPrep').disabled=true;$('packDock').textContent='正在本机准备完整报告…';
- await new Promise(ok=>setTimeout(ok,30));if(id!==revision)return;
+async function prepare(mode,label){
+ const id=revision,dock=$('packDock');
+ dock.textContent='正在本机准备'+label+'…';
+ await new Promise(ok=>setTimeout(ok,30));if(id!==revision)return false;
  try{
- const blob=await buildBlob(reportSections('detailed'),id,f=>$('packDock').textContent='正在本机准备完整报告… '+Math.floor(f*100)+'%');
- if(!blob||id!==revision)return;
- fullUrl=arm($('aiFile'),blob,'detailed');$('fullPrep').hidden=true;$('aiFile').hidden=false;$('packDock').textContent='完整报告已就绪 · '+kb(blob)+'。点击「下载完整报告 TXT」保存。'
- }catch{if(id===revision){$('fullPrep').disabled=false;$('packDock').textContent='无法生成完整报告。请展开下方「下载摘要和明细」分项下载。'}}
+ const blob=await buildBlob(reportSections(mode),id,f=>{if(id===revision)dock.textContent='正在本机准备'+label+'… '+Math.floor(f*100)+'%'});
+ if(!blob||id!==revision)return false;
+ const link=$(links[mode]);urls[mode]=URL.createObjectURL(blob);link.href=urls[mode];link.download=reportName(mode)+'.txt';link.setAttribute('aria-disabled','false');
+ dock.textContent=label+'已就绪 · '+kb(blob);return true
+ }catch{if(id===revision)dock.textContent='无法生成'+label+'。请展开下方「更多导出选项」分项下载。';return false}
+}
+async function prepareDefault(){
+ if(!await prepare('history','历史分析报告'))return;
+ const ready=$('packDock').textContent;
+ if(await prepare('brief','简报'))$('packDock').textContent=ready+'。简报也已备好，在「更多导出选项」里。'
+}
+$('detailPrep').onclick=async()=>{
+ $('detailPrep').disabled=true;
+ if(await prepare('detailed','详细报告')){$('detailPrep').hidden=true;$('detailFile').hidden=false;$('packDock').textContent+='。点击「下载详细报告」保存。'}
+ else $('detailPrep').disabled=false
 };
-$('briefFile').onclick=$('aiFile').onclick=e=>{const a=e.currentTarget;if(a.getAttribute('aria-disabled')==='true'){e.preventDefault();return}$('packDock').textContent='已请求下载 '+a.download+'，请检查下载列表。'};
+for(let id of Object.values(links))$(id).onclick=e=>{const a=e.currentTarget;if(a.getAttribute('aria-disabled')==='true'){e.preventDefault();return}$('packDock').textContent='已请求下载 '+a.download+'，请检查下载列表。'};
+function readNotes(){
+ const label=k=>k==='sleep'?'睡眠片段':keys[k]?.[0]||k,used=[...db.counts].map(([k,n])=>label(k)+' '+n.toLocaleString()+' 条');
+ const segs=db.sleep.length,other=[...db.other].sort((a,b)=>b[1]-a[1]);
+ const li=[['已纳入统计',used.join('、')+'，训练 '+db.work.length+' 次，活动圆环 '+db.rings.size+' 天。'],
+ ['仅详细报告逐条列出','睡眠片段 '+segs.toLocaleString()+' 段。历史分析报告只保留每晚的睡眠统计。'],
+ ['识别到但本版未分析',other.length?other.map(([t,n])=>t+' '+n.toLocaleString()+' 条').join('、')+'。':'无。'],
+ ['因单位或记录错误跳过',db.skipped.toLocaleString()+' 条'+(db.unknown.size?'，类型包括 '+[...db.unknown].join('、'):'')+'。']];
+ $('readNotes').innerHTML=li.map(([k,t])=>'<li><b>'+k+'：</b>'+esc(t)+'</li>').join('')
+}
 function download(p,filtered=false,dock=$('csvDock')){
  const range=filtered?+$('range').value:0;
  csv(p+(range?'-last'+range+'d':'-all'),periodRows(p,filtered),dock)
@@ -642,13 +665,13 @@ function showReport(){
  $('cover').textContent=days[0].d+' 至 '+days.at(-1).d+'　·　'+days.length.toLocaleString()+' 个有记录的日期　·　'+db.work.length.toLocaleString()+' 次训练（含 '+db.work.filter(w=>w.flags.length).length+' 次待确认）';
  $('info').textContent='有效记录 '+days[0].d+' 至 '+days.at(-1).d+'　·　导出日 '+end+' 不计入';
  const opts=$('wRange').options;opts[0].text='近期 '+span(recent);opts[1].text='参考期 '+span(pre);opts[2].text='全部历史 '+days[0].d+' 至 '+shift(end,-1);
- $('data').hidden=false;compare();trends();quality();training();summary();prepareBrief()
+ $('data').hidden=false;compare();trends();quality();training();summary();readNotes();prepareDefault()
 }
 function reset(){
  txClear();
  db=fresh();days=[];cache={};intervals=[];listed=[];pre=recent=week=null;
  $('chart').onpointermove=$('chart').onpointerdown=null;
- for(let id of ['state','compare','spans','cards','wTable','training','quality','table','chart','info','tip','alerts','feedback','source','cover','csvDock','currentDock','wCsvDock'])$(id).textContent='';
+ for(let id of ['state','compare','spans','cards','wTable','training','quality','readNotes','table','chart','info','tip','alerts','feedback','source','cover','csvDock','currentDock','wCsvDock'])$(id).textContent='';
  $('file').value='';$('summary').value='';$('result').hidden=true;$('drop').classList.remove('done');$('pick').textContent='选择 ZIP 或 XML 文件'
 }
 const localScript=document.currentScript;
