@@ -33,7 +33,7 @@ main{max-width:1150px}body{background:#f3f5f3;color:#173234}.panel{border-radius
 <div class="sets"><label>比较起点<input id="cut" type="date"></label>
 <label>步数来源<select id="source"></select></label>
 <label>HRV 与心率<select id="only"><option value="all">所有来源</option><option value="watch">仅 Apple Watch</option></select></label></div>
-<p class="note">起点默认取首次称重的日期，可以改成实际开始计划的日期。步数默认每天只取一个来源：有 Apple Watch 记录用手表，没有时用 iPhone，不同设备不相加。设备更换前后的步数请对照报告里按来源分开的统计。</p>
+<p class="note">参考期取比较起点之前的一段时间。默认起点是首次称重日期，没有称重时是导出日前 28 天；要评估某个计划，请改成计划开始的日期。步数每天只取一个来源：有 Apple Watch 记录用手表，没有时依次用 iPhone 和其他来源，不同设备不相加。设备更换前后的步数请对照报告里按来源分开的统计。</p>
 <div id="info" role="status"></div>
 <div class="ctrl rule"><button class="alt" id="clear">清空档案</button><span class="note">清空只会移除本页内容，已下载的文件和原始档案仍在。</span></div></section>
 <div id="data">
@@ -66,13 +66,13 @@ main{max-width:1150px}body{background:#f3f5f3;color:#173234}.panel{border-radius
 <div id="training"></div><div id="alerts" class="note"></div>
 <div class="ctrl"><label><input type="checkbox" id="flagOnly">只看待确认的训练</label><button class="alt" id="wCsv">导出全部训练 CSV</button></div><div id="wCsvDock"></div>
 <div class="scroll" id="wTable"></div><button id="more" class="alt" hidden>再显示 100 条</button>
-<p class="note">请确认训练结束时间。达到两小时、起止时间冲突、缺少时长或与其他训练重叠时会标记。超过两小时也可能是正常训练，暂时保留原记录。单次训练的能量不计入全天活动能量。</p></section>
+<p class="note">请确认训练结束时间。达到两小时、起止时间冲突、缺少时长或与其他训练重叠时会标记。超过两小时也可能是正常训练，暂时保留原记录。本工具不会把单次训练的能量再加到全天活动能量上。</p></section>
 <details class="panel" open><summary>数据覆盖与来源</summary><ul id="quality"></ul></details>
 <details class="panel" id="reading"><summary>读取说明（只在本机显示）</summary><ul id="readNotes"></ul><p class="note">这里列出的类型名称和条数不会写进任何报告。</p></details>
 <details class="panel" id="share"><summary>更多导出选项</summary>
-<div id="brief"><a id="briefFile" class="dl alt" role="button" aria-disabled="true">下载给 AI 的简报</a><p class="note">仅最近 28 天提供逐日记录，更早数据以月度为主。适合只想讨论近况时使用。</p></div>
+<div id="brief"><a id="briefFile" class="dl alt" role="button" aria-disabled="true">下载给 AI 的简报</a><p class="note">含最近 28 天的逐日数据，也保留历史月度汇总、阶段对比、近一年的待确认日期，以及有记录时的首次称重日期和数值。只想分享最近几天时，请先打开预览，只复制需要的部分。</p></div>
 <div class="ctrl"><select id="shareType" aria-label="摘要内容"><option value="general">阶段对比与历年概览</option><option value="heart">逐月心率与体重</option><option value="full">逐月完整统计</option></select><button id="copy">下载摘要 TXT</button><span id="feedback" role="status"></span></div>
-<p class="note">摘要是较短的文字版。下方 CSV 均覆盖全部历史，与图表范围无关。下载的文件包含个人健康数据，请妥善保存。</p><textarea id="summary" readonly aria-label="摘要预览"></textarea>
+<p class="note">摘要是较短的文字版，— 表示没有可用值。下方 CSV 均覆盖全部历史，与图表范围无关。下载的文件包含个人健康数据，请妥善保存。</p><textarea id="summary" readonly aria-label="摘要预览"></textarea>
 <div class="downloads"><button id="daily" class="alt">全部历史 · 每日 CSV</button><button id="weekly" class="alt">全部历史 · 每周 CSV</button><button id="monthly" class="alt">全部历史 · 每月 CSV</button><button id="yearly" class="alt">全部历史 · 每年 CSV</button><button id="weightCsv" class="alt">体重明细 CSV</button><button id="sleepCsv" class="alt">睡眠片段 CSV</button></div><div id="csvDock"></div></details>
 </div></div>
 <details class="panel"><summary>统计方法与隐私</summary><div id="methods"></div>
@@ -347,14 +347,14 @@ function normalize(){
 }
 // ==== 读取部分结束 ====
 const methodNotes=[
-'日期与均值。可选指标是档案里可能没有的类型，例如心率恢复和游泳，档案中完全没有时不建列；有列但某天为空表示当天没有记录，不等于零；表中的 0 是档案明确记录的零。按档案中每条记录的当地日期统计，排除导出当天，跨时区时可能与手机当前显示不同。每个有记录的日期权重相同，缺失的日期不算入平均值，也不填为零。HRV、静息心率等先取每天的均值。体重、腰围、体脂率和瘦体重取每天最早一次测量；最早那一刻有多条不同读数时，取这些读数的中位数并提示冲突，结果不受记录顺序影响。逐次明细保留全部读数，只有和代表值相同的那一条标为入选，同一时刻读数不同的记录标为同刻冲突。每日最早一次称重不等于空腹晨重。每日明细只列有记录的日期，包括明确的零值。训练按开始日归属。相同来源、指标、起止时间及数值相同的记录去重。',
+'日期与均值。部分可选指标（例如心率恢复、游泳）在当前设置下没有可用值时不建列，其他指标可能保留空列。空白或 — 表示没有可用值，不等于零；表中的 0 是档案明确记录的零。按档案中每条记录的当地日期统计，排除导出当天，跨时区时可能与手机当前显示不同。每个有记录的日期权重相同，缺失的日期不算入平均值，也不填为零。HRV、静息心率等先取每天的均值。体重、腰围、体脂率和瘦体重取每天最早一次测量；最早那一刻有多条不同读数时，取这些读数的中位数并提示冲突，结果不受记录顺序影响。逐次明细保留全部读数，只有和代表值相同的那一条标为入选，同一时刻读数不同的记录标为同刻冲突。每日最早一次称重不等于空腹晨重。每日明细只列有记录的日期，包括明确的零值。训练按开始日归属。相同来源、指标、起止时间及数值相同的记录去重。',
 '活动。步数、距离、爬楼层数、能量、锻炼分钟、日照时间、站立小时、骑行和游泳距离每个日期只选一个来源，不同来源不相加。步数默认按 Apple Watch、iPhone、其他来源的顺序取当天第一个有记录的类别。其他指标先用 Apple Watch，没有手表记录时选样本数最多的来源。同类候选中选样本数最多的一个，样本数相同时按固定顺序选，结果不受档案里记录顺序影响，其他候选列在每日明细的「多来源待核对」中。设备型号无法识别的来源归为其他来源，不当作 iPhone。也可以只用 Apple Watch 或只用 iPhone，这时只有未选来源有步数的日期仍列在每日明细中，见「步数来源状态」。每日明细另列 Apple Watch 和 iPhone 各自的步数，个人基准里有按来源分开的步数，「步数来源概况」列出各来源的日期范围和记录条数。全天活动能量、锻炼分钟和站立小时逐项优先取活动圆环，包括零值，缺少时按单一来源合计。站立小时按「已站立」的小时数计。早于 Apple Watch 发售日 2015-04-24 的活动圆环视为占位数据，不计入。同一日期的重复圆环按指标分别处理：相同数值只算一次，空字段不覆盖已有值，数值不同时取较大值作为累计活动量的估算，不相加。静息能量按单一来源合计，先选手表，再按样本数排序。单次训练的能量不加到全天活动能量。活动与静息能量是设备记录，不能直接当作实际热量缺口。',
 '睡眠。按入夜日归属，纳入开始于当天 18:00 至次日 14:00 前的片段，以片段开始时的当地时间判断。合并所有已睡片段，只扣除与明确清醒重叠的部分，不计单纯卧床。重叠时清醒优先，其次取手表的具体阶段，再取其他来源的具体阶段。同一优先级的不同阶段（例如深睡和 REM）在同一时段重叠时，无法判断属于哪一个，这段时间计入未分期睡眠，已睡总时长不变。只有笼统睡眠时不推算深睡和 REM。一晚只有卧床或清醒时，睡眠时长记为缺失。首段睡眠开始和末段睡眠结束是当晚已睡片段的最早和最晚时刻，可能包含午后补睡，不等于上床和起床时间，也不能相减得到睡眠时长。每日明细另列两者的完整当地日期时间。已睡区间数和最长连续已睡按相邻已睡片段合并后计算。清醒次数把相邻的清醒片段合为一次，没有清醒或分期记录的晚上清醒次数为空，表示未知，不等于零。无记录间隔是首末跨度中既没有已睡也没有明确清醒的分钟数，不能视为清醒。时长按绝对时间计算，跨夏令时也准确。晨间导出若睡眠尚未结束，应在醒后重新导出。',
 '心肺。HRV 使用 SDNN。睡眠呼吸频率和睡眠血氧只取已睡区间内开始的样本，另列全天呼吸频率和全天血氧。VO₂ Max、步行平均心率和一分钟心率恢复只读现有值。每日明细列出每项的样本数。不同设备、佩戴时长及测量条件会影响比较。',
 '心率。读取全部有效心率样本，按样本时间的当地日期归属，不逐条导出。每天给出样本均值、中位数、最低值、最高值和样本数。手表在训练时通常采样更密，这些时段在样本里的比重更大，可能影响全天的均值和中位数，它们不是按时间加权的全天平均。睡眠期心率只取落在当晚实际已睡区间内的样本，按晚归属，不含清醒和卧床时段。默认所有来源的心率一起统计，可以切换为只用 Apple Watch，这个设置同时作用于 HRV 和静息心率。',
 '清醒非训练期心率（估算）。每天的心率样本先排除所有已睡时段和已记录的训练时段，再取剩余样本的中位数，并列出样本数。已睡时段按所有已睡片段计算，包括午睡和夜间统计窗口以外的片段，清醒优先于已睡，单纯卧床不排除。训练时段用训练记录的开始和结束时间，跨午夜和重叠的训练先合并。时间区间左闭右开。没有记录为训练的走路等日常活动仍计入。当天没有睡眠记录时，无法排除睡眠时段，日表会标注。周期值是每日中位数的等权平均，个人基准的分位数也基于每日中位数。',
 '步态。步行速度、步长、双支撑时间占比、步态不对称和步行稳定性多由 iPhone 在走路时自动测量，按天取样本均值。档案中的百分比以 0 到 1 的小数记录，报告换算为百分数，步态不对称的 0 是有效值。这些数值受口袋位置和走路场景影响，适合看长期趋势。',
-'训练。相同类型和起止时刻的重复训练只统计一次。时间重叠的不同训练保留并标记。达到 120 分钟、缺少时长或时长大于起止跨度时标记为待确认，超过两小时也可能是正常训练，统计中仍包含这些记录。缺少时长时用起止时间估算。距离和最高心率只取该次训练自带的统计，不用全天数据补。没有训练记录的日期称为未记录训练日，不能证明当天未运动。',
+'训练。相同类型和起止时刻的重复训练只统计一次。时间重叠的不同训练保留并标记。达到 120 分钟、缺少时长或时长明显超过起止跨度时标记为待确认，超过两小时也可能是正常训练，统计中仍包含这些记录。缺少时长时用起止时间估算。距离和最高心率只取该次训练自带的统计，不用全天数据补。没有训练记录的日期称为未记录训练日，不能证明当天未运动。',
 '个人基准。分别统计全部历史和截至导出日前一天的最近 365、180、90、28、7 个自然日。按日期截取窗口，不用最后 N 条记录代替。每个指标先按天或按晚得到一个值，再计算均值、中位数、P10、P25、P75、P90 和总体标准差。分位数用排序后 (n−1)×p 位置的线性插值。明确记录的零参与计算，缺失不补。有效数为 1 时只列该值，少于 7 时标注样本少。覆盖率是有记录的日期占窗口天数的比例，不会超过 100%。按次统计的训练时长，有效数是训练次数，另列有训练的日期数和每周平均次数。个人分位数只用于和自己比较，不是医疗阈值。简报只含部分表，这里提到的个人基准、步数来源概况等表只在历史分析报告和详细报告中。'];
 function daily(){
  let only=$('only').value==='watch',src=$('source').value;
@@ -466,10 +466,10 @@ function qualityNotes(mode){
  }
  const sides=[];for(let [name,g] of [['参考期',pre],['近期',recent]]){let m=['hrv','rest','sleep','kg','steps'].filter(k=>!g.n[k]).map(k=>keys[k][0]);if(m.length)sides.push(name+'（'+span(g)+'）缺少'+m.join('、'))}
  if(sides.length)q.unshift(sides.join('；')+'，这些指标不计算变化。'+changeHint);
- if(missing.length)q.push('当前没有可用记录的指标为 '+missing.join('、')+'。');
- if(absent.length)q.push('档案中没有以下可选指标，报告不为它们建列：'+absent.join('、')+'。');
- const mixed=days.filter(r=>r.hrMixed).length,noSleep=days.filter(r=>r.wakeNoSleep).length,longW=db.work.filter(w=>w.flags.includes('≥120 分钟')).length;
- if(mixed)q.push(mixed+' 天的心率除 Apple Watch 外还有其他来源，例如胸带或第三方设备。'+($('only').value==='watch'?'当前只用 Apple Watch 的心率。':'当前所有来源一起统计，可以切换为只用 Apple Watch。'));
+ if(missing.length)q.push('当前设置下没有可用值的指标：'+missing.join('、')+'。');
+ if(absent.length)q.push('当前设置下没有可用值的可选指标，报告不为它们建列：'+absent.join('、')+'。');
+ const mixed=[...db.raw].filter(([d,o])=>d<db.end&&o.hrS&&(o.hrSW?.n||0)<o.hrS.n).length,noSleep=days.filter(r=>r.wakeNoSleep).length,longW=db.work.filter(w=>w.flags.includes('≥120 分钟')).length;
+ if(mixed)q.push('有 '+mixed+' 天包含非 Apple Watch 的心率样本。'+($('only').value==='watch'?'当前只用 Apple Watch 的心率，这些样本未计入。':'当前所有来源一起统计，可以切换为只用 Apple Watch。'));
  if(noSleep)q.push(noSleep+' 天有清醒非训练期心率，但当天没有睡眠记录，无法排除睡眠时段，这些日期的值可能包含睡眠中的心率，不代表全天清醒。');
  if(longW&&days.some(r=>r.v.hrWake!=null))q.push('有 '+longW+' 次训练达到两小时，若其中有忘记结束的训练，清醒非训练期心率会少算这段时间的样本。');
  q.push('来源按设备类别、来源名称和设备型号区分。名称和型号都相同的两台设备无法区分，会视为同一来源。');
@@ -560,18 +560,16 @@ const reportName=mode=>modes[mode][1]+db.end;
 function reportSections(mode){
  const tableSection=(name,rows)=>({head:'['+name+' · '+(rows.length-1)+' 行]\r\n'+csvLine(rows[0]),lines:rows.slice(1).map(csvLine)});
  const eff=effective(),arch=archiveDays(),segs=db.sleep.filter(r=>r.d?r.d<db.end:local(r.lo,r.z).slice(0,10)<db.end).length;
- const omitted={brief:'仅最近 28 天提供逐日记录，更早数据以月度为主。简报不含个人基准、每年和每周汇总、更早的每日明细、训练、称重和逐段睡眠。',
+ const omitted={brief:'简报包含最近 28 天的逐日数据，也保留历史月度汇总、阶段对比、近一年的待确认日期，以及有记录时的首次称重日期和数值。不含个人基准、步数来源概况、每年和每周汇总、更早的逐日明细、训练和称重明细以及逐段睡眠。',
  history:'省略的明细：逐段睡眠片段共 '+segs+' 段，只在详细报告中列出。逐条步数、心率和能量样本只做按天汇总，任何报告都不逐条列出。',
  detailed:'省略的明细：逐条步数、心率和能量样本只做按天汇总，不逐条列出。'}[mode];
  const head=['[Apple 健康历史 · '+modes[mode][0]+' · 格式 4]',
  '档案导出日 '+db.end+'，导出日不计入日统计。档案中可识别的记录日期 '+arch[0]+' 至 '+arch.at(-1)+'，共 '+arch.length+' 天。按当前来源设置有数据的日期 '+eff[0].d+' 至 '+eff.at(-1).d+'，共 '+eff.length+' 天。',
- '参考期 '+span(pre)+'（'+pre.len+' 天），近期 '+span(recent)+'（'+recent.len+' 天），最近七天 '+span(week)+'。比较起点 '+$('cut').value+'，窗口 '+$('window').value+' 天。'+firstWeightText(),
+ '参考期 '+span(pre)+'（'+pre.len+' 天），近期 '+span(recent)+'（'+recent.len+' 天），最近七天 '+span(week)+'。比较起点 '+$('cut').value+'，窗口 '+$('window').value+' 天。比较起点默认是首次称重日期，没有称重时是导出日前 28 天；参考期是起点之前的一段时间，不一定代表计划开始前。'+firstWeightText(),
  '步数来源：'+srcLabel()+'。HRV、静息心率、心率日统计、睡眠期心率和清醒非训练期心率：'+hrScope()+'。步行平均心率、一分钟心率恢复、呼吸频率、血氧和 VO₂ Max 不受这个设置影响，取所有来源。训练表里的平均和最高心率来自该次训练自带的统计。来源编号只在本报告内有效，不含设备名称。',
- '只统计以下指标：'+cols().map(k=>keys[k][0]).join('、')+'。档案中没有记录的可选指标不建列。Apple 健康中的其他数据不在本报告内。',
+ '只统计以下指标：'+cols().map(k=>keys[k][0]).join('、')+'。部分可选指标在当前设置下没有可用值时不建列，其他指标可能保留空列。Apple 健康中的其他数据不在本报告内。',
  omitted,
- '缺失的日期不计入平均值，也不填为零。各表描述同一批记录，不能相加。本文件只包含数据和统计说明。',
- '与格式 3 的区别：默认步数来源改为每日单一来源、Apple Watch 优先、其次 iPhone；新增「步数来源概况」表，每日明细新增 Apple Watch 和 iPhone 各自的步数；新增心率日均值、日中位数、日最低、日最高、睡眠期心率、清醒非训练期心率（估算）、一分钟心率恢复、日照时间、站立小时、步行速度、步长、双支撑时间占比、步态不对称、步行稳定性、骑行和游泳距离，档案中没有的不建列；个人基准新增「有效日期数」和「每周平均次数」两列，覆盖率改为有记录的日期占窗口天数；早于 2015-04-24 的占位活动圆环不再计入；HRV 与心率来源设置同时作用于心率日统计、睡眠期心率和清醒非训练期心率，表头列名改为「HRV 与心率来源」。',
- '格式 3 与格式 2 的区别：新增个人基准、体成分明细和无记录区间。每日明细新增清醒次数、已睡区间数、最长连续已睡、已睡区间最长间隔、无记录间隔、首末睡眠的完整日期时间、腰围、体脂率、瘦体重、步行跑步距离、爬楼层数、全部心肺指标的样本数和步数来源状态，「体重同刻冲突」改为「同刻读数冲突」。训练新增最高心率、距离和是否计入统计，体重明细新增同刻冲突。历史分析报告不再含逐段睡眠，改由详细报告提供。'];
+ '缺失的日期不计入平均值，也不填为零。各表描述同一批记录，不能相加。本文件只包含数据和统计说明。'];
  const onlyFull=t=>mode==='brief'?t.replace(/「(步数来源概况|无记录区间|个人基准|体成分明细)」/g,'历史分析报告中的「$1」'):t;
  const s=[{head:head[0],lines:[...head.slice(1),'[统计方法]',...methodNotes,'[覆盖率与质量]',...qualityNotes(mode)].map(onlyFull)}];
  if(mode==='brief'){
@@ -656,7 +654,7 @@ function compact(g,ks){return ks.map(k=>(g.v[k]==null?'—':(clockKeys.includes(
 function summary(){
  const t=$('shareType').value,ks=t==='heart'?['hrv','rest','kg']:cols();
  let out=['健康历史摘要 · 摘要格式 1 · 比较起点 '+$('cut').value+' · 不含导出日 '+db.end,
- '步数 '+srcLabel()+'，HRV 与心率 '+hrScope()+'。睡眠按入夜日。缺测不补零。训练时长与次数为合计，含待确认项。',
+ '步数 '+srcLabel()+'，HRV 与心率 '+hrScope()+'。睡眠按入夜日。缺测不补零，— 表示没有可用值。训练时长与次数为合计，含待确认项。',
  '分段 | '+ks.map(title).join(' | ')+'（括号内为有效天数）'];
  for(let [name,g] of [['参考期',pre],['近期',recent],['最近七天',week]])out.push(name+' '+span(g)+' | '+compact(g,ks));
  if(t==='heart')out.push('月度末两列为 HRV 样本数和静息心率样本数。');if(t!=='heart')out.push('参考期训练 '+sportText(pre),'近期训练 '+sportText(recent));
