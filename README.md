@@ -6,7 +6,7 @@
 
 如果你正在使用 Apple Watch，还可以结合睡眠、心率、运动和历史健康数据，让 AI 从更多角度分析你的健康状况。
 
-[下载完整工具包](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.1.1.zip) · [七日健康周报](shortcuts/README.md) · [历史健康分析](history/README.md)
+[下载完整工具包](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.1.2.zip) · [七日健康周报](shortcuts/README.md) · [历史健康分析](history/README.md)
 
 ## 它能做什么？
 
@@ -122,7 +122,7 @@ AI 的记忆和对话长度有限，换一个对话或 AI 工具时，之前聊�
 
 适合每周使用。需要 iPhone 和 Apple Watch。
 
-1. 用 iPhone [下载七日健康周报](https://github.com/xfeier53/health-agent-kit/releases/download/v1.1.1/7-day-health-report.shortcut)，点「添加快捷指令」。
+1. 用 iPhone [下载七日健康周报](https://github.com/xfeier53/health-agent-kit/releases/download/v1.1.2/7-day-health-report.shortcut)，点「添加快捷指令」。
 2. 在「快捷指令」App 里编辑这条快捷指令，找到「步数」（Steps）下的「来源是」（Source is），从系统列表里选你实际佩戴的 Apple Watch。必须从列表选择，手动输入名称无效。
 3. 第一次运行时，允许读取健康数据。
 4. 运行完成后，周报会自动复制到剪贴板，直接粘贴给 AI。
