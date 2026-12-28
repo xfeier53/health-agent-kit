@@ -11,6 +11,7 @@ health_context.*
 fat_loss_context.*
 Health-Report-*
 Health-Summary-*
+Health-Brief-*
 export*/
 apple_health_export/
 private/
