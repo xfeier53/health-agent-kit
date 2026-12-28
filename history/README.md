@@ -1,309 +1,340 @@
-# 历史健康分析
+# Health history analysis
 
-[← 返回项目首页](../README.md)
+English · [简体中文](README.zh-CN.md)
 
-把 iPhone「健康」App 导出的档案，在你自己的电脑上转成趋势图和可以交给 AI 的文字报告，涵盖下文列出的指标。
+[← Back to the home page](../README.md)
 
-这里会用到两个不同的 ZIP：
+Turn the export from the iPhone Health app into trend charts and text reports you can give to an AI, right on your own computer. The metrics covered are listed below.
 
-- **工具包 ZIP**：从 GitHub 下载的本项目，需要先解压。
-- **健康 ZIP**：健康 App 导出的个人档案，通常直接交给网页读取，不用解压。
+Two different ZIP files are involved:
 
-## 导出 Apple 健康数据
+- **Toolkit ZIP**: this project downloaded from GitHub. Unzip it first.
+- **Health export ZIP**: your personal export from the Health app. You can usually give it to the web page as it is, without unzipping.
 
-1. 打开 iPhone 的「健康」App，点右上角的头像。
-2. 点「导出所有健康数据」，确认导出。数据多时需要等一会儿，请保持在这个页面。
-3. 用隔空投送、iCloud 云盘或其他方式，把生成的 ZIP（通常叫 export.zip 或「导出.zip」）传到电脑。
+## Export your Apple Health data
 
-多年的档案可能有几百 MB，读取需要一些时间，进度会显示在页面上。
+1. Open the Health app on your iPhone and tap your profile picture in the top right.
+2. Tap "Export All Health Data" and confirm. With a lot of data this takes a while, so stay on that screen.
+3. Send the ZIP it creates (usually export.zip, or 导出.zip if your iPhone is set to Chinese) to your computer with AirDrop, iCloud Drive or any other way.
 
-## 网页使用教程
+Several years of data can be a few hundred MB, so reading takes some time. The page shows progress.
 
-**基本流程只有三步：**
+## Using the web page
 
-1. 解压工具包，用 Safari 或 Chrome 打开 history/HealthHistory.html。页面在电脑本地运行，不需要联网。
-2. 点「选择 ZIP 或 XML 文件」，或直接把健康 ZIP 拖进页面。浏览器无法解压时，先在电脑上解压健康 ZIP，再选择里面的 export.xml 或「导出.xml」。
-3. 检查页面顶部的设置，然后在「选择要下载的内容」里下载报告（见下一节）。
+**The basic steps:**
 
-**页面顶部的设置：**
+1. Unzip the toolkit and open history/HealthHistory.html in Safari or Chrome. The page runs locally on your computer and doesn't need the internet. Use the English / 简体中文 switch in the top right to change language.
+2. Click "Choose ZIP or XML file", or drag the export ZIP onto the page. If the browser can't unzip it, unzip it on your computer first and choose export.xml (or 导出.xml) inside.
+3. Check the settings at the top, then download a report under "Choose what to download" (see the next section).
 
-- **比较起点**：参考期是比较起点之前的一段时间。默认起点是首次称重的日期，没有称重时是导出日前 28 天。首次称重可能是很多年前短暂用过体重秤的时候，不一定是你开始计划的日子。要评估某个计划，请改成计划开始的日期。
-- **步数来源**：默认「每日一个来源：手表优先，其次 iPhone」，也可以选「仅 Apple Watch」「仅 iPhone」或某一台设备。
-- **HRV 与心率**：默认「所有来源」，也可以选「仅 Apple Watch」。
+**Settings at the top of the page:**
 
-**可选的查看功能：**
+- **Comparison start**: the reference period is the stretch before this date. By default it's your first weigh-in, or 28 days before the export date if there are no weigh-ins. Your first weigh-in might be from years ago, when you briefly used a scale, not when your plan began. To evaluate a plan, set this to the day the plan started.
+- **Step source**: by default "Watch first, then iPhone (recommended)", which uses one source per day. You can also choose "Apple Watch only", "iPhone only" or one specific device. This setting determines the main step count. Breakdowns, such as the separate Apple Watch and iPhone step columns, the per-source baselines and the step source overview, may still include steps from other devices, so check a file before sharing it.
+- **HRV and heart rate**: by default "All sources"; you can also choose "Apple Watch only".
 
-- 「01 阶段对比」：选择比较天数（7、28 或 90 天），对比参考期和近期。
-- 「02 时间趋势」：切换年、月、周、日和指标，查看图表和明细表。图表的时间范围只影响页面显示，不会裁剪下载的报告。
-- 「03 训练核对」：勾选「只看待确认的训练」，找出超过两小时、时长异常或互相重叠的训练。
-- 「数据覆盖与来源」：各指标有记录的天数和数据质量提示。
-- 「读取说明（只在本机显示）」：档案里识别到但还没有分析的类型，这些内容不会写进报告。
+**Optional views:**
 
-用完后点「清空档案」。它只清空页面，已下载的文件和原始档案不受影响。
+- "01 Period comparison": choose how many days to compare (7, 28 or 90) between the reference and recent periods.
+- "02 Trends": switch between year, month, week and day and between metrics to see the chart and table. The chart range (last 90, 180 or 365 days, or all history) limits the chart, the table below it and "Export chart range as CSV"; it never trims the reports or the other downloads.
+- "03 Workout check": tick "Only workouts to check" to find workouts of two hours or longer, with odd durations or overlapping each other.
+- "Coverage and sources": how many days each metric has records, plus data quality notes.
+- "Reading notes (shown only on this device)": types found in the export that aren't analysed yet. These aren't written to any report.
 
-## 报告类型
+Switching language doesn't require choosing the export again. Your settings stay, and the page, charts and any files you download afterwards switch to the selected language. Numbers and methods are the same in both languages.
 
-| 文件 | 适合 | 时间跨度 | 不包含 |
+When you're done, click "Clear export". It only clears the page; downloaded files and your original export aren't affected.
+
+## Report types
+
+| File | Best for | Time span | Not included |
 | --- | --- | --- | --- |
-| 历史分析报告（推荐） | 交给 AI 分析长期变化，回头查某一天、某一周 | 全部年份的逐日、逐周、逐月、逐年记录 | 逐段睡眠 |
-| 详细报告 | 核对某一晚的睡眠记录 | 同上，另加每一段睡眠 | — |
-| 给 AI 的简报 | 只想聊近况 | 最近 28 天逐日；另有历史月度汇总、阶段对比、近一年的待确认日期，以及有记录时的首次称重日期和数值 | 个人基准、步数来源概况、更早的逐日记录、训练和称重明细、逐段睡眠 |
-| 摘要 TXT | 简短的文字概览 | 阶段对比加历年或逐月统计 | 逐日记录 |
-| CSV 表格 | 自己用表格软件分析，或只发需要的部分 | 见下文 | — |
+| Health history report (recommended) | Giving an AI long-term changes to analyse, and looking up a particular day or week | Daily, weekly, monthly and yearly records for every year | Individual sleep segments |
+| Detailed report | Checking the sleep records for a particular night | Same, plus every sleep segment | — |
+| AI brief | Talking about recent weeks only | Daily for the last 28 days, plus monthly history, the period comparison, dates to check from the last year and, when recorded, the date and value of the first weigh-in | Personal baselines, step source overview, yearly and weekly summaries, earlier daily records, workout and weigh-in details, sleep segments |
+| Summary TXT | A short text overview | Period comparison plus yearly or monthly statistics | Daily records |
+| CSV tables | Analysing in a spreadsheet yourself, or sending only the part you need | See below | — |
 
-简报不等于只分享最近四周，它也带着历史月份和首次称重。如果只想分享最近几天的数据，请先下载并打开简报，只复制需要的日期和内容。
+The AI brief isn't limited to the last four weeks; it also carries monthly history and your first weigh-in. To share only the last few days, download and open the brief, then copy just the dates and content you need.
 
-**内容要点：**
+**What's inside:**
 
-- 历史分析报告和详细报告包含：每日、每周、每月、每年统计，阶段对比，个人基准，步数来源概况，全部训练，体重和体成分明细，需要确认的日期，无记录区间。
-- 在网页上下载详细报告时，要先点「准备详细报告」，准备好后再下载。简报在「更多导出选项」里。
-- 摘要 TXT 可选「阶段对比与历年概览」「逐月心率与体重」或「逐月完整统计」。
-- CSV：
-  - 「全部历史 · 每日 / 每周 / 每月 / 每年 CSV」覆盖全部历史，与图表范围无关。
-  - 「导出当前图表范围 CSV」只包含趋势图当前选择的周期和范围。
-  - 「导出全部训练 CSV」「体重明细 CSV」「睡眠片段 CSV」是逐条明细。
+- The health history report and the detailed report contain daily, weekly, monthly and yearly statistics, the period comparison, personal baselines, the step source overview, all workouts, weight and body composition details, dates to check and gaps without records.
+- To download the detailed report on the web page, click "Prepare detailed report" first, then download it when it's ready. The AI brief is under "More export options".
+- The summary TXT can be "Period comparison and yearly overview", "Monthly heart rate and weight" or "Full monthly statistics".
+- CSV:
+  - "All history · daily / weekly / monthly / yearly CSV" cover all history, whatever the chart range.
+  - "Export chart range as CSV" uses the period (day, week, month or year) and range currently selected for the trend chart. It includes every metric column, not just the metric in the chart, and only data from inside the range: a week, month or year that starts before the range is cut at the start of the range and recalculated from the days inside it.
+  - "Export all workouts as CSV", "Weight details CSV" and "Sleep segments CSV" list individual records.
 
-**格式和结束标记：**
+**Format and end marker:**
 
-- 历史分析报告、详细报告和简报的第一行写明类型和格式版本（当前为格式 4）。开头说明日期范围、来源设置和省略的内容，每个表格标题写明行数，文末单独一行【报告结束】。
-- 摘要 TXT 是独立的「摘要格式 1」，CSV 每个文件只有一张表。它们都没有行数说明和【报告结束】标记。
+- The first line of the health history report, the detailed report and the AI brief gives the report type and format version (currently format 4); English reports also say "English" there. The opening lines describe the date range, source settings and what was left out, each table heading gives its row count, and the file ends with a separate line [END OF REPORT] (【报告结束】 in Chinese reports).
+- English and Chinese reports have the same tables, columns, rows and numbers; only the labels differ. Key terms in both languages are listed at the end of this page.
+- The summary TXT is a separate "summary format 1", and each CSV file has a single table. Neither has row counts or an end marker.
 
-**来源设置对哪些内容有效：** 所有导出都按页面顶部的设置生成。训练、称重和睡眠片段这些逐条明细不受「HRV 与心率」设置的筛选。
+**What the source settings apply to:** every export follows the settings at the top of the page. Individual workout, weigh-in and sleep segment records aren't filtered by the "HRV and heart rate" setting.
 
-## 支持的健康指标
+## Supported health metrics
 
-部分可选指标（例如心率恢复、骑行、游泳、步态和心率日统计）在当前设置下没有可用值时，报告不为它们建列。其他指标（例如腰围、体脂率、VO₂ Max）即使没有记录也会保留空列。空白或「—」表示没有可用值，明确记录的 0 会照常显示。
+Some optional metrics (such as heart rate recovery, cycling, swimming, walking metrics and daily heart rate statistics) get no column when they have no values under the current settings. Other metrics (such as waist, body fat and VO₂ Max) keep an empty column even without records. A blank or "—" means no value is available. A 0 can be a recorded value or a calculated result, such as a count of zero matching samples.
 
-**体重与体成分**
+**Weight and body composition**
 
-| 指标 | 单位 | 每天取值 |
+| Metric | Unit | Daily value |
 | --- | --- | --- |
-| 体重、瘦体重 | kg | 当天最早一次测量 |
-| 腰围 | cm | 当天最早一次测量 |
-| 体脂率 | % | 当天最早一次测量 |
+| Weight, lean body mass | kg | Earliest measurement of the day |
+| Waist | cm | Earliest measurement of the day |
+| Body fat | % | Earliest measurement of the day |
 
-每项指标分别取它自己当天最早的那次测量，体重和体脂率不必是同一次。每天最早一次称重不一定是空腹晨重。如果最早那一刻有多条不同读数（例如两台秤同时记录），日表取这些不同读数的中位数，并标注同刻冲突。明细表保留全部读数：和日表数值相同的那一条标为入选；中位数不是任何一条实际读数时，没有记录标为入选。同一天其他时间的读数不受影响。
+Each metric uses its own earliest measurement of the day, so weight and body fat don't have to come from the same reading. The earliest weigh-in of a day isn't necessarily a fasting morning weight. If that earliest moment has several different readings (for example two scales recording at once), the daily table uses their median and flags a same-time conflict. The details table keeps every reading: the one equal to the daily value is marked as used; if the median isn't an actual reading, none is marked. Readings at other times that day aren't affected.
 
-**步数与日常活动**
+**Steps and daily activity**
 
-| 指标 | 单位 | 每天取值 |
+| Metric | Unit | Daily value |
 | --- | --- | --- |
-| 步数 | 步 | 单一来源合计 |
-| 步行跑步距离 | km | 单一来源合计 |
-| 爬楼层数 | 层 | 单一来源合计 |
-| 活动能量 | kcal | 优先活动圆环，否则单一来源合计 |
-| 静息能量 | kcal | 单一来源合计 |
-| 锻炼分钟 | 分钟 | 优先活动圆环，否则单一来源合计 |
-| 站立小时 | 小时 | 优先活动圆环，否则数「已站立」的小时 |
-| 日照时间 | 分钟 | 单一来源合计 |
-| 骑行距离 | km | 单一来源合计 |
-| 游泳距离 | m | 单一来源合计 |
+| Steps | steps | Total from one source |
+| Walking + running distance | km | Total from one source |
+| Flights climbed | floors | Total from one source |
+| Active energy | kcal | Activity rings first, otherwise total from one source |
+| Resting energy | kcal | Total from one source |
+| Exercise minutes | min | Activity rings first, otherwise total from one source |
+| Stand hours | h | Activity rings first, otherwise the hours marked as stood |
+| Time in daylight | min | Total from one source |
+| Cycling distance | km | Total from one source |
+| Swimming distance | m | Total from one source |
 
-**心率与心肺**
+**Heart and cardio**
 
-| 指标 | 单位 | 每天取值 |
+| Metric | Unit | Daily value |
 | --- | --- | --- |
-| HRV（SDNN） | ms | 当天样本均值 |
-| 静息心率 | 次/分 | 当天样本均值 |
-| 心率日均值、日中位数、日最低、日最高 | 次/分 | 当天全部心率样本 |
-| 睡眠期心率 | 次/分 | 当晚已睡区间内的样本均值 |
-| 清醒非训练期心率（估算） | 次/分 | 排除睡眠和训练后的样本中位数 |
-| 步行平均心率 | 次/分 | 当天样本均值 |
-| 一分钟心率恢复 | 次/分 | 当天样本均值 |
-| VO₂ Max | mL/kg/min | 当天样本均值 |
-| 睡眠呼吸频率、睡眠血氧 | 次/分、% | 已睡区间内开始的样本均值 |
-| 全天呼吸频率、全天血氧 | 次/分、% | 当天样本均值 |
+| HRV (SDNN) | ms | Mean of the day's samples |
+| Resting heart rate | bpm | Mean of the day's samples |
+| Daily mean, median, lowest and highest heart rate | bpm | All heart rate samples that day |
+| Heart rate during sleep | bpm | Mean of samples inside that night's asleep intervals |
+| Awake non-workout heart rate (estimated) | bpm | Median of the samples left after removing sleep and workouts |
+| Walking heart rate average | bpm | Mean of the day's samples |
+| Heart rate recovery (1 min) | bpm | Mean of the day's samples |
+| VO₂ Max | mL/kg/min | Mean of the day's samples |
+| Respiratory rate and blood oxygen during sleep | breaths/min, % | Mean of samples starting inside asleep intervals |
+| Respiratory rate and blood oxygen (all day) | breaths/min, % | Mean of the day's samples |
 
-**睡眠与恢复**（按入夜日）
+**Sleep and recovery** (by the night sleep starts)
 
-| 指标 | 单位 |
+| Metric | Unit |
 | --- | --- |
-| 睡眠时长 | 分钟 |
-| 深睡、REM、核心睡眠、未分期睡眠 | 分钟 |
-| 睡眠间清醒、清醒次数 | 分钟、次 |
-| 已睡区间数、最长连续已睡、已睡区间最长间隔 | 段、分钟 |
-| 无记录间隔 | 分钟 |
-| 首段睡眠开始、末段睡眠结束 | 时刻和完整日期时间 |
+| Sleep duration | min |
+| Deep, REM, core and unspecified sleep | min |
+| Awake during sleep, awakenings | min, times |
+| Sleep bouts, longest continuous sleep, longest gap between sleep bouts | bouts, min |
+| Unrecorded time | min |
+| First sleep start, last sleep end | Time, plus the full date and time |
 
-逐段睡眠的起止时间只在详细报告和「睡眠片段 CSV」里。
+The start and end of individual sleep segments are only in the detailed report and "Sleep segments CSV".
 
-**步态与活动能力**（多由 iPhone 在走路时测量，按天取样本均值）
+**Walking metrics** (mostly measured by iPhone while you walk; daily mean of samples)
 
-| 指标 | 单位 |
+| Metric | Unit |
 | --- | --- |
-| 步行速度 | km/h |
-| 步长 | cm |
-| 双支撑时间占比、步态不对称、步行稳定性 | % |
+| Walking speed | km/h |
+| Step length | cm |
+| Double support time, walking asymmetry, walking steadiness | % |
 
-**训练记录**
+**Workouts**
 
-每次训练列出当地开始和结束时间、类型、时长、能量、平均心率、最高心率、距离和核对备注。日统计里有训练次数、训练总时长、每次训练平均时长和待确认训练次数。
+Each workout lists the local start and end time, type, duration, energy, average and highest heart rate, distance and check notes. Daily statistics include the number of workouts, total workout time, time per workout and workouts to check.
 
-**数据来源与覆盖**（简报中没有步数来源概况和个人基准）
+**Sources and coverage** (the AI brief has no step source overview or personal baselines)
 
-- 步数来源概况：各来源类别的日期范围、记录条数、有效日期数和覆盖率。
-- 每日明细中的 Apple Watch 步数、iPhone 步数、步数来源状态、多来源待核对、同刻读数冲突。
-- 无记录区间、需要确认的日期、个人基准。
+- Step source overview: date range, record count, dates with values and coverage for each source category.
+- In the daily table: Apple Watch steps, iPhone steps, step source status, multiple sources to check, same-time reading conflicts.
+- Gaps without records, dates to check, personal baselines.
 
-并不是每种设备都会产生上面所有指标，具体以你的档案为准。
+Not every device produces all of these metrics; it depends on your export.
 
-## 统计方法
+## Methods
 
-**日期**
+**Dates**
 
-- 每条记录按它在档案中的当地日期统计，跨时区旅行时可能和手机当前显示的日期不同。
-- 导出当天的数据不完整，不计入日统计。导出日早晨结束的睡眠仍算在前一晚。
+- Each record counts on its local date in the export, so after travelling across time zones the date may differ from what your phone shows now.
+- The export day is incomplete and isn't included in daily statistics. Sleep that ends on the morning of the export day still counts for the night before.
 
-**去重、无效和缺失**
+**Duplicates, invalid and missing data**
 
-- 同一来源、同一指标、起止时间和数值完全相同的记录只算一次。心率按来源、时间点和数值去重。类型和起止时间都相同的训练只算一次。
-- 同一时刻、同一指标的不同读数，以及重复的活动圆环和重叠的睡眠阶段，都按固定规则处理（见下文），统计结果不受档案里记录顺序影响。
-- 单位或取值无法识别的记录会跳过，报告会写明跳过的条数，并列出部分类型。
-- 日期早于 2015-04-24（Apple Watch 发售日）的活动圆环是导出中的占位数据，不计入任何统计，报告会说明忽略了几条。
-- 下面几种情况不同，报告会尽量区分：本工具还不支持的类型（只在「读取说明」里列出）、无法识别而跳过的记录、档案里没有记录、被当前来源设置筛掉。
-- 某天没有可用值时，表格留空或显示「—」，不算入平均值，也不当作零。档案明确记录的 0 会正常参与计算。
+- Records with the same source, metric, start and end time and value count once. Heart rate is de-duplicated by source, time and value. Workouts with the same type and start and end time count once.
+- Different readings of the same metric at the same moment, duplicate activity rings and overlapping sleep stages are handled by fixed rules (see below), so the results don't depend on the order of records in the export.
+- Records with an unrecognised unit or value are skipped; the report gives how many and lists some of the types.
+- Activity rings dated before 2015-04-24 (when Apple Watch was released) are placeholders in the export and aren't used in any statistics; the report says how many were ignored.
+- The reports try to tell these cases apart: types the tool doesn't support yet (listed only in "Reading notes"), records skipped because they couldn't be recognised, no records in the export, and records filtered out by the current source settings.
+- When a day has no value, the table cell is blank or shows "—"; it's left out of averages and isn't treated as zero. A 0 recorded in the export counts as usual.
 
-**步数来源**
+**Step source**
 
-- 每天只取一个来源，不同设备的步数不相加。默认顺序是 Apple Watch、iPhone、其他来源。
-- 同一类别有多台设备时，选当天记录条数最多的一台；条数相同时按固定顺序选择。「多来源待核对」只列当前设置下同一类别的其他候选，不包括所有没被选中的来源。
-- 来源按设备类别、来源名称和设备型号区分。名称和型号都相同的两台设备无法区分，会被视为同一来源。
-- 开始戴手表或更换设备前后，步数可能有明显差异。报告里另列 Apple Watch 和 iPhone 各自的步数，方便同来源比较。
+- The step source setting determines the main step count. The separate Apple Watch and iPhone step columns, the per-source step baselines and the step source overview keep every source by design, so they may still include steps from other devices. Check a file before sharing it.
+- Each day uses one source; steps from different devices are never added together. The default order is Apple Watch, iPhone, then other sources.
+- If one category has several devices, the one with the most records that day is used, with a fixed order for ties. "Multiple sources to check" lists only other candidates of the same category under the current settings, not every source that wasn't chosen.
+- Sources are told apart by device category, source name and device model. Two devices with the same name and model can't be told apart and count as one source.
+- Steps can change noticeably when you start wearing a watch or switch devices. The report also lists Apple Watch and iPhone steps separately, so you can compare like with like.
 
-**能量和其他累加指标**
+**Energy and other totals**
 
-- 只有活动能量、锻炼分钟和站立小时优先使用活动圆环，包括明确记录的 0。
-- 同一日期有多条活动圆环时，每项指标分别处理：相同数值只算一次，缺失的字段不覆盖已有值，数值不同时取较大值作为当天累计活动量的估算，不会相加。如果较小的那条其实是事后向下修正的记录，这种取法无法识别。冲突的日期和候选值列在「需要确认的日期」里。
-- 没有圆环时，优先用 Apple Watch；没有手表记录时，选当天记录条数最多的来源。
-- 本工具不会把单次训练的能量再加到全天活动能量上。设备的活动和静息能量是估算，不等于实际的热量缺口。
+- Only active energy, exercise minutes and stand hours use the activity rings first (recorded zeros included).
+- When a date has several activity rings, each metric is handled separately: identical values count once, missing fields don't overwrite existing values, and when values differ, the larger one is used as the estimate of the day's total; they're never added. If the smaller one was actually a later downward correction, this can't be detected. Conflicting dates and candidate values are listed in "Dates to check".
+- Without rings, Apple Watch is used first; without watch records, the source with the most records that day.
+- The tool never adds a workout's energy to daily active energy. Device active and resting energy are estimates and don't equal an actual calorie deficit.
 
-**睡眠**
+**Sleep**
 
-报告里有两种不同的睡眠时间窗口：
+The report uses two different time windows for sleep:
 
-- **夜间睡眠统计**：片段按开始时的当地时间归属，当天 18:00 到次日 14:00 之前开始的片段算在当天这一晚。
-- **清醒非训练期心率**：排除全天所有已睡时段，包括午睡和夜间窗口以外的片段。
+- **Nightly sleep statistics**: segments are assigned by their local start time; segments starting between 18:00 and 14:00 the next day count for that night.
+- **Awake non-workout heart rate**: all asleep periods of the day are removed, including naps and segments outside the night window.
 
-合并规则：
+How segments are merged:
 
-- 同一晚的已睡片段合并，不重复计算。
-- 重叠时，明确清醒优先于已睡；具体阶段优先于未分期睡眠；同一层级里 Apple Watch 优先于其他来源。单纯卧床不算睡着。
-- 同一层级的不同阶段（例如深睡和 REM）重叠时，无法判断属于哪一个，这段时间计入未分期睡眠，已睡总时长不变。数据质量说明会列出受影响的夜晚数和分钟数。
-- 一晚只有卧床或清醒记录时，睡眠时长记为缺失。
-- 首段睡眠开始和末段睡眠结束是当晚最早和最晚的已睡时刻，可能包含午后补觉，不等于上床和起床时间。
-- 时长按真实经过的时间计算，跨夏令时也准确。
+- Asleep segments of the same night are merged and not counted twice.
+- When segments overlap, explicit awake time comes before asleep; specific stages come before unspecified sleep; within the same level, Apple Watch comes before other sources. Time only in bed doesn't count as asleep.
+- When different stages at the same level (for example deep and REM) overlap, the time can't be assigned to either and counts as unspecified sleep; total sleep stays the same. The data quality notes list how many nights and minutes were affected.
+- A night with only in-bed or awake records has no sleep duration.
+- First sleep start and last sleep end are the earliest and latest asleep moments of the night. They can include an afternoon nap and aren't your bedtime and wake-up time.
+- Durations use real elapsed time and stay correct across daylight saving changes.
 
-**心率**
+**Heart rate**
 
-- 读取全部有效心率样本，按样本的当地日期归属，只做按天汇总。
-- 日均值和日中位数按样本计算。手表在训练时通常采样更密，这些时段在样本里比重更大，可能影响全天的均值和中位数，它们不是按时间加权的全天平均。
-- 睡眠期心率只取落在当晚实际已睡区间内的样本，按晚归属。
-- 清醒非训练期心率（估算）：先排除已睡时段和已记录的训练时段，跨午夜、重叠的区间先合并，再取剩余样本的中位数。没有登记为训练的走路等日常活动仍计入。当天没有睡眠记录时无法排除睡眠时段，日表会标注。
-- 「HRV 与心率」设置作用于 HRV、静息心率、心率日统计、睡眠期心率和清醒非训练期心率。步行平均心率、心率恢复、呼吸频率、血氧和 VO₂ Max 不受这个设置影响。训练表里的平均和最高心率来自那次训练自带的统计。
+- All valid heart rate samples are read, assigned to the local date of each sample and summarised per day only.
+- The daily mean and median are calculated over samples. The watch usually samples more often during workouts, so those periods carry more weight and can affect the daily mean and median; these aren't time-weighted daily averages.
+- Heart rate during sleep uses only samples inside that night's actual asleep intervals and belongs to that night.
+- Awake non-workout heart rate (estimated): asleep periods and recorded workouts are removed first, with periods that cross midnight or overlap merged, then the median of the remaining samples is used. Everyday activity such as walking that wasn't recorded as a workout is still included. Days without sleep records can't remove sleep time and are flagged in the daily table.
+- The "HRV and heart rate" setting applies to HRV, resting heart rate, daily heart rate statistics, heart rate during sleep and awake non-workout heart rate. Walking heart rate average, heart rate recovery, respiratory rate, blood oxygen and VO₂ Max aren't affected. Average and highest heart rate in the workout table come from each workout's own statistics.
 
-**周期统计和阶段对比**
+**Period statistics and the period comparison**
 
-- 每周、每月、每年的值是区间内每日值的等权平均，缺失的日期不算入。
-- 例外：训练次数、训练总时长和待确认训练次数按区间合计；每次训练的平均时长按有时长的训练次数计算。
-- 阶段对比中，参考期是比较起点之前的 N 天，近期是导出日前的最近 N 天（不早于比较起点），两段不一定相邻。两段天数不同时，不比较合计值。
+- Weekly, monthly and yearly values are equal-weight averages of the daily values in the period; missing dates are left out.
+- Exceptions: workouts, workout time and workouts to check are totals for the period; time per workout is divided by the number of workouts with a duration.
+- In the period comparison, the reference period is the N days before the comparison start, and the recent period is the last N days before the export date (not earlier than the comparison start). The two don't have to be next to each other. When they have different lengths, totals aren't compared.
 
-**个人基准**
+**Personal baselines**
 
-- 窗口：全部历史，以及截至导出日前一天的最近 365、180、90、28、7 个自然日。按日期截取，不用「最后 N 条记录」代替。
-- 每个指标先得到每天或每晚一个值，再计算均值、中位数、P10、P25、P75、P90 和总体标准差。分位数用排序后 (n−1)×p 位置的线性插值。
-- 有效数为 1 时只列该值；少于 7 时标注样本少。
-- 覆盖率是有记录的日期占窗口天数的比例，不会超过 100%。
-- 训练时长按训练类型分开、按次统计，目前只有「全部历史」窗口：有效数是训练次数，另列有训练的日期数和每周平均次数。
-- 个人分位数只用于和自己比较，不是医疗标准。
+- Windows: all history, plus the last 365, 180, 90, 28 and 7 calendar days up to the day before the export. Windows are cut by date, not by the last N records.
+- Each metric first gets one value per day or per night; then the mean, median, P10, P25, P75, P90 and population standard deviation are calculated. Percentiles use linear interpolation at position (n−1)×p of the sorted values.
+- With one value, only that value is listed; with fewer than 7, the row is marked as a small sample.
+- Coverage is the share of window days with records and never exceeds 100%.
+- Workout duration is counted per workout and per type, currently only for "All history": the count is the number of workouts, and the number of workout dates and the average per week are listed too.
+- Personal percentiles are only for comparing with yourself and aren't medical standards.
 
-**训练标记**
+**Workout flags**
 
-达到 120 分钟、缺少时长、时长明显超过起止时间跨度，或与其他训练时间重叠时，会标记为待确认。这些训练仍计入统计，超过两小时也可能是正常的。
+Workouts of 120 minutes or more, without a duration, with a duration clearly longer than the start-to-end span, or overlapping another workout are flagged for checking. They stay in the statistics; more than two hours can be perfectly normal.
 
-**和七日周报的区别**
+**How this differs from the 7-Day Health Report**
 
-- 七日周报的步数只取快捷指令里选定的来源，不能保证一定是手表；睡眠可能没有完全扣除重叠的清醒记录。
-- 历史分析的步数按日选择来源，睡眠会扣除重叠的清醒时段。
-- 两者的数字可能略有不同。做长期比较时，选同一口径、覆盖足够的数据。你已经核实过的某天设备来源，不要被另一份报告的默认口径覆盖。
+- The weekly report takes steps only from the source chosen in the shortcut, which isn't guaranteed to be the watch, and sleep may not fully subtract overlapping awake records.
+- Health history analysis chooses the step source day by day and subtracts overlapping awake time from sleep.
+- So the numbers can differ slightly. For long-term comparisons, use data measured the same way with enough coverage. If you've already confirmed the device source for a day, don't let another report's default override it.
 
-本工具不能完全复现 Apple 健康 App 内部的统计方式，个别日期的数字和健康 App 里显示的可能不同。
+This tool can't fully reproduce how the Health app calculates its own statistics, so some days may differ from what the Health app shows.
 
-## Mac 命令行工具
+## Mac command-line script
 
-不想用网页时，也可以在 Mac 上用脚本直接生成报告。需要 Node.js 22 或更高版本；没有 Node.js 的话，直接用网页版就行。
+If you'd rather not use the web page, you can create reports directly with a script on a Mac. It needs Node.js 22 or later; without Node.js, just use the web page.
 
-**双击使用**：双击 history 文件夹里的 HealthReport.command，在弹出的窗口里选择健康 ZIP 或 export.xml。完成后会生成历史分析报告，并在 Finder 里选中它。如果 macOS 阻止打开这个文件，可以改用下面的终端命令。
+**Double-click**: double-click HealthReport.command in the history folder and choose the export ZIP or export.xml in the window that opens. It creates the health history report in English and selects it in Finder. If macOS blocks the file, use the Terminal commands below instead.
 
-**在终端里使用**：先用 `cd` 进入你实际解压出来的工具包文件夹（文件夹名可能带版本号），再运行脚本。下面假设健康 ZIP 在「下载」文件夹：
+**In Terminal**: first `cd` into the toolkit folder you actually unzipped (its name may include a version number), then run the script. These examples assume the export ZIP is in your Downloads folder:
 
 ```bash
 bash history/HealthReport.command ~/Downloads/export.zip
 bash history/HealthReport.command --detailed ~/Downloads/export.zip
 bash history/HealthReport.command --brief ~/Downloads/export.zip
 bash history/HealthReport.command --watch-only ~/Downloads/export.zip
+bash history/HealthReport.command --lang zh-CN ~/Downloads/export.zip
 bash history/HealthReport.command --help
 ```
 
-- 不加参数：生成历史分析报告 Health-Report-导出日期.txt。
-- `--detailed`：生成详细报告 Health-Detailed-导出日期.txt。
-- `--brief`：生成简报 Health-Brief-导出日期.txt。
-- `--watch-only`：步数只用 Apple Watch，可以和上面的参数一起用。
-- `--brief` 和 `--detailed` 不能同时使用。
-- 报告保存在健康 ZIP 或 XML 所在的文件夹。同名文件已存在时会自动编号，例如 Health-Report-2026-12-21-2.txt，不会覆盖。
-- 脚本的默认设置和网页一致：步数每天取一个来源（手表、iPhone、其他来源依次回退），HRV 与心率取所有来源。要只用手表的心率，或指定某一台步数设备，请用网页。
+- No option: creates the health history report Health-Report-<export date>.txt.
+- `--detailed`: creates the detailed report Health-Detailed-<export date>.txt.
+- `--brief`: creates the AI brief Health-Brief-<export date>.txt.
+- `--watch-only`: uses Apple Watch steps only for the main step count; works with the options above. Breakdowns may still include steps from other devices, so check the file before sharing it.
+- `--lang zh-CN`: writes the report, messages and errors in Simplified Chinese. The default is `--lang en`. With only a language option and no file, a file picker opens.
+- `--brief` and `--detailed` can't be used together.
+- Reports are saved in the same folder as the export ZIP or XML. If a file with the same name exists, a number is added, for example Health-Report-2026-12-21-2.txt; nothing is overwritten.
+- The script uses the same defaults as the web page: one step source per day (watch, then iPhone, then other sources) and all sources for HRV and heart rate. To use Apple Watch heart rate only, or one specific step device, use the web page.
 
-从 v1.0.0 升级的用户请注意：v1.0.0 不加参数时生成的完整报告含逐段睡眠、步数只取手表；现在需要逐段睡眠时加 `--detailed`，需要旧的步数口径时加 `--watch-only`。
+Upgrading from v1.0.0? Without options, v1.0.0 created a full report with sleep segments and watch-only steps. Now add `--detailed` for sleep segments and `--watch-only` for the old step source.
 
-## 交给 AI 分析
+## Asking an AI to analyse
 
-通常只需要发送报告 TXT，不需要上传原始的 export.zip。下面的提示词可以直接复制，并注明了需要哪份文件。
+You usually only need to send the report TXT, not the raw export.zip. The prompts below can be copied as they are and say which file they need.
 
-**第一次读历史报告**（历史分析报告或详细报告）
-
-```text
-请先说明你实际读到的范围、数据来源和主要缺口。用有足够记录的指标描述我的个人基准和长期变化，给出日期和依据。目标未说明时先客观描述。暂不修改账本。
-```
-
-**只看近期**（简报也能用）
+**First look at a history report** (health history report or detailed report)
 
 ```text
-请看最近 28 天。已有可比的历史基准时再做对比，注明时间范围和来源。没有基准时只描述近期变化和不确定之处。
+First tell me the range you actually read, the data sources and the main gaps. Using metrics with enough records, describe my personal baselines and long-term changes, with dates and evidence. If I haven't said what my goal is, just describe what you see. Don't change my log for now.
 ```
 
-**定位睡眠偏短的周**（需要历史分析报告，或每周 / 每日 CSV）
+**Recent weeks only** (the AI brief works too)
 
 ```text
-请看过去一年的睡眠，先描述月度变化，再列出睡眠偏短的几周和各周有效晚数。只有月度数据时停在月度结论。
+Please look at the last 28 days. Compare with my history only where a comparable baseline exists, and give the time range and sources. Without a baseline, describe only the recent changes and what's uncertain.
 ```
 
-**核对是否完整**（只用于历史分析报告、详细报告和简报）
+**Find weeks with short sleep** (needs the health history report, or the weekly or daily CSV)
 
 ```text
-请区分报告声明的表数与行数、你实际读到的内容，以及你已复核的行数。如果只看到部分内容，请说明哪些结论还不能做。
+Look at my sleep over the past year. Describe the monthly changes first, then list the weeks with short sleep and how many valid nights each had. If you only have monthly data, stop at monthly conclusions.
 ```
 
-## 常见问题
+**Check completeness** (only for the health history report, detailed report and AI brief)
 
-**健康 ZIP 读不了？**
-先在电脑上解压健康 ZIP，再选择里面的 export.xml 或「导出.xml」。仍然不行时，换用新版 Safari 或 Chrome。
+```text
+Please separate the number of tables and rows the report says it has, what you actually read, and how many rows you checked. If you only saw part of it, tell me which conclusions can't be drawn yet.
+```
 
-**export.xml 和 export_cda.xml 有什么区别？**
-export.xml（中文系统可能叫「导出.xml」）是健康数据本身，选它。export_cda.xml 是另一种临床文档格式，本工具不读取。
+## FAQ
 
-**点了下载没有反应？**
-有些应用里的内置浏览器不支持下载。把 HealthHistory.html 保存到电脑，用 Safari 或 Chrome 直接打开。页面显示「已请求下载」只表示浏览器收到了请求，请到下载列表确认文件。
+**The export ZIP won't open?**
+Unzip it on your computer first, then choose export.xml (or 导出.xml) inside. If that still fails, try a recent version of Safari or Chrome.
 
-**读取很慢？**
-多年的档案数据量很大，读取需要一些时间，请保持页面打开。
+**What's the difference between export.xml and export_cda.xml?**
+export.xml (called 导出.xml on some Chinese-language iPhones) is the health data itself, so choose that. export_cda.xml is a clinical document format that this tool doesn't read.
 
-**报告里的数字和健康 App 显示的不一样？**
-常见原因：步数只取一个来源，而健康 App 首页会合并多台设备；导出当天不计入；睡眠的归属和扣除方式不同。见上面的「统计方法」。
+**Nothing happens when I click download?**
+Some in-app browsers don't support downloads. Save HealthHistory.html to your computer and open it directly in Safari or Chrome. "Download requested" only means the browser received the request; check your downloads list for the file.
 
-**某个指标没有出现，或整列都是空的？**
-可能是档案里没有这项记录，也可能是被当前的来源设置筛掉了。页面的「数据覆盖与来源」会列出当前设置下没有可用值的指标；改一下来源设置再看，可以分辨是哪一种。
+**Reading is slow?**
+Years of data is a lot, so reading takes a while. Keep the page open.
 
-**步数在某一年突然变了很多？**
-常见于开始戴手表或更换设备。查看报告里的「步数来源概况」，用 Apple Watch 或 iPhone 各自的步数做同来源比较。
+**The report doesn't match the Health app?**
+Common reasons: the report takes steps from one source while the Health app's summary combines devices; the export day isn't included; sleep is assigned and subtracted differently. See "Methods" above.
 
-**报告太大，AI 读不完？**
-先想清楚要回答什么问题。看长期趋势时，历史分析报告比详细报告小很多，也可以让 AI 先读开头的个人基准，再按需读取其他表。需要全年逐周的数据时，可以只发「全部历史 · 每周 CSV」。只想聊近况时再用简报或摘要。
+**A metric is missing, or a whole column is empty?**
+Either the export has no records for it, or the current source settings filtered it out. "Coverage and sources" on the page lists metrics with no values under the current settings; change the source settings and look again to tell which.
+
+**Steps changed a lot in one year?**
+This usually happens when you start wearing a watch or switch devices. Check "Step source overview" in the report, and compare Apple Watch or iPhone steps on their own.
+
+**The report is too big for the AI?**
+Decide what question you want answered first. For long-term trends, the health history report is much smaller than the detailed report, and you can ask the AI to read the personal baselines at the top first, then other tables as needed. For a full year of weekly data, send just "All history · weekly CSV". For recent weeks, use the AI brief or the summary.
+
+## Key terms in English and Chinese
+
+| English | 中文 |
+| --- | --- |
+| Health history report | 历史分析报告 |
+| Detailed report | 详细报告 |
+| AI brief | 给 AI 的简报 |
+| Summary TXT | 摘要 TXT |
+| Reference period, recent period, comparison start | 参考期、近期、比较起点 |
+| Valid days | 有效天数 |
+| Personal baselines | 个人基准 |
+| Step source overview, step source status | 步数来源概况、步数来源状态 |
+| Multiple sources to check | 多来源待核对 |
+| Same-time reading conflicts | 同刻读数冲突 |
+| Dates to check | 需要确认的日期 |
+| Gaps without records | 无记录区间 |
+| Activity rings | 活动圆环 |
+| Exercise minutes (Apple's Exercise ring) | 锻炼分钟 |
+| Workouts (recorded workout sessions) | 训练 |
+| Sleep duration, unspecified sleep, unrecorded time | 睡眠时长、未分期睡眠、无记录间隔 |
+| Awake non-workout heart rate (estimated) | 清醒非训练期心率（估算） |
+| [END OF REPORT] | 【报告结束】 |

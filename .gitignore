@@ -6,7 +6,8 @@
 *.txt
 *.log
 *.shortcut
-!shortcuts/七日健康周报.shortcut
+!shortcuts/7-day-health-report-zh-CN.shortcut
+!shortcuts/7-day-health-report.shortcut
 health_context.*
 fat_loss_context.*
 Health-Report-*
@@ -18,7 +19,7 @@ apple_health_export/
 private/
 signed/
 
-# Evaluation：原始运行数据只留在本地；公开的夹具和结果表需要从上面的 *.txt、*.csv 规则里放行
+# Evaluation: raw run data stays local; public fixtures and result tables are re-included from the *.txt and *.csv rules above
 /evaluation/runs/
 /evaluation/scripts/__pycache__/
 !/evaluation/fixtures/*.txt
