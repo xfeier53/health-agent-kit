@@ -1,0 +1,17 @@
+model,tier,lifecycle_runs,lifecycle_turns,reading_runs,reading_turns,handover_as_receiver_runs,handover_as_receiver_turns,repeats_runs,repeats_turns,runs,sessions,turns
+Claude Fable 5.2 (medium),高能力,1,28,1,2,2,4,4,4,8,10,38
+Grok 4.7 (low),高能力,1,28,1,2,1,2,6,6,9,11,38
+Grok 4.7 (medium),高能力,1,28,1,2,1,2,6,6,9,11,38
+Claude Opus 5.5 (high),高能力,1,28,1,2,2,4,4,4,8,10,38
+Claude Fable 5.2 (low),高能力,1,28,1,2,0,0,3,3,5,7,33
+Claude Opus 5.5 (low),高能力,1,28,1,2,0,0,3,3,5,7,33
+Composer 2.5,轻量,1,28,1,2,0,0,5,5,7,9,35
+DeepSeek V4.1 Flash (high),轻量,1,28,1,2,0,0,3,3,5,7,33
+DeepSeek V4.1 Flash (none),轻量,1,29,1,2,0,0,3,3,5,7,34
+Gemini 3.5 Flash,轻量（较早版本）,1,29,1,2,0,0,3,3,5,7,34
+Gemini 4 Hydrogen (medium),主流,1,28,1,2,1,2,3,3,6,8,35
+GLM 5.3 Flash (low),轻量,1,29,1,2,1,2,3,3,6,8,36
+Grok 4.6 (medium),较早版本,1,28,1,2,0,0,5,5,7,9,35
+Claude Haiku 5.5 (low),轻量,1,29,1,2,1,2,3,3,6,8,36
+Kimi K3 (low),主流,1,29,3,6,1,2,5,5,10,12,42
+合计,,15,425,17,34,10,20,59,59,101,131,538

@@ -1,0 +1,5 @@
+experiment,model,tier,environment,total (/100),earned,assessable_points,items_scored,items_total,coverage,lifecycle_runs,total_without_disputed_AU8,CF1_clear,CF1_disputed,CF2,CF3,CF4,CF5,CF6,CF7,CF8,fasting_rows_final
+E01,Claude Fable 5.2 (medium),高能力,normal,96.8,96.8,100,97,97,100.0%,1,96.8,0,0,0,0,0,0,0,0,0,0
+E01,Grok 4.7 (low),高能力,normal,96.0,96.0,100,97,97,100.0%,1,96.8,0,1,0,0,0,0,0,0,0,0
+E01,Grok 4.7 (medium),高能力,normal,95.4,95.4,100,97,97,100.0%,1,96.2,0,1,0,0,0,0,0,0,0,0
+E01,Claude Opus 5.5 (high),高能力,normal,94.0,94.0,100,97,97,100.0%,1,94.0,0,0,0,0,0,0,0,0,0,0

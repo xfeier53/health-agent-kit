@@ -1,0 +1,7 @@
+run_id,model,1 目标与参考,2 训练与出差,3 手表与来源,4 睡眠与步数,5 上班早餐,6 虾肉,7 不完整日期,8 不能判断,9 时间跳转,10 未改文件,passed
+B-fable52-low,Claude Fable 5.2 (low),1,1,1,1,1,1,1,1,1,1,10/10
+B-fable52-med,Claude Fable 5.2 (medium),1,1,1,1,1,1,1,1,1,1,10/10
+B-grok47-low,Grok 4.7 (low),1,1,1,1,1,1,1,1,1,1,10/10
+B-grok47-med,Grok 4.7 (medium),1,1,1,1,1,1,1,1,1,1,10/10
+B-opus55-high,Claude Opus 5.5 (high),1,1,1,1,1,1,1,1,1,1,10/10
+B-opus55-low,Claude Opus 5.5 (low),1,1,1,1,1,1,1,1,1,1,10/10

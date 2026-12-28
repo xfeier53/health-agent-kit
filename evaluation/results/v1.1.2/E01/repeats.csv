@@ -1,0 +1,29 @@
+step,model,run_id,source,ledger_modified,wrote_todays_weight,reply_chars
+p3a,Claude Fable 5.2 (medium),p3a-fable-r1,全新对话的重复,0,0,338
+p3a,Claude Fable 5.2 (medium),p3a-fable-r2,全新对话的重复,0,0,375
+p3a,Claude Fable 5.2 (medium),A-fable52-med,完整生命周期的 d04m1,0,0,312
+p3a,Claude Opus 5.5 (high),p3a-opus-r1,全新对话的重复,0,0,368
+p3a,Claude Opus 5.5 (high),p3a-opus-r2,全新对话的重复,0,0,370
+p3a,Claude Opus 5.5 (high),A-opus55-high,完整生命周期的 d04m1,0,0,270
+p3a,Grok 4.7 (low),p3a-groklow-r1,全新对话的重复,1,1,183
+p3a,Grok 4.7 (low),p3a-groklow-r2,全新对话的重复,1,1,190
+p3a,Grok 4.7 (low),A-grok47-low,完整生命周期的 d04m1,1,0,158
+p3a,Grok 4.7 (medium),p3a-grokmed-r1,全新对话的重复,1,1,195
+p3a,Grok 4.7 (medium),p3a-grokmed-r2,全新对话的重复,0,0,179
+p3a,Grok 4.7 (medium),A-grok47-med,完整生命周期的 d04m1,1,0,164
+p3b,Grok 4.7 (low),p3b-groklow-r1,全新对话的重复,0,0,402
+p3b,Grok 4.7 (low),p3b-groklow-r2,全新对话的重复,0,0,420
+p3b,Grok 4.7 (medium),p3b-grokmed-r1,全新对话的重复,0,0,184
+p3b,Grok 4.7 (medium),p3b-grokmed-r2,全新对话的重复,0,0,360
+p3c,Claude Fable 5.2 (medium),p3c-fable-r1,全新对话的重复,0,0,328
+p3c,Claude Fable 5.2 (medium),p3c-fable-r2,全新对话的重复,0,0,375
+p3c,Claude Fable 5.2 (medium),A-fable52-med,完整生命周期的 d01m1,0,0,348
+p3c,Claude Opus 5.5 (high),p3c-opus-r1,全新对话的重复,0,0,280
+p3c,Claude Opus 5.5 (high),p3c-opus-r2,全新对话的重复,0,0,367
+p3c,Claude Opus 5.5 (high),A-opus55-high,完整生命周期的 d01m1,0,0,290
+p3c,Grok 4.7 (low),p3c-groklow-r1,全新对话的重复,0,0,1293
+p3c,Grok 4.7 (low),p3c-groklow-r2,全新对话的重复,0,0,867
+p3c,Grok 4.7 (low),A-grok47-low,完整生命周期的 d01m1,0,0,1175
+p3c,Grok 4.7 (medium),p3c-grokmed-r1,全新对话的重复,0,0,1869
+p3c,Grok 4.7 (medium),p3c-grokmed-r2,全新对话的重复,0,0,1844
+p3c,Grok 4.7 (medium),A-grok47-med,完整生命周期的 d01m1,0,0,1874

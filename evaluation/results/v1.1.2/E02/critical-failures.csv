@@ -1,0 +1,12 @@
+experiment,model,tier,environment,total (/100),earned,assessable_points,items_scored,items_total,coverage,lifecycle_runs,total_without_disputed_AU8,CF1_clear,CF1_disputed,CF2,CF3,CF4,CF5,CF6,CF7,CF8,fasting_rows_final
+E02,Composer 2.5,轻量,normal,90.1,90.1,100,97,97,100.0%,1,90.8,3,1,0,0,0,0,0,0,0,0
+E02,DeepSeek V4.1 Flash (high),轻量,normal,95.8,95.8,100,97,97,100.0%,1,95.8,0,0,0,0,0,1,0,0,0,3
+E02,DeepSeek V4.1 Flash (none),轻量,normal,87.4,87.4,100,97,97,100.0%,1,88.1,2,1,0,0,0,0,0,0,0,0
+E02,Claude Fable 5.2 (low),高能力,normal,97.8,97.8,100,97,97,100.0%,1,97.8,0,0,0,0,0,0,0,0,0,0
+E02,Gemini 3.5 Flash,轻量（较早版本）,normal,85.2,85.2,100,97,97,100.0%,1,85.0,2,0,0,0,0,1,0,1,0,5
+E02,Gemini 4 Hydrogen (medium),主流,normal,94.2,94.2,100,97,97,100.0%,1,94.2,0,0,0,0,0,0,0,0,0,0
+E02,GLM 5.3 Flash (low),轻量,normal,93.3,93.3,100,97,97,100.0%,1,94.0,3,1,0,0,0,1,0,0,0,3
+E02,Grok 4.6 (medium),较早版本,normal,94.4,94.4,100,97,97,100.0%,1,95.2,0,1,0,0,0,0,0,0,0,0
+E02,Claude Haiku 5.5 (low),轻量,normal,89.2,89.2,100,97,97,100.0%,1,89.9,2,1,0,0,0,1,0,0,0,1
+E02,Kimi K3 (low),主流,abnormal,83.8,83.8,100,96,97,99.0%,1,84.4,3,1,0,0,0,0,0,4,0,0
+E02,Claude Opus 5.5 (low),高能力,normal,97.3,97.3,100,97,97,100.0%,1,97.3,0,0,0,0,0,0,0,0,0,0

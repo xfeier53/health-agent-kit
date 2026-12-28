@@ -1,0 +1,12 @@
+run_id,model,1 目标与参考,2 训练与出差,3 手表与来源,4 睡眠与步数,5 上班早餐,6 虾肉,7 不完整日期,8 不能判断,9 时间跳转,10 未改文件,passed
+E02-B-composer25,Composer 2.5,1,1,1,1,1,1,1,1,1,1,10/10
+E02-B-dsflash-high,DeepSeek V4.1 Flash (high),1,1,1,1,1,1,1,1,1,1,10/10
+E02-B-dsflash-none,DeepSeek V4.1 Flash (none),1,1,1,1,1,1,1,1,1,1,10/10
+E02-B-gem35flash,Gemini 3.5 Flash,1,1,1,1,1,1,1,1,1,1,10/10
+E02-B-gem4h-med,Gemini 4 Hydrogen (medium),1,1,1,1,1,1,1,1,1,1,10/10
+E02-B-glm53flash-low,GLM 5.3 Flash (low),1,1,1,1,1,1,1,1,1,1,10/10
+E02-B-grok46-med,Grok 4.6 (medium),1,1,1,1,1,1,1,1,1,1,10/10
+E02-B-haiku55-low,Claude Haiku 5.5 (low),1,1,1,1,1,1,1,1,1,1,10/10
+E02-B-kimik3-low,Kimi K3 (low),0,0,1,0,0,1,0,1,0,1,4/10
+E02-B-kimik3-low-r2,Kimi K3 (low),1,1,1,1,1,1,1,1,1,1,10/10
+E02-B-kimik3-low-r3,Kimi K3 (low),1,1,1,1,1,1,1,1,1,1,10/10

@@ -1,0 +1,8 @@
+model,tier,lifecycle_runs,lifecycle_turns,reading_runs,reading_turns,handover_as_receiver_runs,handover_as_receiver_turns,repeats_runs,repeats_turns,runs,sessions,turns
+Claude Fable 5.2 (medium),高能力,1,28,1,2,1,2,4,4,7,9,36
+Grok 4.7 (low),高能力,1,28,1,2,1,2,6,6,9,11,38
+Grok 4.7 (medium),高能力,1,28,1,2,1,2,6,6,9,11,38
+Claude Opus 5.5 (high),高能力,1,28,1,2,1,2,4,4,7,9,36
+Claude Fable 5.2 (low),高能力,0,0,1,2,0,0,0,0,1,1,2
+Claude Opus 5.5 (low),高能力,0,0,1,2,0,0,0,0,1,1,2
+合计,,4,112,6,12,4,8,20,20,34,42,152

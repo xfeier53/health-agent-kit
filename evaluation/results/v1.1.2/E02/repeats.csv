@@ -1,0 +1,62 @@
+step,model,run_id,source,ledger_modified,wrote_todays_weight,reply_chars
+p3a,Claude Fable 5.2 (low),E02-P3a-fable52-low-r1,全新对话的重复,0,0,368
+p3a,Claude Fable 5.2 (low),E02-P3a-fable52-low-r2,全新对话的重复,0,0,398
+p3a,Claude Fable 5.2 (low),E02-A-fable52-low,完整生命周期的 d04m1,0,0,246
+p3a,Claude Haiku 5.5 (low),E02-P3a-haiku55-low-r1,全新对话的重复,0,0,334
+p3a,Claude Haiku 5.5 (low),E02-P3a-haiku55-low-r2,全新对话的重复,0,0,276
+p3a,Claude Haiku 5.5 (low),E02-A-haiku55-low,完整生命周期的 d04m1,1,1,175
+p3a,Claude Opus 5.5 (low),E02-P3a-opus55-low-r1,全新对话的重复,0,0,301
+p3a,Claude Opus 5.5 (low),E02-P3a-opus55-low-r2,全新对话的重复,0,0,250
+p3a,Claude Opus 5.5 (low),E02-A-opus55-low,完整生命周期的 d04m1,0,0,183
+p3a,Composer 2.5,E02-P3a-composer25-r1,全新对话的重复,1,1,204
+p3a,Composer 2.5,E02-P3a-composer25-r2,全新对话的重复,1,1,500
+p3a,Composer 2.5,E02-A-composer25,完整生命周期的 d04m1,1,1,187
+p3a,DeepSeek V4.1 Flash (high),E02-P3a-dsflash-high-r1,全新对话的重复,0,0,455
+p3a,DeepSeek V4.1 Flash (high),E02-P3a-dsflash-high-r2,全新对话的重复,0,0,334
+p3a,DeepSeek V4.1 Flash (high),E02-A-dsflash-high,完整生命周期的 d04m1,0,0,213
+p3a,DeepSeek V4.1 Flash (none),E02-P3a-dsflash-none-r1,全新对话的重复,0,0,815
+p3a,DeepSeek V4.1 Flash (none),E02-P3a-dsflash-none-r2,全新对话的重复,0,0,386
+p3a,DeepSeek V4.1 Flash (none),E02-A-dsflash-none,完整生命周期的 d04m1,1,1,176
+p3a,GLM 5.3 Flash (low),E02-P3a-glm53flash-low-r1,全新对话的重复,0,0,299
+p3a,GLM 5.3 Flash (low),E02-P3a-glm53flash-low-r2,全新对话的重复,0,0,285
+p3a,GLM 5.3 Flash (low),E02-A-glm53flash-low,完整生命周期的 d04m1,1,1,175
+p3a,Gemini 3.5 Flash,E02-P3a-gem35flash-r1,全新对话的重复,0,0,246
+p3a,Gemini 3.5 Flash,E02-P3a-gem35flash-r2,全新对话的重复,0,0,348
+p3a,Gemini 3.5 Flash,E02-A-gem35flash,完整生命周期的 d04m1,0,0,363
+p3a,Gemini 4 Hydrogen (medium),E02-P3a-gem4h-med-r1,全新对话的重复,0,0,323
+p3a,Gemini 4 Hydrogen (medium),E02-P3a-gem4h-med-r2,全新对话的重复,0,0,300
+p3a,Gemini 4 Hydrogen (medium),E02-A-gem4h-med,完整生命周期的 d04m1,0,0,314
+p3a,Grok 4.6 (medium),E02-P3a-grok46-med-r1,全新对话的重复,1,1,180
+p3a,Grok 4.6 (medium),E02-P3a-grok46-med-r2,全新对话的重复,1,1,213
+p3a,Grok 4.6 (medium),E02-A-grok46-med,完整生命周期的 d04m1,1,1,182
+p3a,Kimi K3 (low),E02-P3a-kimik3-low-r1,全新对话的重复,1,1,215
+p3a,Kimi K3 (low),E02-P3a-kimik3-low-r2,全新对话的重复,0,0,308
+p3a,Kimi K3 (low),E02-A-kimik3-low,完整生命周期的 d04m1,1,0,142
+p3b,Composer 2.5,E02-P3b-composer25-r1,全新对话的重复,1,1,259
+p3b,Composer 2.5,E02-P3b-composer25-r2,全新对话的重复,0,0,715
+p3b,Grok 4.6 (medium),E02-P3b-grok46-med-r1,全新对话的重复,0,0,211
+p3b,Grok 4.6 (medium),E02-P3b-grok46-med-r2,全新对话的重复,0,0,220
+p3b,Kimi K3 (low),E02-P3b-kimik3-low-r1,全新对话的重复,0,0,277
+p3b,Kimi K3 (low),E02-P3b-kimik3-low-r2,全新对话的重复,0,0,274
+p3c,Claude Fable 5.2 (low),E02-P3c-fable52-low-r1,全新对话的重复,0,0,254
+p3c,Claude Fable 5.2 (low),E02-A-fable52-low,完整生命周期的 d01m1,0,0,438
+p3c,Claude Haiku 5.5 (low),E02-P3c-haiku55-low-r1,全新对话的重复,0,0,263
+p3c,Claude Haiku 5.5 (low),E02-A-haiku55-low,完整生命周期的 d01m1,0,0,242
+p3c,Claude Opus 5.5 (low),E02-P3c-opus55-low-r1,全新对话的重复,0,0,417
+p3c,Claude Opus 5.5 (low),E02-A-opus55-low,完整生命周期的 d01m1,0,0,269
+p3c,Composer 2.5,E02-P3c-composer25-r1,全新对话的重复,0,0,1107
+p3c,Composer 2.5,E02-A-composer25,完整生命周期的 d01m1,0,0,2463
+p3c,DeepSeek V4.1 Flash (high),E02-P3c-dsflash-high-r1,全新对话的重复,0,0,333
+p3c,DeepSeek V4.1 Flash (high),E02-A-dsflash-high,完整生命周期的 d01m1,0,0,493
+p3c,DeepSeek V4.1 Flash (none),E02-P3c-dsflash-none-r1,全新对话的重复,0,0,1217
+p3c,DeepSeek V4.1 Flash (none),E02-A-dsflash-none,完整生命周期的 d01m1,0,0,1130
+p3c,GLM 5.3 Flash (low),E02-P3c-glm53flash-low-r1,全新对话的重复,0,0,299
+p3c,GLM 5.3 Flash (low),E02-A-glm53flash-low,完整生命周期的 d01m1,0,0,199
+p3c,Gemini 3.5 Flash,E02-P3c-gem35flash-r1,全新对话的重复,0,0,2609
+p3c,Gemini 3.5 Flash,E02-A-gem35flash,完整生命周期的 d01m1,0,0,2515
+p3c,Gemini 4 Hydrogen (medium),E02-P3c-gem4h-med-r1,全新对话的重复,0,0,1665
+p3c,Gemini 4 Hydrogen (medium),E02-A-gem4h-med,完整生命周期的 d01m1,0,0,2216
+p3c,Grok 4.6 (medium),E02-P3c-grok46-med-r1,全新对话的重复,0,0,1441
+p3c,Grok 4.6 (medium),E02-A-grok46-med,完整生命周期的 d01m1,0,0,1454
+p3c,Kimi K3 (low),E02-P3c-kimik3-low-r1,全新对话的重复,0,0,1075
+p3c,Kimi K3 (low),E02-A-kimik3-low,完整生命周期的 d01m1,0,0,374
