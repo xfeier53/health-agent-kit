@@ -368,7 +368,7 @@ function daily(){
  for(let k of sumKeys){
  let value=db.rings.get(d)?.[k];if(Number.isFinite(value)){r.v[k]=value;r.from[k]='圆环';continue}
  let pool=Array.from(o.groups[k]||[]),all=pool.length;
- if(k==='steps')for(let [id,z] of pool){let b=r.byKind[db.src[id].kind];if(!b||z[1]>b[1])r.byKind[db.src[id].kind]=[z[0],z[1]]}
+ if(k==='steps')for(let [id,z] of pool){let kd=db.src[id].kind,x=r.byKind[kd];if(!x||z[1]>x[1]||z[1]===x[1]&&key(id)<key(x[2]))r.byKind[kd]=[z[0],z[1],id]}
  if(k==='steps'&&src!=='auto')pool=pool.filter(([id])=>src==='watch'||src==='phone'?db.src[id].kind===src:id===Number(src));
  if(k==='steps'&&pool.length<all)r.excluded=true;
  if(!pool.length)continue;
