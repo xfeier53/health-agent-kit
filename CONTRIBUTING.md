@@ -78,6 +78,7 @@ health-agent-kit/
 │   └── zh-CN/
 │       ├── HealthAgent.md          Instructions for the AI (Simplified Chinese)
 │       └── HealthContext.md        Blank log template (Simplified Chinese)
+├── assets/readme/                  Home page illustrations (SVG, English and Simplified Chinese)
 ├── shortcuts/                      iPhone 7-Day Health Report
 │   ├── README.md / README.zh-CN.md
 │   ├── 7-day-health-report.shortcut        Unsigned source, English

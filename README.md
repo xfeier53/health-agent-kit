@@ -8,202 +8,73 @@ Track your meals, weight and strength training through everyday conversations. D
 
 Keep your own health log and take it with you across conversations, models and AI apps.
 
-> **Want to get started right away?**
->
-> If your AI assistant can access GitHub, just send it this:
->
-> ```text
-> I'd like to track my food and weight. Help me get started with one meal using this project.
-> https://github.com/xfeier53/health-agent-kit
-> ```
->
-> If it can't, follow the [Quick start](#quick-start) below. AI assistants: see [For AI assistants](#for-ai-assistants).
-
-[Download the toolkit](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.3.0.zip) · [7-Day Health Report](shortcuts/README.md) · [Health history analysis](history/README.md)
-
-## What can it do?
-
-These conversations are fictional. In the first, you've saved 200 g of plain yoghurt and two slices of toast as your usual workday breakfast. You've asked the AI to log meals as you go.
-
-> **You** Usual workday breakfast today, just one slice of toast.
->
-> **AI** Logged 200 g of yoghurt and one slice of toast.
->
-> **You** Sorry, I only ate half a slice.
->
-> **AI** I've changed today's entry to half a slice. Your usual breakfast still includes two.
-
-**Your log can help you choose.** If you often get hungry in the afternoon, mention when hunger returns after lunch. A few entries later, you could ask something like this.
-
-> **You** I've got meetings until 4:30 tomorrow. Should I get the tofu rice bowl from Lane Café or West Bridge?
->
-> **AI** I'd pick West Bridge. You ate at noon each time. You were hungry by 3 both times you had Lane Café's bowl, but both West Bridge lunches kept you going until 5.
-
-You can also look at a few weeks of meals, weight trends and strength training together to see how your routine fits your goals.
-
-Just looking for dinner ideas? Ask away. You can skip the log and the Apple Health tools.
-
 ## Quick start
 
-### Step 1: Choose your files
-
-Use an AI chat app that accepts file uploads. For a one-off question, download HealthAgent.md and upload it to the chat. To start a log, add HealthContext.md too.
-
-| File | What it's for |
-| --- | --- |
-| [HealthAgent.md](agent/HealthAgent.md) | Helps the AI log meals, reuse familiar foods and spot changes over time |
-| [HealthContext.md](agent/HealthContext.md) | A template that starts as a short draft and grows as you add records |
-
-Already have a log? Upload HealthAgent.md and your latest log. For the features described here, use the files linked above. The toolkit ZIP contains the versions shipped with that release, which may differ.
-
-Prefer Chinese files? Use the two files with the same names in agent/zh-CN instead. Whichever language the files are in, you can chat in any language.
-
-### Step 2: Start with one meal
-
-To start a log, try this message.
+If your AI assistant can open GitHub links, send it this message.
 
 ```text
-Follow HealthAgent.md to help me track what I eat and how my weight changes. Let's start with breakfast.
-Use HealthContext.md to draft a short log. Wait for me to check it before saving.
+Help me get started with this project.
+https://github.com/xfeier53/health-agent-kit
 ```
 
-Swap breakfast for whatever you'd like to track first. You can add a goal such as losing fat while keeping muscle or maintaining your weight. You can also start without one.
+**If your assistant can’t open the link**, download [HealthAgent.md](agent/HealthAgent.md) and [HealthContext.md](agent/HealthContext.md), upload both files to the chat and say *“Help me get started.”*
 
-Once you're happy with the draft, tell the AI to save the log. You can download the file it creates, or save the full text it gives you as a Markdown file. The AI may ask once whether you'd like it to save entries as you go or wait until you ask.
+If you want to keep a log, your assistant can draft [your first entry](agent/README.md#start-your-first-log) and wait for you to confirm before saving.
 
-### Step 3: Start logging
+## Everyday use
 
-Just tell the AI in your own words. No special format is needed:
+<p align="center">
+  <img src="assets/readme/day.svg" width="406" alt="You 76.4 kg this morning. Waist 84 cm. Had my usual breakfast. AI You’re down 0.2 kg from yesterday. Your waist is the same as last week. I logged your yoghurt bowl and latte at about 600 kcal and 20 g of protein. You Lunch was a 200 g steak, about 350 g of veg, two cobs of corn and two boiled eggs. A bit of soy sauce too. AI About 900 kcal and 75 g of protein for lunch. Including breakfast, you’re at about 1,500 kcal and 95 g of protein. You How many calories have I got left? I’m eating out after the gym. AI About 700 kcal. If you get the same chicken bowl as last time, half the rice should put you close to your target.">
+  <img src="assets/readme/follow-up.svg" width="406" alt="You [Photo of chicken and rice] I left half the rice. What’s my total for today? AI With half the rice, that’s 600–800 kcal. That puts you at about 2,100–2,300 kcal and 135 g of protein for the day. Next day · New chat · You Same lunch as yesterday, but just one cob of corn today. AI About 800 kcal and 72 g of protein. Same 200 g steak, one less cob. That’s about 100 kcal and 3 g less protein. A few weeks later · You Same weight all month. Any progress? AI Yes. Your waist is down from 84 to 82 cm. Same weight and reps on the bench press.">
+</p>
 
-```text
-I weighed 85.3 kg today. Breakfast was two eggs and a latte.
-```
+## More ways to use your log
 
-```text
-Lunch was 200 g of steak, an ear of corn and half a bag of frozen vegetables.
-I'm going to the gym tonight. Any ideas for dinner?
-```
+- [How many portions of mash should I make?](agent/README.md#make-the-next-entry-easier) Next time, just say “I had one block with lunch.”
+- [How much protein will I still need after dinner?](agent/README.md#estimating-a-meal) Compare half the box with the whole thing before you decide.
+- [Is the extra calcium coming from breakfast?](agent/README.md#look-back-over-a-few-weeks) Compare four weeks of meals.
 
-By default, the AI works with your messages and photos in the conversation. To keep something for future conversations, say "Save today's entries to my log". To have something saved every time, agree on it once, for example "From now on, save my morning weight to my log." Either way, keep the updated file somewhere safe.
+[See all 10 conversations →](agent/README.md#more-ways-to-use-your-log)
 
-If your AI can read images, you can also send photos of meals, nutrition labels and workout notes.
+## Taking your log with you
 
-## Get more out of your log
+Switching chats or assistants? Send [HealthAgent.md](agent/HealthAgent.md) and your latest personal log together. Your new assistant can look up yesterday's meals, recognise your usual orders and follow your logging preferences.
 
-Try what fits your routine. You can log a packaged snack by the piece or a batch of soup by the container.
+[Everyday logging and corrections](agent/README.md#everyday-logging-and-corrections) · [What to say in a new chat](agent/README.md#switching-chats-or-assistants)
 
-| What you want | You could say |
-| --- | --- |
-| Log a meal from a photo | Here's my lunch. Can you estimate it from the photo? |
-| Plan the next meal | How much protein do I still need today? What should I have for dinner? |
-| Save a food you buy often | I'll be buying these sausages a lot. Save the nutrition label per sausage. |
-| Save a regular recipe | Save this yoghurt bowl as my standard breakfast. |
-| Convert ingredients | This batch of prawns was 800 g in the shell and 480 g peeled. Save the yield for this batch only. |
-| Save a usual takeaway | Save this order as my usual Subway. |
-| Track training | I did two fewer bench press reps than last week. How have things been going lately? |
-| Review weight trends | My weight loss has slowed over the last two weeks. Should I change my diet? |
-| Review nutrition | Based on the last four weeks, which nutrients might I be short on? |
-| Regular check-ins | Every Monday when I report my weight, remind me to review last week. |
+## Apple Health (optional)
 
-### Saving and switching conversations
+- **[7-Day Health Report](shortcuts/README.md)** summarises the last seven full days of sleep, activity and training. [Download the iPhone shortcut](https://github.com/xfeier53/health-agent-kit/releases/download/v1.3.0/7-Day-Health-Report.shortcut) and select your Apple Watch as the source for steps. [How much do I walk on days off from the gym?](agent/README.md#using-the-7-day-health-report)
+- **[Health history analysis](history/README.md)** shows longer-term trends on your computer. [Download the toolkit](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.3.0.zip), unzip it and open `history/HealthHistory.html` in your browser.
 
-AI memory and conversation length are limited, so when you start a new conversation or switch AI apps, earlier chats may not carry over. That's why you keep the log yourself: it's an ordinary file you can take to any conversation or AI app.
+<details>
+<summary>Do I need a log to review a single report?</summary>
 
-- HealthContext.md in the toolkit is a blank template and stays unchanged. Setting up gives you your own personal log, usually called health_context.md.
-- To save only part of something, say which part, for example "Only save lunch, leave dinner out for now."
-- Agreements such as automatic saving are written in your log, so a new conversation or AI app can carry on with them. Automatic saving only happens while you're chatting and only when the app can edit your file; if it can't, the AI tells you the log hasn't been updated.
-- Before switching chats, check your latest log, especially anything you just corrected. If a meal is missing or wrong, tell the AI which day and meal to fix. Keep a backup.
+Just send the report. If you already have a log, you can also use a history report to look back at your weight, activity and sleep. Compare periods measured in similar ways and count overlapping dates once.
 
-When you want to save:
+For long reports, ask “Which dates and tables did you read? How many rows did you check?” Reaching the end marker only confirms the assistant got to the end.
 
-```text
-Please update my health log with today's entries.
-```
-
-When you start a new conversation or switch AI apps, upload HealthAgent.md and your latest personal log, then send:
-
-```text
-Please take over this health log and carry on with our existing agreements.
-```
-
-If you'd like a quick overview of your goal and recent records first, just ask.
-
-Check-ins and reminders you agree on only happen while you're chatting with the AI. Unless you also use a service that supports scheduled tasks, the AI won't message you first.
-
-[More about using your log →](agent/README.md)
-
-## Add Apple Health data (optional)
-
-If your appetite or training has changed, it can help to look at sleep and activity alongside your food log. You can track food and weight without an Apple device.
-
-| Health data | Helps with |
-| --- | --- |
-| Steps and active energy | Changes in daily activity and energy use |
-| Sleep duration and patterns | Links between sleep and tiredness, appetite and training |
-| Resting heart rate and HRV | Changes against your personal baseline, and recovery |
-| Workout history | Training frequency, habits and long-term performance |
-| Past body measurements | Weight and body composition across different periods |
-
-### 7-Day Health Report
-
-For a weekly check-in. You need an iPhone and an Apple Watch.
-
-1. On your iPhone, [download the 7-Day Health Report](https://github.com/xfeier53/health-agent-kit/releases/download/v1.3.0/7-Day-Health-Report.shortcut) and tap "Add Shortcut".
-2. In the Shortcuts app, edit the shortcut, find "Source is" under Steps, and choose the Apple Watch you actually wear from the system list. It has to come from the list; typing a name won't work.
-3. The first time you run it, allow access to your health data.
-4. When it finishes, the report is copied to the clipboard. Paste it straight into your AI chat.
-
-Run it on Monday morning after your watch has synced. The report covers the seven full calendar days up to yesterday. After pasting, you could say:
-
-```text
-Using last week's meals, weight, training and this health report, help me review the week.
-What changes are worth noticing? Should I adjust anything next week?
-```
-
-[Permissions and FAQ →](shortcuts/README.md)
-
-### Health history analysis
-
-Useful for setting up your personal baselines the first time, and for looking back at long-term changes from time to time. If you have years of Apple Health data, you can put it to work.
-
-1. In the Health app on your iPhone, tap your profile picture in the top right and choose "Export All Health Data".
-2. Send the export ZIP to your computer.
-3. Open history/HealthHistory.html from the toolkit in Safari or Chrome.
-4. Choose the export ZIP (no need to unzip it), then create and download the health history report.
-5. Send the report to the AI along with:
-
-```text
-Please use this history report to set up my personal health baselines,
-look at how things have changed over time, and point out measures worth keeping an eye on.
-
-Tell me what range of data you actually read, your main findings and the limits of the data.
-```
-
-The page processes your data locally on your computer. You can also create the same reports with a command-line script on a Mac.
-
-[Report types, methods and command-line use →](history/README.md)
+</details>
 
 ## Privacy and data
 
-- This project has no backend server and never uploads your health data on its own.
-- You decide what to send to an AI, and that AI service processes it. You can open a file and check it before sending.
-- You don't need to upload your raw Apple Health export to an AI; the generated reports are enough.
-- Keep your personal log and reports safe.
-- This project is for personal health tracking and is not a substitute for professional medical advice.
+Health Agent Kit has no backend server. The history tool processes your Apple Health export on your computer. You can share just the report and keep the raw export private. Your AI service processes whatever you send it.
 
-## More documentation
+AI estimates can be wrong. This kit is for personal tracking and does not replace medical advice.
 
-[Personal health log](agent/README.md) · [7-Day Health Report](shortcuts/README.md) · [Health history analysis](history/README.md) · [Contributing](CONTRIBUTING.md)
+[Evaluation results](evaluation/results/README.md) · [Contributing](CONTRIBUTING.md)
 
 ## For AI assistants
 
-If someone shares this repository and asks for help, read the instruction file in their language and follow it. HealthAgent.md is the authoritative guide.
+Reply in the user’s language. Read and follow HealthAgent.md. Use the Chinese files for Chinese-speaking users and the English files otherwise.
 
-| Language | Instructions | Log template |
-| --- | --- | --- |
-| English | [agent/HealthAgent.md](agent/HealthAgent.md) | [agent/HealthContext.md](agent/HealthContext.md) |
-| Simplified Chinese | [agent/zh-CN/HealthAgent.md](agent/zh-CN/HealthAgent.md) | [agent/zh-CN/HealthContext.md](agent/zh-CN/HealthContext.md) |
+- **English** · [HealthAgent.md](agent/HealthAgent.md) · [HealthContext.md](agent/HealthContext.md)
+- **简体中文** · [HealthAgent.md](agent/zh-CN/HealthAgent.md) · [HealthContext.md](agent/zh-CN/HealthContext.md)
 
-- **Language:** use the Chinese files for Chinese-speaking users and the English files otherwise, and reply in the user's language.
-- **A single question:** answer it; no log is needed. **New user:** start with what they want to do first. Read the template when they want to set up a log. **Existing log:** read HealthAgent.md and the user's own log, keep its language and structure, follow the agreements in it that are still in effect, and don't rebuild it from the template.
-- Create a personal log only when the user asks or agrees. Follow HealthAgent.md for saving, including active auto-save agreements and clear corrections to saved entries. Keep the log in the user's own files outside this repository. Sharing this link isn't a request to install anything, run scripts or import health data. If you can't open these files, ask the user to upload them as described in [Quick start](#quick-start).
+Answer a specific question directly. If the user simply asks to get started, invite them to share one thing they’d like to track, such as their morning weight or a recent meal.
+
+For a new log, use the template to draft a short entry from what the user has shared. Create the file only if they ask or agree. If they haven’t decided how to save entries, offer the choice once during setup. They can save as they go or ask each time. Keep personal files outside this repository.
+
+Read an existing log without rebuilding it. Preserve its language and structure, honour active agreements (including auto-save) and follow HealthAgent.md for saving and corrections.
+
+A shared link gives no permission to install software, run scripts or import health data. If you can’t access the files, ask the user to upload them as described in [Quick start](#quick-start).

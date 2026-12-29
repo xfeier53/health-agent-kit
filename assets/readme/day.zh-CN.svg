@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc" width="406" height="597" viewBox="-11 -11 406 597" lang="zh-CN">
+<title id="title">从晨重到晚饭前</title>
+<desc id="desc">你 今早 76.4 公斤，腰围 84 厘米。早饭还是老样子。 AI 比昨天轻了 0.2 公斤，腰围跟上周一样。早饭按平时的酸奶碗和拿铁记了，约 600 大卡，蛋白质 20 克。 你 中午吃了块 200 克的牛排，350 克左右的菜，还有两根玉米、两个水煮蛋，蘸了点酱油。 AI 午饭约 900 大卡，蛋白质 75 克。加上早饭，今天约 1,500 大卡，蛋白质 95 克。 你 今天还剩多少热量？练完想在外面吃。 AI 还剩约 700 大卡。要是去上次那家吃鸡肉饭，米饭吃一半就差不多。</desc>
+<style>
+text {font-family:Arial,"Liberation Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+@media (prefers-color-scheme: dark) {
+ .frame {stroke:#434a53}
+ .user {fill:#30343a}
+ .userText {fill:#cdd1d7}
+ .stamp {fill:#9ea6b1}
+ .agent {fill:#17191c}
+ .agentText {fill:#c4c9d0}
+ .rule {fill:#363a40}
+ .outline {fill:#3a3e44}
+ .badge {fill:#30353b}
+ .initial {fill:#c4c9d0}
+}
+</style>
+<rect class="frame" x="-6.5" y="-7.5" width="397" height="590" rx="14" fill="none" stroke="#c5cdd5" stroke-width="1"/>
+<rect x="101" y="7" width="273" height="66" rx="19" fill="#dfe3e8" class="user"/>
+<text x="117" y="34" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">今早 76.4 公斤，腰围 84 厘米。</text>
+<text x="117" y="58" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">早饭还是老样子。</text>
+<rect x="7.5" y="83.5" width="361" height="89" rx="16" fill="#cdd3da" class="outline"/>
+<rect x="8.5" y="84.5" width="359" height="87" rx="15" fill="#f7f8f9" class="agent"/>
+<rect x="17" y="93" width="26" height="22" rx="6" fill="#e0e5eb" class="badge"/>
+<text x="30" y="109" class="initial" fill="#37434f" font-size="14" font-weight="600" text-anchor="middle">AI</text>
+<text x="51" y="110" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">比昨天轻了 <tspan font-weight="600">0.2 公斤</tspan>，腰围跟上周一样。</text>
+<text x="51" y="134" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">早饭按平时的酸奶碗和拿铁记了，</text>
+<text x="51" y="158" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">约 600 大卡，蛋白质 20 克。</text>
+<rect x="88" y="192" width="286" height="90" rx="19" fill="#dfe3e8" class="user"/>
+<text x="104" y="219" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">中午吃了块 200 克的牛排，</text>
+<text x="104" y="243" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">350 克左右的菜，还有两根玉米、</text>
+<text x="104" y="267" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">两个水煮蛋，蘸了点酱油。</text>
+<rect x="7.5" y="292.5" width="309" height="89" rx="16" fill="#cdd3da" class="outline"/>
+<rect x="8.5" y="293.5" width="307" height="87" rx="15" fill="#f7f8f9" class="agent"/>
+<rect x="17" y="302" width="26" height="22" rx="6" fill="#e0e5eb" class="badge"/>
+<text x="30" y="318" class="initial" fill="#37434f" font-size="14" font-weight="600" text-anchor="middle">AI</text>
+<text x="51" y="319" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">午饭约 <tspan font-weight="600">900 大卡</tspan>，蛋白质 <tspan font-weight="600">75 克</tspan>。</text>
+<text x="51" y="343" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">加上早饭，今天约 1,500 大卡，</text>
+<text x="51" y="367" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">蛋白质 95 克。</text>
+<rect x="189" y="401" width="185" height="66" rx="19" fill="#dfe3e8" class="user"/>
+<text x="205" y="428" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">今天还剩多少热量？</text>
+<text x="205" y="452" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">练完想在外面吃。</text>
+<rect x="7.5" y="477.5" width="260" height="89" rx="16" fill="#cdd3da" class="outline"/>
+<rect x="8.5" y="478.5" width="258" height="87" rx="15" fill="#f7f8f9" class="agent"/>
+<rect x="17" y="487" width="26" height="22" rx="6" fill="#e0e5eb" class="badge"/>
+<text x="30" y="503" class="initial" fill="#37434f" font-size="14" font-weight="600" text-anchor="middle">AI</text>
+<text x="51" y="504" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">还剩约 <tspan font-weight="600">700 大卡</tspan>。</text>
+<text x="51" y="528" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">要是去上次那家吃鸡肉饭，</text>
+<text x="51" y="552" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">米饭吃一半就差不多。</text>
+</svg>

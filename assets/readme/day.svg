@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc" width="406" height="621" viewBox="-11 -11 406 621" lang="en">
+<title id="title">Morning to late afternoon</title>
+<desc id="desc">You 76.4 kg this morning. Waist 84 cm. Had my usual breakfast. AI You’re down 0.2 kg from yesterday. Your waist is the same as last week. I logged your yoghurt bowl and latte at about 600 kcal and 20 g of protein. You Lunch was a 200 g steak, about 350 g of veg, two cobs of corn and two boiled eggs. A bit of soy sauce too. AI About 900 kcal and 75 g of protein for lunch. Including breakfast, you’re at about 1,500 kcal and 95 g of protein. You How many calories have I got left? I’m eating out after the gym. AI About 700 kcal. If you get the same chicken bowl as last time, half the rice should put you close to your target.</desc>
+<style>
+text {font-family:Arial,"Liberation Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+@media (prefers-color-scheme: dark) {
+ .frame {stroke:#434a53}
+ .user {fill:#30343a}
+ .userText {fill:#cdd1d7}
+ .stamp {fill:#9ea6b1}
+ .agent {fill:#17191c}
+ .agentText {fill:#c4c9d0}
+ .rule {fill:#363a40}
+ .outline {fill:#3a3e44}
+ .badge {fill:#30353b}
+ .initial {fill:#c4c9d0}
+}
+</style>
+<rect class="frame" x="-6.5" y="-7.5" width="397" height="614" rx="14" fill="none" stroke="#c5cdd5" stroke-width="1"/>
+<rect x="81" y="7" width="293" height="66" rx="19" fill="#dfe3e8" class="user"/>
+<text x="97" y="34" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">76.4 kg this morning. Waist 84 cm.</text>
+<text x="97" y="58" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">Had my usual breakfast.</text>
+<rect x="7.5" y="83.5" width="344" height="113" rx="16" fill="#cdd3da" class="outline"/>
+<rect x="8.5" y="84.5" width="342" height="111" rx="15" fill="#f7f8f9" class="agent"/>
+<rect x="17" y="93" width="26" height="22" rx="6" fill="#e0e5eb" class="badge"/>
+<text x="30" y="109" class="initial" fill="#37434f" font-size="14" font-weight="600" text-anchor="middle">AI</text>
+<text x="51" y="110" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">You’re down <tspan font-weight="600">0.2 kg</tspan> from yesterday.</text>
+<text x="51" y="134" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">Your waist is the same as last week.</text>
+<text x="51" y="158" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">I logged your yoghurt bowl and latte at</text>
+<text x="51" y="182" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">about 600 kcal and 20 g of protein.</text>
+<rect x="47" y="216" width="327" height="90" rx="19" fill="#dfe3e8" class="user"/>
+<text x="63" y="243" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">Lunch was a 200 g steak, about</text>
+<text x="63" y="267" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">350 g of veg, two cobs of corn and</text>
+<text x="63" y="291" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">two boiled eggs. A bit of soy sauce too.</text>
+<rect x="7.5" y="316.5" width="343" height="89" rx="16" fill="#cdd3da" class="outline"/>
+<rect x="8.5" y="317.5" width="341" height="87" rx="15" fill="#f7f8f9" class="agent"/>
+<rect x="17" y="326" width="26" height="22" rx="6" fill="#e0e5eb" class="badge"/>
+<text x="30" y="342" class="initial" fill="#37434f" font-size="14" font-weight="600" text-anchor="middle">AI</text>
+<text x="51" y="343" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">About <tspan font-weight="600">900 kcal</tspan> and <tspan font-weight="600">75 g</tspan> of protein for</text>
+<text x="51" y="367" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">lunch. Including breakfast, you’re at</text>
+<text x="51" y="391" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">about 1,500 kcal and 95 g of protein.</text>
+<rect x="82" y="425" width="292" height="66" rx="19" fill="#dfe3e8" class="user"/>
+<text x="98" y="452" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">How many calories have I got left?</text>
+<text x="98" y="476" class="userText" fill="#232b34" font-size="17" font-weight="400" text-anchor="start">I’m eating out after the gym.</text>
+<rect x="7.5" y="501.5" width="341" height="89" rx="16" fill="#cdd3da" class="outline"/>
+<rect x="8.5" y="502.5" width="339" height="87" rx="15" fill="#f7f8f9" class="agent"/>
+<rect x="17" y="511" width="26" height="22" rx="6" fill="#e0e5eb" class="badge"/>
+<text x="30" y="527" class="initial" fill="#37434f" font-size="14" font-weight="600" text-anchor="middle">AI</text>
+<text x="51" y="528" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">About <tspan font-weight="600">700 kcal</tspan>. If you get the same</text>
+<text x="51" y="552" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">chicken bowl as last time, half the rice</text>
+<text x="51" y="576" class="agentText" fill="#27313b" font-size="17" font-weight="400" text-anchor="start">should put you close to your target.</text>
+</svg>

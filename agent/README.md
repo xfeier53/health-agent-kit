@@ -1,217 +1,322 @@
-# Personal health log
+# Using your health log
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md)　·　[Home](../README.md)
 
-[← Back to the home page](../README.md)
+Your health log is a Markdown file you keep. Take it with you to pick up where you left off in another chat or with another assistant.
 
-AI memory and conversation length are limited, so when you start a new conversation or switch AI services, earlier chats may not fully carry over. Your health log is a Markdown file that you keep yourself. It holds your goals, eating and training habits, daily entries, foods you eat often and important conclusions. Give it to the AI in a new conversation and you can pick up where you left off.
+[First log](#start-your-first-log) · [Logging and corrections](#everyday-logging-and-corrections) · [Switching chats](#switching-chats-or-assistants) · [More ways to use your log](#more-ways-to-use-your-log)
 
-## What to upload
+## Start your first log
 
-| What you want to do | Files to upload |
-| --- | --- |
-| Set up a log for the first time | HealthAgent.md + the blank template HealthContext.md |
-| Keep using an existing log | HealthAgent.md + your latest personal log |
-| Only analyse a weekly report or history report | Just the report; no log needed |
+Send your assistant the [project link](https://github.com/xfeier53/health-agent-kit) and say “Help me get started with this project.” When it asks what you'd like to track, tell it about your day.
 
-HealthAgent.md tells the AI how to help you; HealthContext.md is a blank template. After setup you get your own personal log, usually called health_context.md. From then on you use that personal log, and the blank template stays unchanged. Keep your personal log outside the toolkit folder.
+> I weighed 76.4 kg this morning. I had 200 g of yoghurt with 30 g of granola for breakfast.
 
-You'll find both Chinese files in agent/zh-CN. If you already have a log, upload it with HealthAgent.md. The AI keeps its structure and follows any agreements still in effect, including auto-save. You can skip setup.
-
-The AI replies in the language you write in. You can use the English HealthAgent.md and chat in Chinese, or the other way round. Your log keeps its original language and structure, and switching the language you chat in doesn't make the AI rewrite or translate it.
-
-## Setting up for the first time
-
-Upload HealthAgent.md and HealthContext.md, then try the example below. Swap breakfast for whatever you'd like to track first.
+Your assistant will draft a log from what you've shared. Check the draft and say “Yes, save it.” You can also agree on what to save automatically at the same time.
 
 ```text
-Follow HealthAgent.md to help me track what I eat and how my weight changes. Let's start with breakfast.
-Use HealthContext.md to draft a short log. Wait for me to check it before saving.
+Yes, save it. From now on, log my morning weight and the meals I tell you I've eaten.
 ```
 
-**What usually happens next:**
+Use your own **`health_context.md`** next time. Keep the latest copy and a backup.
 
-1. If it needs more information, the AI asks one or two questions first. If you only want to track strength training, for example, you can start by saying what you usually train.
-2. You see a short draft of the log in the conversation, with a suggested next step. Anything you haven't recorded yet can be added later.
-3. Check the draft, then say "Yes, save it." Download the personal log it creates, or save the full text as a Markdown file. Saying "let me see the plan first" doesn't count as agreeing to save. The AI may also ask once whether to save entries as you go or wait until you ask; see [Saving and corrections](#saving-and-corrections).
+<details>
+<summary>Which files do I upload if I'm starting from scratch?</summary>
 
-You don't have to give everything at once. If you only log training, you can leave out food and weight; whenever you want to add something, tell the AI and ask it to save it to your log.
+Upload [HealthAgent.md](HealthAgent.md), the instructions for your assistant, and [HealthContext.md](HealthContext.md), the blank template. Keep your personal log outside the toolkit folder and leave the template blank.
 
-**Already have years of Apple Health data?** You can export a [health history report](../history/README.md) first and send it along during setup. The AI can learn your past weight, activity and sleep from it and ask fewer questions. You can also start logging now and add the report later.
+</details>
 
-**Saving and backups.** AI apps handle files differently. If yours can create files, download the new version. If not, ask for the full text and save it as a file yourself. Keep it in cloud storage or a folder you use often, and keep one or two older versions.
+## Everyday logging and corrections
 
-## Daily logging
+Once you've agreed on automatic saving, just say what you ate and how much. Otherwise your assistant works in the chat until you ask it to save an entry.
 
-Use your own words; there's no need to copy the template each time. Some made-up examples:
+- **Log a meal.** “I had last night's leftovers for lunch.” Your assistant can log the food even if the nutrition details are unclear.
+- **Correct it.** “Actually, I only ate half the box.” That updates lunch and the day's totals. Your usual portion stays the same.
+- **Try an idea.** “What if I finish the other half tonight?” You can see the numbers before deciding. Log the rest once you've eaten it.
+
+<details>
+<summary>How do I skip an entry, pause or resume automatic saving?</summary>
+
+“Skip this one” applies once. “Pause from now on” takes effect with that message. Later you can say “Resume as before and include today's entry” or cancel the agreement.
+
+“I'm only interested in dinner calories” is a preference. “Log my dinners automatically” is an agreement. If you only agreed to save morning weights, a waist measurement in the same message stays in the chat.
+
+</details>
+
+<details>
+<summary>How do I keep my usual meals and reply preferences?</summary>
+
+With ongoing food logging, your assistant can maintain labels, recipes and conversions. Keep earlier pack sizes for past meals. To save just a meal, say “Log this meal and leave my usual foods alone.”
+
+You can also say “Just give me calories and protein for meals. Save the detail for reviews. Please keep that preference in my log.” Setting a reminder or reply preference doesn't turn on automatic logging.
+
+</details>
+
+## Switching chats or assistants
+
+Check your recent entries, corrections and automatic saving agreement. Upload **[HealthAgent.md](HealthAgent.md) and your latest personal log** to the new chat.
 
 ```text
-72.4 kg this morning. Lunch was 150 g cooked rice, a serving of stir-fried broccoli and 200 g raw chicken breast, with a tablespoon of olive oil.
+Let's carry on with this log. Same breakfast as yesterday, with 10 g less granola.
 ```
+
+With yesterday's 30 g of granola in the log, your new assistant can work out that you had 20 g today and follow any agreements still in effect. You can switch languages and keep the original language and layout of your log.
+
+<details>
+<summary>Which copy of my log should I keep?</summary>
+
+Compare the latest dates in each section and check recent corrections. When in doubt, ask the assistant to show the differences before overwriting anything. Archiving, deleting or reorganising entries needs your approval.
+
+</details>
+
+## More ways to use your log
+
+Open a question and try it with your own details. The examples use fictional records and assume an agreement is in place wherever entries are saved automatically.
+
+### Make the next entry easier
+
+<details>
+<summary><strong>Should I split this batch of mash into eight portions or ten?</strong></summary>
 
 ```text
-Leg day: squats 80 kg 5×5, Romanian deadlifts 60 kg 3×10, the last set was tough. What should I have for dinner? I've got eggs, tofu and tomatoes.
+I've made a big batch of mash with 2 kg of peeled raw potatoes,
+40 g of butter, 300 mL of full cream milk and 400 g of frozen corn kernels.
+What's the total?
 ```
+
+**AI** About **2,060 kcal and 63 g of protein** for the batch. If you freeze it in equal blocks, just tell me how many you get.
+
+**You** Going by how much I usually have with lunch, how many portions would you make?
+
+**AI** I'd go with **ten**. At about 206 kcal each, that's close to your usual 160 g of cooked rice at lunch (about 210 kcal). Split it into eight and each block comes to about 258 kcal.
+
+**You** Done. I froze it in ten blocks. Save that for this batch.
+
+**AI** Saved. Each block is about 206 kcal and 6.3 g of protein.
+
+_A few days later, in a new chat_
+
+**You** I had one block of that mash with lunch.
+
+**AI** From the batch you split into ten, that adds **about 206 kcal and 6.3 g of protein** to lunch.
+
+<details>
+<summary>How the batch was calculated</summary>
+
+These estimates use raw peeled potatoes and example product labels. They assume all the ingredients stay in the batch and the mixture is divided evenly. Follow the ingredient links for the values used.
+
+| Ingredient | Amount | kcal | Protein |
+| --- | ---: | ---: | ---: |
+| [Potatoes][pot] | 2,000 g | 1,157 | 40 g |
+| [Butter][but] | 40 g | 289 | Under 0.4 g |
+| [Full cream milk][milk] | 300 mL | 186 | 10.2 g |
+| [Frozen corn][corn] | 400 g | 432 | 12.4 g |
+
+The comparison uses calories per portion. The cooked weight of a block is unknown without a final weight. A different potato variety, milk or recipe can change the estimate.
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>I added more granola. How did breakfast end up lower in calories?</strong></summary>
 
 ```text
-Yesterday's dinner was two slices of wholemeal toast and a bowl of oats with milk.
+Save this as my usual breakfast. It's 200 g of yoghurt, 100 g of berries,
+30 g of granola and a latte. Here's a photo of the granola label.
 ```
 
-This meal counts towards yesterday. To write it to the file, say "Please add yesterday's dinner to my log." If auto-save is active for dinner, you don't need to ask. Anything you say you "plan" or "are going to" do is treated as a plan; tell the AI what actually happened once you've eaten or trained.
+**AI** Saved. I've used your usual 200 mL of full cream milk for the latte.
 
-## Make the next entry easier
+_The next morning_
 
-The numbers below are fictional. Try whichever ideas suit you. To reuse information in a new conversation, save it in your log and bring the latest copy with you.
+**You** Same bowl, but I poured in 40 g of granola. Had a long black today. Was that more granola than usual?
 
-**For foods you buy often, photograph the label once.** Take a clear photo of the packaging and nutrition panel, and tell the AI how you usually count portions.
+**AI** Yes, 10 g more. At 450 kcal per 100 g on the label, that's 45 extra kcal. Switching to a long black took out about 124 kcal of milk. **Breakfast came to about 80 kcal less overall.**
 
-> These chicken sausages are 25 g each. Save them as "chicken sausages" and count them by the sausage from now on. I haven't eaten any today.
+**You** What if I say “the usual” tomorrow?
 
-If the label says 160 kcal and 20 g of protein per 100 g, two sausages are 50 g, about 80 kcal and 10 g of protein. The saved entry keeps the original label values and the weight per sausage. Next time, "I had two chicken sausages" is enough. If the size or flavour changes, check the new label first.
+**AI** I'll use 30 g of granola and a latte. Those two changes were just for today.
 
-**Usual takeaway orders and regular breakfasts can have short names too.**
+</details>
 
-> Please save 40 g oats, 200 mL milk and one banana as "my usual oat cup". That's what I had today, with an extra half banana. Count the extra banana in this chat only, and don't save today's meal.
-
-Next time "my usual oat cup" still counts one banana. For takeaway, you can save the size, extras and sauces you usually order. An occasional change only affects that meal.
-
-**For food in the shell or batch cooking, say what you weighed.**
-
-> This batch of prawns was 500 g in the shell and 300 g peeled. Work out the yield for this batch only.
-
-The yield for this batch is 60%. If you've already given the peeled weight for a meal, the AI uses that weight directly and doesn't apply the 60% again. You can also record the raw and cooked weight of one pot of rice.
-
-> The stew came to 900 g in total. I ate a third of the pot yesterday and half of what was left today. How much did I have today?
-
-300 g yesterday, 300 g today, 300 g left. Oil and sauce for the whole pot are shared out by the amount eaten; the full recipe is only for working out portions, so log what you actually ate that day.
-
-**Tell the AI what's worth following up.**
-
-> For daily updates I only need calories and protein. For the next few back sessions, keep track of how many reps I get on the first set at the same weight and rest time. Please save this preference and the plan to my log.
-
-Some questions only need a few sessions. Once you have the answer, you can stop following up.
-
-## Saving and corrections
-
-By default, the AI works in the chat. It saves new entries when you ask or when an active auto-save agreement covers them. If you clearly correct a saved entry, it updates that entry and any affected totals.
-
-**A recording preference isn't automatic saving.** "I only want to track dinners, no calories" tells the AI what you care about; it doesn't make it save anything. "From now on, save my dinners to the log" is an agreement to save automatically. The AI writes it on its own line in your log, with its scope and limits, for example:
+<details>
+<summary><strong>Can I just say “half a bowl of rice” when I get takeaway?</strong></summary>
 
 ```text
-Auto-save: dinners; everything else only when I ask.
+I always put takeaway rice in the same blue bowl.
+Can I weigh it once and be done with it?
 ```
 
-Only what you agreed is saved. If you agreed to morning weight only, a waist measurement in the same message waits until you ask, even if your table has a waist column.
+**AI** Weigh the empty bowl, then fill it to your usual level without packing the rice down any more than usual. Weigh it again and we'll have a reference.
 
-**Saving once.** "Save today's lunch" saves that meal and nothing else. "Let me see it first" is only a preview, and answering the AI's follow-up questions doesn't count as agreeing to save.
+**You** It's 170 g empty and 350 g with rice up to the blue line. Save that for me.
 
-**Skipping, pausing, resuming and cancelling.**
+**AI** Saved. The bowl weighs **170 g** empty and holds about **180 g of cooked rice** up to the line.
 
-- "Don't save this one" skips only this time; the agreement stays as it is.
-- "Pause automatic saving from now on. 71.4 kg this morning." The AI marks the agreement as paused in your log first, so this morning's weight isn't saved.
-- "Let's go back to the old arrangement, and save today's too." The AI marks the agreement as resumed and saves today's entry once.
-- To stop altogether, say you want to cancel it.
+_Next time you order_
 
-If the AI can't edit the file, it follows the change in this chat and tells you the log is still out of date. Before switching chats, save an updated copy or edit the auto-save line yourself. Otherwise the next assistant may follow the old agreement.
+**You** I had about half a bowl of rice today.
 
-**Correcting something already saved.** When you clearly correct a saved entry, for example "Lunch earlier was actually only half the box", the AI fixes that entry and the related totals rather than adding another one. Your default recipe stays as it is. If the meal was never saved, you were only asking "what if", or you say "don't change the log", the file isn't touched. If it's unclear which entry you mean, the AI asks.
+**AI** Using the blue line as your full portion, that's about **90 g of cooked rice**.
 
-**Trying things out in the chat.** "What if I had the whole packet tomorrow?" gets an answer, but nothing is logged as eaten.
+</details>
 
-**Reference data.** When you log food regularly, the AI can keep useful labels, recipes and conversions. Say "Only save meal entries" to leave this section unchanged. When it uses a saved conversion, it mentions the basis briefly, for example "About 180 g, using your usual bowl." One-off foods stay with the meal. The AI won't assume you like something just because you eat it often. It can add a useful column and will ask before archiving, deleting or reorganising anything.
+### Estimating a meal
 
-**Saving only part of something:**
+<details>
+<summary><strong>If I eat the whole box tonight, how much protein will I still need?</strong></summary>
+
+So far today you've had about 1,350 kcal and 90 g of protein. Your targets in this example are 2,200 kcal and 140 g.
 
 ```text
-Please update my log with this weekly report and how I felt after waking. Only change those two things and leave everything else as it is. Tell me what you actually saved.
+If I finish the box I packed up at lunch, how many calories will I have left?
+How much more protein will I need?
 ```
 
-After saving, open the file and check the update date, the places the AI says it changed, and that no entries have gone missing.
+**AI** We estimated the box at 650 kcal and 40 g of protein at lunchtime. That would leave you **about 200 kcal and 10 g of protein** to reach your targets.
 
-## Using the 7-Day Health Report
+**You** What about half the box?
 
-After running the [7-Day Health Report](../shortcuts/README.md), paste the report into the AI and add how you slept, your energy and how training felt. If you resend the same week's report or rerun it the next day, HealthAgent.md tells the AI to line things up by date, count the same data once and fill in what was missing. In a newer log that stores daily values, weekly averages are calculated only when needed. After saving, check that no date appears twice and that resent values landed on the right dates. If an older log already has weekly summaries, check those totals too.
+**AI** Half of everything would leave you about **525 kcal and 30 g of protein**.
 
-To analyse a single weekly report in a new conversation, you could ask:
+_After dinner_
+
+**You** I finished the whole thing.
+
+**AI** Logged the full box for dinner. Today's total is about **2,000 kcal and 130 g of protein**.
+
+</details>
+
+<details>
+<summary><strong>How do I count my share of a takeaway we split?</strong></summary>
 
 ```text
-Please read this weekly report and point out the changes most worth noticing and any missing data. With only this week, describe this week and don't guess my usual levels. Step source: [the device category you chose, or "unverified"].
+We shared the food in that photo. I had half the rice and about 60% of each dish.
+Can you break it down for me?
 ```
 
-## Adjusting how you log
+**AI** From the photo, I'd put the rice at 300 kcal, the chicken at 500 and the other dishes at 300. Your share comes to about 150, 300 and 180 kcal respectively, or **630 kcal** all up.
 
-Once you've used it for a while, you can change how the AI replies at any time and ask it to save that to your log so new conversations follow it:
+**You** My chicken weighed 200 g with the bones. I weighed the bones afterwards and they were 50 g.
 
-> From now on, daily updates only need calories and protein; skip the macro percentages. Please save this preference to my log.
+**AI** That leaves **150 g of chicken**. Using an estimate of 180 kcal per 100 g of cooked chicken, that's 270 kcal. Replacing the 300 kcal estimate brings your meal to about **600 kcal**.
 
-> You don't need to remind me to save foods I eat often. I'll ask when I want to.
+</details>
 
-## Agreeing on when to review
+### Look back over a few weeks
 
-These reminders only happen when you open a conversation and send a message. You can change the timing, pause them or skip one. Reminders and automatic saving are separate agreements: agreeing to a reminder doesn't mean anything is saved automatically. To carry a reminder into new conversations, ask for it to be saved to your log.
-
-**Once a week.** If you usually weigh yourself on Mondays, you could agree:
-
-> Every Monday morning, the first time I report my weight, if I haven't given you last week's report yet, remind me to paste one after my watch syncs. If I skip it that week, don't ask again. Please save this agreement to my log.
-
-Running the shortcut on Monday usually covers last Monday to Sunday. On Tuesday it covers last Tuesday to this Monday. Have the AI line things up by the dates shown in the report. Without a watch, you can simply say:
-
-> Using only my log, review last week's eating and training. Tell me how many days were fully logged, pick the one change most worth noticing, then say what to keep or adjust next week. Don't save anything yet.
-
-**Look at micronutrients now and then.** Once your food records are fairly complete, try it once and agree on how often if it's useful.
-
-> Look at the well-logged days over the last four weeks and tell me which foods my calcium, magnesium and similar nutrients mostly come from. List how many days could be estimated, what information is missing, and one practical change. Count only supplements I've confirmed taking, and list them separately. Don't save anything yet.
-
-To make it regular, you could say: "At every four-week review, ask me once whether to look at nutrition, and skip it if there isn't enough data. Please save this reminder preference."
-
-Four weeks is only an example. With only calorie and protein totals, micronutrients are hard to work out. First check whether your records include the kinds of food, amounts and ingredients. Intake estimates can't diagnose a nutrient deficiency.
-
-## Using the health history report
-
-Send the [health history report](../history/README.md) to the AI to set up your personal baselines and look back at long-term changes. When you export a new report later, the dates will overlap with the old one; HealthAgent.md tells the AI to go by date and count overlapping dates once.
-
-If you're worried the AI didn't read everything, ask:
+<details>
+<summary><strong>Is my new breakfast where the extra calcium is coming from?</strong></summary>
 
 ```text
-Please separate the number of tables and rows the report says it has, what you actually read, and how many rows you checked. If you only saw part of it, tell me which conclusions can't be drawn yet.
+Can you check the last four weeks?
+Is my calcium intake up because I started having those yoghurt bowls?
 ```
 
-Seeing [END OF REPORT] at the end (【报告结束】 in Chinese reports) only shows the AI reached the end; it doesn't mean every table in between was read.
+**AI** Each fortnight has 10 days with detailed records. In the second fortnight you added 200 g of yoghurt on eight mornings, up from none in the first. That's 240 mg of calcium per bowl according to your label, or **192 mg extra per day** on average across the 10 days. Your milk and tofu portions barely changed.
 
-## New conversation or new AI
+**You** What if I'd had a long black instead of a latte on those eight mornings?
 
-Upload HealthAgent.md and the personal log you saved most recently, then send:
+**AI** The 200 mL of full cream milk in your latte provides about 236 mg of calcium. Across the 10 days, switching would lower your daily average by **about 189 mg**, almost cancelling out the increase from the yoghurt.
+
+This estimate uses the [milk label][milk] and an example yoghurt label. Daily calorie and protein totals alone can't tell you how much calcium or magnesium you had. Count supplements separately and only if you took them. A food log alone can't diagnose a deficiency.
+
+</details>
+
+<details>
+<summary><strong>Am I eating the same things all the time?</strong></summary>
 
 ```text
-Please take over this log and carry on with our existing agreements.
+Forget calories and protein for a moment.
+Looking at last month's dinners, what might I have missed?
 ```
 
-A new assistant may not have access to earlier chats. Give it your latest log so it can pick up any agreements still in effect, including auto-save. Automatic saving works only while you're chatting and only if the app can edit the file. Keep the updated copy after each conversation.
+**AI** Of the 20 dinners with detailed entries, 14 included the same frozen veg mix. Fish appeared once. That leaves out lunches and dinners with incomplete records.
 
-To check that the AI has read your log correctly, you could ask:
+**You** What's one thing I could change without spending longer cooking?
+
+**AI** You often have roast chicken and rice on Wednesdays. Next time try a fish fillet in place of the chicken. Keep the rice and veg as they are.
+
+</details>
+
+<details>
+<summary><strong>Same weight and two fewer reps on shoulder press. Am I going backwards?</strong></summary>
 
 ```text
-Tell me my goal, the last date each type of record covers, anything recent that's incomplete and any open to-dos. Don't change any files yet.
+My weight's barely moved in weeks. I lost two reps on my second set
+of shoulder presses today. Can you check my earlier sessions?
 ```
 
-If the old conversation is full or won't open, that's fine: use the latest saved log and fill in the missing dates afterwards. To check, ask what the last complete entry and the most recent incomplete entry are, and carry on once they match what you remember.
+**AI** Your average body weight for this week and last week is only 0.1 kg apart and your waist went from 84 to 82 cm. At 35 kg you still did 10 reps on the first set, then 7 instead of 9 on the second. You went lighter after that, so I'd leave the later sets out. **One session doesn't establish a downward trend.**
 
-## FAQ
+**You** Can we keep an eye on that?
 
-**What if the AI can't save files?**
-Ask it for the complete new version of the log, copy it and save it under the same file name. If it only gives you a changed section, make sure it says exactly where that section goes, and don't overwrite the whole log with it. If you've agreed on automatic saving, the AI tells you when it couldn't update the file.
+**AI** Let's compare the first two sets on the same machine, at the same point in your next two sessions. Tell me the reps and rest times afterwards so we can see whether that second set keeps dropping.
 
-**What if the AI seems to have forgotten things?**
-This can happen when a conversation gets long. Upload your latest log again, or start a new conversation and take over as described above.
+</details>
 
-**Not sure which of two logs is the latest?**
-Check the update date at the top of each file, then the last few entries of each kind of record and any recent corrections. The one saved more recently might still be missing some records. If you're unsure, don't overwrite either; give both to the AI and ask it to point out the differences.
+### Using the 7-Day Health Report
 
-**Can I switch to a different AI?**
-Usually, yes; the log is an ordinary Markdown file. AI apps differ in how well they read and create files and how closely they follow instructions, so after switching, check that it read your log correctly as described above.
+<details>
+<summary><strong>How much do I walk on days I don't go to the gym?</strong></summary>
 
-**Do I need an Apple Watch?**
-No. If you only log food, weight and training, you don't need a watch at all. The weekly report needs a watch; health history analysis also works with iPhone health data alone.
+Run the [7-Day Health Report](../shortcuts/README.md) on your iPhone and paste it into the chat. In this example, the log also lists every gym visit that week.
 
-**How should I back up?**
-Keep the latest version after every save, plus one or two older ones. When your log gets long, the AI asks for your agreement before moving older details to an archive file named by year, for example health_log_2026.md. Keep the archives too.
+```text
+I averaged almost 10,000 steps this week.
+Can you check my training log and tell me what I averaged on days I didn't go to the gym?
+```
+
+**AI** You averaged **7,130 steps** on those four days. On Tuesday, Thursday and Saturday, your gym days, you averaged 12,760. The overall average was 9,543.
+
+**You** If I want to average 10,000 next week, how much more would I need to walk on just the days off?
+
+**AI** Based on this week, **800 extra steps on each of those four days**. You walked 66,800 steps, leaving 3,200 to reach 70,000.
+
+<details>
+<summary>See the seven days behind the example</summary>
+
+The step counts come from the [sample report](../shortcuts/README.md) for 14–20 December 2026. The gym dates are fictional log entries added for this example.
+
+| Date | Steps | Gym visit |
+|---|---:|---|
+| Mon, 14 Dec | 8,200 | No |
+| Tue, 15 Dec | 10,450 | Yes |
+| Wed, 16 Dec | 6,900 | No |
+| Thu, 17 Dec | 12,030 | Yes |
+| Fri, 18 Dec | 9,100 | No |
+| Sat, 19 Dec | 15,800 | Yes |
+| Sun, 20 Dec | 4,320 | No |
+
+These are full-day counts. They don't tell us how many steps were taken inside the gym.
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>Can I get a weekly reminder and fill a gap without counting the same day twice?</strong></summary>
+
+```text
+When I first tell you my weight on Monday, remind me to share last week's
+report if I haven't already. Save that reminder.
+```
+
+**AI** Saved. I'll remind you when you check in with your weight on Monday.
+
+_Tuesday, after the watch syncs_
+
+**You** Sunday's steps were missing yesterday. I ran the shortcut again. Can you fill in Sunday for me?
+
+**AI** I've filled in Sunday's steps. The report moved forward by a day, so I only copied the missing count.
+
+The shortcut covers the last seven full days through yesterday. Steps come from the device you selected. A Monday report covers Monday to Sunday. On Tuesday it covers Tuesday to Monday. Reminders only happen when you send a message. Missing values stay blank and explicit zeros stay zero.
+
+</details>
+
+[pot]: https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F007247
+[but]: https://www.devondale.com.au/en/products/butter/unsalted-butter
+[milk]: https://dairyfarmers.com.au/product/original-milk/
+[corn]: https://www.coles.com.au/product/birds-eye-frozen-corn-kernels-825g-9189518
