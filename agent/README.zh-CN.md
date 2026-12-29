@@ -22,18 +22,11 @@ AI 会用你说话的语言回复。用英文版 HealthAgent.md 也可以用中�
 
 ## 第一次建账
 
-上传 HealthAgent.md 和 HealthContext.md，发送首页的启动提示词，把目标换成你自己的：
+上传 HealthAgent.md 和 HealthContext.md 后，可以从早餐开始，也可以把例子换成你想记的内容。
 
 ```text
-请按照 HealthAgent.md 的方式，成为我的长期健康助手，
-并参考 HealthContext.md 为我建立个人健康账本。
-
-我的目标是减脂，同时尽量保持肌肉。
-
-请先了解我的基本情况、生活习惯和个人目标，
-根据实际需要向我提问，并制定适合我的初步方案。
-
-建立账本后，先让我确认内容，再保存。
+请按 HealthAgent.md 帮我记录饮食和体重。我想先从早餐开始。
+参考 HealthContext.md 给我一份简短的账本初稿，等我确认再保存。
 ```
 
 **接下来通常会这样进行：**

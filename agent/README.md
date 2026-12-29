@@ -22,18 +22,11 @@ The AI replies in the language you write in. You can use the English HealthAgent
 
 ## Setting up for the first time
 
-Upload HealthAgent.md and HealthContext.md, then send the starter message from the home page with your own goal:
+Upload HealthAgent.md and HealthContext.md, then try the example below. Swap breakfast for whatever you'd like to track first.
 
 ```text
-Please follow HealthAgent.md and act as my long-term health assistant.
-Use HealthContext.md to set up my personal health log.
-
-My goal is to lose fat while keeping as much muscle as I can.
-
-Start by getting to know my situation, habits and goals.
-Ask me whatever you need, then suggest a plan that fits me.
-
-Once the log is drafted, let me check it before you save it.
+Follow HealthAgent.md to help me track what I eat and how my weight changes. Let's start with breakfast.
+Use HealthContext.md to draft a short log. Wait for me to check it before saving.
 ```
 
 **What usually happens next:**
