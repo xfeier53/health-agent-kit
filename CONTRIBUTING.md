@@ -18,18 +18,52 @@ I built Health Agent Kit to share what I'd discovered through everyday use, so t
 
 ## Product principles
 
-Health Agent Kit helps people log food more easily, make better everyday food choices and understand how their diet and body change over time.
-
-The project focuses on nutrition and weight management, including the role of strength training in maintaining and building muscle. Sleep, activity and personal health history provide additional context.
-
-- **Make everyday use easier over time.** Reuse what people have already shared. The longer someone uses the kit, the less they should need to explain again.
-- **Help people discover useful techniques.** Share practical ideas when they fit someone's habits or current situation. A brief suggestion can introduce something they might never have thought to ask for. Leave the details until they show interest.
-- **Respect different ways of living and tracking.** Some people weigh their food; others take photos or describe meals in their own words. Let people settle into a routine that works for them.
-- **Make accumulated data useful.** Help people understand patterns, look into possible explanations and explore realistic changes. Keep recorded facts, estimates and hypothetical scenarios clearly apart.
-- **Keep personal data under the user's control.** Preserve history, save only what people have clearly asked to save, and keep the personal log portable across conversations, models and AI services.
-- **Keep the kit simple and reliable.** Minimise setup, dependencies and ongoing maintenance. Design for people using everyday, affordable AI models.
+- **Let people start small.** Build on what people have already shared and make repeated tasks easier over time.
+- **Help people discover useful techniques.** Share practical ideas they might never have thought to ask for.
+- **Respect individual habits and goals.** Let people choose what to track, how to track it and how much detail they want.
+- **Make accumulated data useful.** Help people understand patterns, explore alternatives and make better everyday decisions.
+- **Keep records trustworthy and under the user's control.** Protect the integrity of personal records and respect people's decisions about what to save.
+- **Keep the kit simple and reliable.** Minimise setup, dependencies and maintenance. Design for everyday, affordable AI models.
 
 When considering a change, ask what everyday problem it solves, how someone who needs it might discover it, and what extra complexity it introduces for people who may never use it.
+
+## Product scope
+
+Health Agent Kit focuses on nutrition and weight management, including the role of strength training in maintaining and building muscle. Sleep, activity and other health information provide supporting context. The kit helps people get more out of an AI assistant they already use.
+
+### Core experience
+
+- Log food, body measurements and training through everyday conversation.
+- Get practical food and meal suggestions based on personal goals, preferences and circumstances.
+- Build a personal health log gradually, reusing familiar foods, recipes, portions and past records.
+- Use accumulated records to understand changes in diet, weight, body measurements and training performance.
+- Carry on across conversations, models and AI services with the same personal log.
+
+People can start with a single question, a meal or a workout. Setting up a log is optional, and a complete personal profile is never a prerequisite.
+
+### Personalised techniques
+
+Helping people discover useful techniques is part of the core experience, but each technique is optional. People should benefit from the kit without adopting any particular tracking routine.
+
+Examples of techniques worth exploring include reusing nutrition labels, naming regular meals, recording container weights, working out portions from a batch, estimating meals from photos, comparing food choices and reviewing nutrition beyond calories and protein.
+
+Introduce a technique when it fits the person's habits, goals or a recurring difficulty. A short, practical suggestion is usually enough; explain further when they show interest.
+
+### Optional tools
+
+Health history analysis and the 7-Day Health Report shortcut add context about activity, sleep, training and personal baselines. Each can be used on its own. The core experience needs no Apple device, wearable or imported health data.
+
+### Reliability and data ownership
+
+- Handle information in the conversation by default. Create or change a personal log only with explicit permission and within the agreed scope.
+- Keep reported facts, estimates, plans, suggestions and confirmed decisions apart.
+- Preserve existing records and the information needed to understand, reuse and correct them.
+- Verify saved changes before reporting them as complete.
+- Keep personal logs portable and under the user's control. Avoid collecting or sharing personal data that isn't needed, and process sensitive data locally where practical.
+
+### Scope boundaries
+
+People may use parts of the kit for their own purposes, including tracking training alone. Specialist sports coaching, clinical decision-making and building a comprehensive health management platform are outside the current development scope.
 
 ## Project structure
 
