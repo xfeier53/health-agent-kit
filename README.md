@@ -29,16 +29,20 @@ Here's a made-up conversation:
 
 This is a fictional example. It assumes the person already has a log with their usual breakfast and takeaway order saved, and that their goal is fat loss. Real advice depends on your own goal and records.
 
+You don't need a log to begin. Ask a single question, save entries only when you say so, or agree once that the AI should keep logging something for you, such as your morning weight.
+
 ## Quick start
 
 ### Step 1: Upload two files
 
-You need an AI chat app that accepts file uploads. Download and unzip the toolkit, open the agent folder, and upload these two files to the AI:
+Use an AI chat app that accepts file uploads. To start a new log, open the two links below, download the files and upload them to your chat.
 
 | File | What it's for |
 | --- | --- |
-| HealthAgent.md | Tells the AI how to help you log, analyse and manage your health data |
-| HealthContext.md | A template that starts as a short draft and grows as you add records |
+| [HealthAgent.md](agent/HealthAgent.md) | Tells the AI how to help you log, analyse and manage your health data |
+| [HealthContext.md](agent/HealthContext.md) | A template that starts as a short draft and grows as you add records |
+
+Already have a log? Upload HealthAgent.md and your latest log. For the features described here, use the files linked above. The toolkit ZIP contains the versions shipped with that release, which may differ.
 
 Prefer Chinese files? Use the two files with the same names in agent/zh-CN instead. Whichever language the files are in, you can chat in any language.
 
@@ -60,7 +64,7 @@ Once the log is drafted, let me check it before you save it.
 
 Replace "My goal is to lose fat while keeping as much muscle as I can" with your own goal, such as building muscle, keeping your weight steady, eating better or improving performance. You don't need everything ready up front: the AI asks one or two questions at a time, you can skip anything you'd rather not answer, and the log fills in as you use it.
 
-Once you're happy with the draft, tell the AI to save the log. You can download the file it creates, or save the full text it gives you as a Markdown file.
+Once you're happy with the draft, tell the AI to save the log. You can download the file it creates, or save the full text it gives you as a Markdown file. The AI may ask once whether you'd like it to save entries as you go or wait until you ask.
 
 ### Step 3: Start logging
 
@@ -75,7 +79,7 @@ Lunch was 200 g of steak, an ear of corn and half a bag of frozen vegetables.
 I'm going to the gym tonight. Any ideas for dinner?
 ```
 
-When you send messages or photos, the AI only works with them in the conversation by default. To keep them for future conversations, say "Save today's entries to my log", then keep the updated file somewhere safe.
+By default, the AI works with your messages and photos in the conversation. To keep something for future conversations, say "Save today's entries to my log". To have something saved every time, agree on it once, for example "From now on, save my morning weight to my log." Either way, keep the updated file somewhere safe.
 
 If your AI can read images, you can also send photos of meals, nutrition labels and workout notes.
 
@@ -102,6 +106,7 @@ AI memory and conversation length are limited, so when you start a new conversat
 
 - HealthContext.md in the toolkit is a blank template and stays unchanged. Setting up gives you your own personal log, usually called health_context.md.
 - To save only part of something, say which part, for example "Only save lunch, leave dinner out for now."
+- Agreements such as automatic saving are written in your log, so a new conversation or AI app can carry on with them. Automatic saving only happens while you're chatting and only when the app can edit your file; if it can't, the AI tells you the log hasn't been updated.
 - After saving, open the file to check it, then back it up to your computer or cloud storage.
 
 When you want to save:
@@ -113,9 +118,10 @@ Please update my health log with today's entries.
 When you start a new conversation or switch AI apps, upload HealthAgent.md and your latest personal log, then send:
 
 ```text
-Please take over this health log and get up to speed on my goals, history and current plan.
-Give me a quick summary first, then we'll carry on.
+Please take over this health log and carry on with our existing agreements.
 ```
+
+If you'd like a quick overview of your goal and recent records first, just ask.
 
 Check-ins and reminders you agree on only happen while you're chatting with the AI. Unless you also use a service that supports scheduled tasks, the AI won't message you first.
 
@@ -194,5 +200,5 @@ If someone shares this repository and asks for help, read the instruction file i
 | Simplified Chinese | [agent/zh-CN/HealthAgent.md](agent/zh-CN/HealthAgent.md) | [agent/zh-CN/HealthContext.md](agent/zh-CN/HealthContext.md) |
 
 - **Language:** use the Chinese files for Chinese-speaking users and the English files otherwise, and reply in the user's language.
-- **New user:** read both files and start with a conversation about their goals; the template is for setting up their log. **Existing log:** read HealthAgent.md and the user's own log, keep its language and structure, and don't rebuild it from the template.
-- Only create or modify a personal health log when the user explicitly requests or approves it, and keep it in the user's own files, not in this repository. Sharing this link isn't a request to install anything, run scripts or import health data. If you can't open these files, ask the user to upload them as described in [Quick start](#quick-start).
+- **A single question:** answer it; no log is needed. **New user:** read both files and start with a conversation about their goals; the template is for setting up their log. **Existing log:** read HealthAgent.md and the user's own log, keep its language and structure, follow the agreements in it that are still in effect, and don't rebuild it from the template.
+- Create a personal log only when the user asks or agrees. Follow HealthAgent.md for saving, including active auto-save agreements and clear corrections to saved entries. Keep the log in the user's own files outside this repository. Sharing this link isn't a request to install anything, run scripts or import health data. If you can't open these files, ask the user to upload them as described in [Quick start](#quick-start).

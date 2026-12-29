@@ -1,74 +1,78 @@
 # My health log
 
-This is the template for setting up a log. If a personal log already exists, keep its structure and its history. For a new log, start from the short draft below, keep only lines that have content, and replace the brackets with what the person has confirmed. The field notes further down are for reference and are not copied into the personal log.
+This template is only a starting point. You can record things your own way, or let the assistant fill it out gradually within what you've agreed. An existing log keeps its own format; there's no need to migrate it.
+
+**When creating a log, save it as `health_context.md` and keep the blank template.** Replace the brackets with real content and write each thing only once. Remove unused lines, empty headings and notes. Leave out the save date in a preview, and leave out the time zone if it's unknown.
 
 ```markdown
 # My health log
 
-Last updated [local date saved] · Time zone [known local time zone]
+Last updated [local date saved] · Time zone [local time zone]
 
-## Goals and arrangements
+## Goals and preferences
 
-- Goal: [what the person wants to work on]
-- Background: [relevant details the person has shared, such as age, height, sex or daily routine; give the year for age]
+- Goal: [what I want to work on]
 - Current approach: [confirmed approach and when it started]
-- Recording preferences: [what to track, how replies should look]
-- Saving: save only what I name in that request, and only when I clearly ask or agree.
+- Recording preferences: [what to track and how replies should look]
+- Auto-save: [the scope, limits and current status I've explicitly agreed; leave this line out if there's no agreement]
+
+## History
+
+### Food
+
+| Date | Meal | Food and amount actually eaten |
+|---|---|---|
+| [date] | [meal] | [food and amount actually eaten] |
+
+## Reference data
+
+- [Short name]: [portion, conversion or recipe basis to reuse later]
 ```
 
-Leave out the update date until the draft is saved, and leave out the time zone if it's unknown. Include "Background" only with details the person offered and agreed to keep; otherwise leave the line out, and don't ask extra questions or guess to fill it. Weight and other measurements go in their own records, not here. If there are already measurements or meals, add them right after the short draft. Create a table for each kind of record only once its first entry exists. Don't create empty sections, don't write "no records yet", and don't treat examples as facts.
+If you only log dinner, you can drop the Meal column. If you only log weight or training, use that kind of record instead. The notes below are for reference; don't copy them wholesale into a personal log.
 
-## Content to add when needed (reference for building tables only)
+**Extend it your own way.** To compare which lunch keeps you full longer, you could add "Hungry again at" to the food records. Prefer adding a column or a note where it belongs, and start a new section only when something needs tracking separately. Note the unit or what a custom field means, and don't guess values for past entries.
 
-Keep each thing in one place. To find the latest weight, how far each kind of record goes or how much was eaten on a day, look at the relevant records. Update the date at the top only when the file content actually changes. History entries keep the date they actually happened.
+## Goals and preferences
 
-### 1. Goals and arrangements
+This helps an assistant taking over see where things stand. If a few sentences cover it, there's no need for subsections.
 
-Add to the short draft as needed, keeping long-term habits, temporary arrangements and things that already happened apart.
+- **Goal and background**  Only information the person wants to keep that relates to the goal. If you include age, note the year it was recorded. Look up changing values such as weight in the history.
+- **Current approach**  Keep adopted strategies, long-term habits and temporary arrangements with start and end dates apart. When something changes, keep when the old approach applied and the main reasons.
+- **Preferences**  Only tastes, restrictions, routines, recording style and reply preferences the person has clearly stated. Don't infer likes from how often something is eaten.
+- **Auto-save (optional)**  Keep it separate from recording preferences. It carries over to new conversations, models and apps while it's in effect. When it's paused, keep the original scope, for example "Auto-save: morning weight (paused); everything else only when I ask." Update the same line when it's resumed or cancelled.
+- **Reminders (optional)**  What was agreed, how often, and whether it's paused.
 
-- Background, schedule, training habits, food preferences or restrictions: keep only what relates to the goal and what the person provided. The starting weight is the first valid measurement of this phase, or a record the person names; don't copy it here.
-- When the approach changes, write the date it takes effect. Mark the period an old plan applied to and keep the reasons for important changes. Temporary arrangements get start and end dates; after they end they're no longer current, and don't assume training has resumed.
-- Write devices, wearing habits and willingness to import historical data separately. Owning a device doesn't mean reminders are on or that a report's source has been verified.
-- For conversation reminders, write only reminders the person agreed to save: what each is for, the trigger, how often, and any agreed pause or skip. Whether a weekly report has arrived or a review is done is found in the corresponding records. A reminder by itself never triggers a file update.
+## History
 
-### 2. Daily records
+Record things by the date they happened, choosing columns as needed. Use the units the person uses; an existing log keeps its units, converting first if needed. Leave unknowns blank or write "—", keep recorded zeros, and mark estimates with "about".
 
-Fields below are separated by "|"; real tables use Markdown tables. Pick the columns you need. A new log uses the units the person actually gives; an existing log keeps its units and converts correctly when needed. Never put a value in lb into a kg column. Use "—" for a single missing item, keep recorded zeros, and mark estimates with "about". Keep several meals, measurements or workouts on the same day as separate entries.
+| Record | Simplest form | Add as needed |
+|---|---|---|
+| Food | Date, meal, food and amount actually eaten | Energy kcal, protein g, carbohydrate, fat, changes this time and the basis of the estimate |
+| Weight and measurements | Date, value and unit | Waist, time, device, measurement conditions |
+| Training | Date, activity, what was actually done | Exercise order, load, sets, reps, rest, effort and how it felt |
 
-**Weight and measurements**  Date | Weight (in the unit given)
+When a meal is logged by its short name, keep whatever tells this serving, version or batch apart. A day's total is usually worked out from its meals, and logging up to dinner doesn't mean the whole day is logged. If the person gives a separate whole-day total, keep the original figure and its source, and don't count the details it already includes again.
 
-This is the simplest form, for example "Date | Weight kg" or "Date | Weight lb". Time, waist, device, measurement conditions and notes are optional columns; add them only when the person actually gives them or they're needed. Time, fasting state and the device used can't be inferred from each other.
+### Optional extensions
 
-**Food**  Date | Meal | Food and amount actually eaten | Energy kcal | Protein g | Notes
+**Reviews**  Record the period, coverage, main findings, the adjustments decided and why. Keep the details or sources needed to recalculate. Keep what-ifs, suggestions and undecided options apart. Keep a to-do only for something that needs following up across conversations, and leave the conclusion once it's resolved. Handover summaries and where each kind of record ends can be worked out from the actual entries when needed.
 
-- Write each meal once, keeping raw or cooked weight, oil, edible portion and the basis of the estimate where they matter. When a usual recipe was used, write its short name, the version that applies and this time's changes. Add carbohydrate and fat columns if needed; work out energy percentages when needed.
-- Without a separately reported whole-day total, add up the known meals. Note completeness in the last entry of the day, and move the note to the new last entry when a meal is added. If the day isn't fully logged or can't be confirmed, mark it "partial". Logging up to dinner doesn't mean the day is complete.
-- When the person gives a whole-day total, write one "Day total" row in the same table with its source. Food added later that the total already includes is marked "included" in the notes and not added again. If the details aren't enough, keep the original total and note that it can't be recalculated independently.
-- If daily summaries really need to be kept, use at most one per date and note whether it comes from the details or from the person. When correcting, recalculate only derived values that are affected and allowed to be updated; summaries and details are never added together.
+**Nutrition analysis**  This can go in a review. Keep the period, valid days, main food sources, the basis for portions and what's missing. To keep an eye on a nutrient, add a column to the food table. Record supplements actually taken by date.
 
-**Training**  Date | Exercises and order | Load, sets and reps or duration | Rest, effort and how it felt
+**Daily health table**  With a weekly report or other daily data, use one row per local activity date. Record steps, exercise minutes, active energy, time asleep, sleep start and end, resting heart rate, HRV, source and notes as needed. Sleep belongs to the night it starts; include dates when it crosses midnight, and record how the person felt after waking on the date it happened. Keep device exercise minutes and actual workouts separate.
 
-Record only training that actually happened. Device exercise minutes stay in the daily health table. How a workout felt goes in that workout's row. Separate notes on sleep quality, hunger, tiredness or discomfort go on the date they happened, with the related night if needed; don't infer causes.
+One batch of data can share a note giving the known period, generation and receipt times, source and any important corrections. Merge a resent report by date and metric. With only weekly totals, keep the original values, units and coverage; don't split them into daily figures. Note any important difference between a reported value and a recalculation.
 
-**Daily health table**  Activity date | Steps | Exercise minutes | Active energy kcal | Time asleep | Sleep start–end | Resting heart rate bpm | HRV ms | Source and notes
+## Reference data
 
-- One row per local activity date. Sleep belongs to the night it starts; start and end times that cross midnight include dates. When a report is resent, fill gaps and correct by date and metric; don't append a duplicate week of rows.
-- One batch of data can share a note giving the dates covered, the known generation and receipt times and the step source category. If unverified, write "unverified". A resent report changes only the related entries and keeps the basis for important differences. Device names and serial numbers aren't needed.
-- With a daily table, work out weekly averages and valid days for each metric when needed. With only weekly summaries, keep the original values, units, period and coverage; don't split them into made-up daily numbers. Note any important difference between a report's original value and a recalculation.
+Include only what saves repeating an explanation or a calculation. Use one line where one line will do, and group entries once there are many. Saving a recipe or a prepared meal doesn't mean it was eaten.
 
-### 3. Reference data
+- **Foods and regular orders**  Short name, brand or order details, package size, original label values and their basis (e.g. per 100 g or per serving), usual portion, source. When the size changes, note the date it applies from and keep the old conversion for earlier meals.
+- **Recipes and combinations (optional)**  Ingredient amounts and known nutrition, oil and method, finished amount, portion size and estimated nutrition per portion. One-off changes go only with that meal.
+- **Portions and conversions (optional)**  The food, container, how it's served and the food's net weight, with the empty weight noted separately. For raw-to-cooked and edible-portion ratios, keep the weight and state of the same batch before and after preparation.
+- **Batches and portions (optional)**  Tell batches apart by date or short name. Keep the batch total and how it was divided. For even portions, nutrition per portion can be saved; for uneven ones, go by the amount actually taken.
+- **Personal history baselines (optional)**  Metric, unit, period, how the metric is calculated (e.g. per day or per session), number of valid observations, source and limitations. An old baseline only describes that time.
 
-Use the person's own short names. Saving reference data doesn't mean it was eaten that day. When a recipe, label or package size changes, note when the change applies; earlier meals keep the version used at the time.
-
-- Foods and takeaway: Short name | Brand, size or order | Label values and units | Usual portion and conversion | Source and date checked
-- Recipes: Name | Default ingredients, oil and method | Finished amount and portion size | Estimated nutrition per portion | Applies from
-- Raw-to-cooked and edible-portion ratios: Ingredient or batch | Starting weight and state | Weight and state after preparation | Ratio | Basis, date and scope
-- Batch cooking: record how the batch was made and its total once; meals note which batch and the amount actually taken. When taking from what's left, work out what's left first.
-- Historical baselines: Metric and unit | Period | Per day, per night or per workout | Valid count | Useful statistics | Source and limitations
-- Nutrition and supplement information: Date | Topic or product | Original ingredients and doses | Basis and limitations. Record what was actually taken separately by date.
-
-### 4. Reviews and follow-ups
-
-When a review was done and saving was allowed, record the period, data coverage, main findings, the adjustments the person confirmed and why, and the next step. Mark AI suggestions and options not yet decided as such, and keep them out of the current approach. Refer to the relevant dates rather than copying the daily table or the current approach.
-
-Keep a to-do only for things that need watching across conversations, with when to look again. Once resolved, keep the useful conclusion and remove the finished to-do. At handover, build the summary from the content above; there's no need to maintain a separate status section.
+When tidying reference data, you can first point out duplicates or entries that have a newer version. Something that hasn't come up for a long time may still be useful. Merge or remove entries only with the person's agreement, making sure older records can still be understood and recalculated.

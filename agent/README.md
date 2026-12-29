@@ -16,7 +16,7 @@ AI memory and conversation length are limited, so when you start a new conversat
 
 HealthAgent.md tells the AI how to help you; HealthContext.md is a blank template. After setup you get your own personal log, usually called health_context.md. From then on you use that personal log, and the blank template stays unchanged. Keep your personal log outside the toolkit folder.
 
-The Chinese versions of both files are in agent/zh-CN. If you already have a personal log, upload it with HealthAgent.md. The AI carries on with its existing structure and conventions and doesn't go through setup again.
+You'll find both Chinese files in agent/zh-CN. If you already have a log, upload it with HealthAgent.md. The AI keeps its structure and follows any agreements still in effect, including auto-save. You can skip setup.
 
 The AI replies in the language you write in. You can use the English HealthAgent.md and chat in Chinese, or the other way round. Your log keeps its original language and structure, and switching the language you chat in doesn't make the AI rewrite or translate it.
 
@@ -40,7 +40,7 @@ Once the log is drafted, let me check it before you save it.
 
 1. If it needs more information, the AI asks one or two questions first. If you only want to track strength training, for example, you can start by saying what you usually train.
 2. You see a short draft of the log in the conversation, with a suggested next step. Anything you haven't recorded yet can be added later.
-3. Check the draft, then say "Yes, save it." Download the personal log it creates, or save the full text as a Markdown file. Saying "let me see the plan first" doesn't count as agreeing to save.
+3. Check the draft, then say "Yes, save it." Download the personal log it creates, or save the full text as a Markdown file. Saying "let me see the plan first" doesn't count as agreeing to save. The AI may also ask once whether to save entries as you go or wait until you ask; see [Saving and corrections](#saving-and-corrections).
 
 You don't have to give everything at once. If you only log training, you can leave out food and weight; whenever you want to add something, tell the AI and ask it to save it to your log.
 
@@ -64,11 +64,11 @@ Leg day: squats 80 kg 5×5, Romanian deadlifts 60 kg 3×10, the last set was tou
 Yesterday's dinner was two slices of wholemeal toast and a bowl of oats with milk.
 ```
 
-This meal counts towards yesterday. To write it to the file, say "Please add yesterday's dinner to my log." Anything you say you "plan" or "are going to" do is treated as a plan; tell the AI what actually happened once you've eaten or trained.
+This meal counts towards yesterday. To write it to the file, say "Please add yesterday's dinner to my log." If auto-save is active for dinner, you don't need to ask. Anything you say you "plan" or "are going to" do is treated as a plan; tell the AI what actually happened once you've eaten or trained.
 
 ## Make the next entry easier
 
-All numbers below are made up. Pick whatever helps. To reuse something in future conversations, ask the AI to save it, and give it your latest log in the new conversation.
+The numbers below are fictional. Try whichever ideas suit you. To reuse information in a new conversation, save it in your log and bring the latest copy with you.
 
 **For foods you buy often, photograph the label once.** Take a clear photo of the packaging and nutrition panel, and tell the AI how you usually count portions.
 
@@ -98,13 +98,36 @@ The yield for this batch is 60%. If you've already given the peeled weight for a
 
 Some questions only need a few sessions. Once you have the answer, you can stop following up.
 
-## Saving, corrections and partial saves
+## Saving and corrections
 
-HealthAgent.md tells the AI to log and calculate in the conversation by default. When you already have a log, requests that clearly name what to record, such as "log this total for me" or "add yesterday's dinner", also count as permission to save. Permission covers only what you named this time. If you just want to talk something through, say "don't write to the file yet."
+By default, the AI works in the chat. It saves new entries when you ask or when an active auto-save agreement covers them. If you clearly correct a saved entry, it updates that entry and any affected totals.
 
-- **Correct it in this chat only:** "Sorry, lunch was 150 g of chicken breast." The AI corrects its estimate in this conversation and leaves the file alone.
-- **Correct the log:** "Please change yesterday's lunch in my log to 150 g." The AI changes that entry and any affected totals.
-- **Save only part of something:**
+**A recording preference isn't automatic saving.** "I only want to track dinners, no calories" tells the AI what you care about; it doesn't make it save anything. "From now on, save my dinners to the log" is an agreement to save automatically. The AI writes it on its own line in your log, with its scope and limits, for example:
+
+```text
+Auto-save: dinners; everything else only when I ask.
+```
+
+Only what you agreed is saved. If you agreed to morning weight only, a waist measurement in the same message waits until you ask, even if your table has a waist column.
+
+**Saving once.** "Save today's lunch" saves that meal and nothing else. "Let me see it first" is only a preview, and answering the AI's follow-up questions doesn't count as agreeing to save.
+
+**Skipping, pausing, resuming and cancelling.**
+
+- "Don't save this one" skips only this time; the agreement stays as it is.
+- "Pause automatic saving from now on. 71.4 kg this morning." The AI marks the agreement as paused in your log first, so this morning's weight isn't saved.
+- "Let's go back to the old arrangement, and save today's too." The AI marks the agreement as resumed and saves today's entry once.
+- To stop altogether, say you want to cancel it.
+
+If the AI can't edit the file, it follows the change in this chat and tells you the log is still out of date. Before switching chats, save an updated copy or edit the auto-save line yourself. Otherwise the next assistant may follow the old agreement.
+
+**Correcting something already saved.** When you clearly correct a saved entry, for example "Lunch earlier was actually only half the box", the AI fixes that entry and the related totals rather than adding another one. Your default recipe stays as it is. If the meal was never saved, you were only asking "what if", or you say "don't change the log", the file isn't touched. If it's unclear which entry you mean, the AI asks.
+
+**Trying things out in the chat.** "What if I had the whole packet tomorrow?" gets an answer, but nothing is logged as eaten.
+
+**Reference data.** When you log food regularly, the AI can keep useful labels, recipes and conversions. Say "Only save meal entries" to leave this section unchanged. When it uses a saved conversion, it mentions the basis briefly, for example "About 180 g, using your usual bowl." One-off foods stay with the meal. The AI won't assume you like something just because you eat it often. It can add a useful column and will ask before archiving, deleting or reorganising anything.
+
+**Saving only part of something:**
 
 ```text
 Please update my log with this weekly report and how I felt after waking. Only change those two things and leave everything else as it is. Tell me what you actually saved.
@@ -132,7 +155,7 @@ Once you've used it for a while, you can change how the AI replies at any time a
 
 ## Agreeing on when to review
 
-These reminders only happen when you open a conversation and send a message. You can change the timing, pause them or skip one. To carry an agreement into new conversations, say separately that you want it saved.
+These reminders only happen when you open a conversation and send a message. You can change the timing, pause them or skip one. Reminders and automatic saving are separate agreements: agreeing to a reminder doesn't mean anything is saved automatically. To carry a reminder into new conversations, ask for it to be saved to your log.
 
 **Once a week.** If you usually weigh yourself on Mondays, you could agree:
 
@@ -167,7 +190,15 @@ Seeing [END OF REPORT] at the end (【报告结束】 in Chinese reports) only s
 Upload HealthAgent.md and the personal log you saved most recently, then send:
 
 ```text
-Please take over this log and keep our existing agreements. Tell me my goal, the last date each type of record covers, anything recent that's incomplete and any open to-dos. Don't change any files yet.
+Please take over this log and carry on with our existing agreements.
+```
+
+A new assistant may not have access to earlier chats. Give it your latest log so it can pick up any agreements still in effect, including auto-save. Automatic saving works only while you're chatting and only if the app can edit the file. Keep the updated copy after each conversation.
+
+To check that the AI has read your log correctly, you could ask:
+
+```text
+Tell me my goal, the last date each type of record covers, anything recent that's incomplete and any open to-dos. Don't change any files yet.
 ```
 
 If the old conversation is full or won't open, that's fine: use the latest saved log and fill in the missing dates afterwards. To check, ask what the last complete entry and the most recent incomplete entry are, and carry on once they match what you remember.
@@ -175,7 +206,7 @@ If the old conversation is full or won't open, that's fine: use the latest saved
 ## FAQ
 
 **What if the AI can't save files?**
-Ask it for the complete new version of the log, copy it and save it under the same file name. If it only gives you a changed section, make sure it says exactly where that section goes, and don't overwrite the whole log with it.
+Ask it for the complete new version of the log, copy it and save it under the same file name. If it only gives you a changed section, make sure it says exactly where that section goes, and don't overwrite the whole log with it. If you've agreed on automatic saving, the AI tells you when it couldn't update the file.
 
 **What if the AI seems to have forgotten things?**
 This can happen when a conversation gets long. Upload your latest log again, or start a new conversation and take over as described above.

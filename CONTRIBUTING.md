@@ -55,7 +55,7 @@ Health history analysis and the 7-Day Health Report shortcut add context about a
 
 ### Reliability and data ownership
 
-- Handle information in the conversation by default. Create or change a personal log only with explicit permission and within the agreed scope.
+- Work in the conversation by default. Create a personal log only when the user asks or agrees. Save new entries on request or within the scope of an active auto-save agreement. A clear correction to a saved fact authorises updating that entry and any affected totals.
 - Keep reported facts, estimates, plans, suggestions and confirmed decisions apart.
 - Preserve existing records and the information needed to understand, reuse and correct them.
 - Verify saved changes before reporting them as complete.
