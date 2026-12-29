@@ -4,6 +4,33 @@
 
 For anyone changing the code, maintaining the shortcut or publishing a release. For everyday use, see the [home page](README.md) ([简体中文](README.zh-CN.md)).
 
+## Why this project exists
+
+I started using an AI assistant while trying to lose fat without losing muscle. Over a couple of months, I gradually found ways to make everyday tracking easier and get more out of the information I was already collecting.
+
+I could save my usual meals and only describe what changed. I could look back over weeks of food records to understand my nutrition beyond calories and protein. Keeping my own health log also meant I could start a new conversation or switch AI assistants without explaining everything all over again.
+
+When I shared how I was using AI with friends, I realised that many of the things I'd come to rely on had never occurred to them. Their assistants could do those things too, but rarely suggested them.
+
+**It's hard to ask an assistant for a shortcut you don't know exists.**
+
+I built Health Agent Kit to share what I'd discovered through everyday use, so that others could benefit without having to discover everything for themselves.
+
+## Product principles
+
+Health Agent Kit helps people log food more easily, make better everyday food choices and understand how their diet and body change over time.
+
+The project focuses on nutrition and weight management, including the role of strength training in maintaining and building muscle. Sleep, activity and personal health history provide additional context.
+
+- **Make everyday use easier over time.** Reuse what people have already shared. The longer someone uses the kit, the less they should need to explain again.
+- **Help people discover useful techniques.** Share practical ideas when they fit someone's habits or current situation. A brief suggestion can introduce something they might never have thought to ask for. Leave the details until they show interest.
+- **Respect different ways of living and tracking.** Some people weigh their food; others take photos or describe meals in their own words. Let people settle into a routine that works for them.
+- **Make accumulated data useful.** Help people understand patterns, look into possible explanations and explore realistic changes. Keep recorded facts, estimates and hypothetical scenarios clearly apart.
+- **Keep personal data under the user's control.** Preserve history, save only what people have clearly asked to save, and keep the personal log portable across conversations, models and AI services.
+- **Keep the kit simple and reliable.** Minimise setup, dependencies and ongoing maintenance. Design for people using everyday, affordable AI models.
+
+When considering a change, ask what everyday problem it solves, how someone who needs it might discover it, and what extra complexity it introduces for people who may never use it.
+
 ## Project structure
 
 ```text
