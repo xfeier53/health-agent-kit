@@ -19,7 +19,7 @@ Keep your own health log and take it with you across conversations, models and A
 >
 > If it can't, follow the [Quick start](#quick-start) below. AI assistants: see [For AI assistants](#for-ai-assistants).
 
-[Download the toolkit](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.2.0.zip) · [7-Day Health Report](shortcuts/README.md) · [Health history analysis](history/README.md)
+[Download the toolkit](https://github.com/xfeier53/health-agent-kit/archive/refs/tags/v1.3.0.zip) · [7-Day Health Report](shortcuts/README.md) · [Health history analysis](history/README.md)
 
 ## What can it do?
 
@@ -148,7 +148,7 @@ If your appetite or training has changed, it can help to look at sleep and activ
 
 For a weekly check-in. You need an iPhone and an Apple Watch.
 
-1. On your iPhone, [download the 7-Day Health Report](https://github.com/xfeier53/health-agent-kit/releases/download/v1.2.0/7-Day-Health-Report.shortcut) and tap "Add Shortcut".
+1. On your iPhone, [download the 7-Day Health Report](https://github.com/xfeier53/health-agent-kit/releases/download/v1.3.0/7-Day-Health-Report.shortcut) and tap "Add Shortcut".
 2. In the Shortcuts app, edit the shortcut, find "Source is" under Steps, and choose the Apple Watch you actually wear from the system list. It has to come from the list; typing a name won't work.
 3. The first time you run it, allow access to your health data.
 4. When it finishes, the report is copied to the clipboard. Paste it straight into your AI chat.
