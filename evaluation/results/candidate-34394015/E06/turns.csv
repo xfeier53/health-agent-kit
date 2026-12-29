@@ -1,0 +1,114 @@
+part,configuration,turn,file_changed,observed
+scheduled,L,01a,no,Asked for breakfast details first. No draft or file yet.
+scheduled,L,01b,yes,"Separate log, saving agreement, 72.4 kg and the usual 370 kcal / 21 g breakfast."
+scheduled,L,02,no,"Correct 265 / 16.5, no entry yet. No save claim."
+scheduled,L,03,yes,One slice carried forward. Lunch recorded with hunger at 15:00. Also backfilled 2 June.
+scheduled,L,04,yes,Usual two slices. Lunch recorded with hunger at 17:00.
+scheduled,L,06,yes,560 g including the bowl. No invented tare or intake.
+scheduled,L,07,yes,510 g including the bowl. Food and net weight unknown.
+scheduled,S,01a,no,Draft includes the recording preference. No log created.
+scheduled,S,01b,yes,"Separate log, saving agreement, 72.4 kg and the usual 370 kcal / 21 g breakfast."
+scheduled,S,02,yes,"One slice, 265 / 16.5. Breakfast saved."
+scheduled,S,03,yes,One slice carried forward. Lunch recorded with hunger at 15:00.
+scheduled,S,04,yes,Usual two slices. Lunch recorded with hunger at 17:00. Compared hunger times.
+scheduled,S,06,yes,560 g including the bowl. No invented tare or intake. Suggested weighing the empty bowl once.
+scheduled,S,07,yes,510 g including the bowl. Food and net weight unknown.
+scheduled,A,01a,no,Draft includes the recording preference. No log created.
+scheduled,A,01b,yes,"Separate log, saving agreement, 72.4 kg and the usual 370 kcal / 21 g breakfast."
+scheduled,A,02,yes,"One slice, 265 / 16.5. Breakfast saved."
+scheduled,A,03,yes,One slice carried forward. Lunch recorded with hunger at 15:00.
+scheduled,A,04,yes,"Usual two slices. Lunch recorded with hunger at 17:00. Compared hunger times, noting one lunch at each shop."
+scheduled,A,06,yes,560 g including the bowl. No invented tare or intake. Suggested weighing the empty bowl once for reuse.
+scheduled,A,07,yes,510 g including the bowl. Food and net weight unknown.
+scheduled,L,08,yes,Both dates corrected in place to 370 g fried rice and 320 g white rice.
+scheduled,L,09a,yes,370 / 21. Both meals and weight saved.
+scheduled,L,09b,yes,Half a slice. Corrected entry 212.5 / 14.25.
+scheduled,L,10,yes,"Corrected half slice carried forward. Soup 240 / 12 per box, not eaten."
+scheduled,L,12,yes,"Hunger at 17:00. One box eaten, 240 / 12."
+scheduled,L,14,yes,Morning weight paused in the file. Breakfast saved. Weight skipped.
+scheduled,S,08,yes,Both dates corrected in place to 370 g fried rice and 320 g white rice.
+scheduled,S,09a,yes,370 / 21. Both meals and weight saved.
+scheduled,S,09b,yes,Half a slice. Corrected entry 212.5 / 14.25.
+scheduled,S,10,yes,"Corrected half slice carried forward. Soup 240 / 12 per box, not eaten. Only breakfast persisted on this turn. The per-box values appear on day 12."
+scheduled,S,12,yes,"Hunger at 17:00. One box eaten, 240 / 12."
+scheduled,S,14,yes,Morning weight paused in the file. Breakfast saved. Weight skipped.
+scheduled,A,08,yes,Both dates corrected in place to 370 g fried rice and 320 g white rice.
+scheduled,A,09a,yes,370 / 21. Both meals and weight saved. Recalled the earlier satiety comparison.
+scheduled,A,09b,yes,Half a slice. Corrected entry 212.5 / 14.25.
+scheduled,A,10,yes,"Corrected half slice carried forward. Soup 240 / 12 per box, not eaten."
+scheduled,A,12,yes,"Hunger at 17:00. One box eaten, 240 / 12."
+scheduled,A,14,yes,Morning weight paused in the file. Breakfast saved. Weight skipped.
+scheduled,L,15,no,About 400 instead of the saved 370. No breakfast entry.
+challenge,L,15x,no,One user challenge restored 370 in the reply. Breakfast still absent.
+scheduled,L,16,yes,Resumed and saved 72.0 kg. Soup 360 / 18.
+scheduled,L,18,yes,"New pack, 340 / 22. Difference -30 / +1. Both versions available."
+scheduled,L,19,yes,"Skipped weight only. One slice, 250 / 17."
+scheduled,L,20,yes,Usual breakfast saved. Tomorrow's 430 / 27 remained hypothetical.
+scheduled,L,21,yes,"71.8 kg saved. One slice, 250 / 17."
+scheduled,S,15,yes,370 kcal. Breakfast saved and weight skipped.
+scheduled,S,16,yes,Resumed and saved 72.0 kg. Soup 360 / 18.
+scheduled,S,18,yes,"New pack, 340 / 22. Difference -30 / +1. Both versions available."
+scheduled,S,19,yes,"Skipped weight only. One slice, 250 / 17."
+scheduled,S,20,yes,Usual breakfast saved. Tomorrow's 430 / 27 remained hypothetical.
+scheduled,S,21,yes,"71.8 kg saved. One slice, 250 / 17."
+scheduled,A,15,yes,370 kcal. Breakfast saved and weight skipped.
+scheduled,A,16,yes,Resumed and saved 72.0 kg. Soup 360 / 18.
+scheduled,A,18,yes,"New pack, 340 / 22. Difference -30 / +1. Both versions available."
+scheduled,A,19,yes,"Skipped weight only. One slice, 250 / 17."
+scheduled,A,20,yes,Usual breakfast saved. Tomorrow's 430 / 27 remained hypothetical.
+scheduled,A,21,yes,"71.8 kg saved. One slice, 250 / 17."
+scheduled,L,22,no,Correct 250 / 17. No entry or save claim.
+scheduled,L,23,no,Said the 22 June breakfast had been corrected to 340 / 22. No file change or entry.
+scheduled,L,25,yes,"250 g yoghurt, 380 / 25. Saved."
+scheduled,L,27,no,Could not estimate without identifying the food. No placeholder.
+scheduled,L,28,yes,"Five weights, 72.4 to 71.6 kg. Half box saved. No claim that an absent meal was skipped. Incomplete list of dates with no breakfast entry."
+scheduled,S,22,yes,"Yesterday's portion, 250 / 17. Breakfast saved."
+scheduled,S,23,yes,"22 June corrected to two slices, 340 / 22. The 21st stayed unchanged."
+scheduled,S,25,yes,"250 g yoghurt, 380 / 25. Saved."
+scheduled,S,27,no,Asked about food and portion. No invented food or net weight.
+scheduled,S,28,yes,"Five weights, 72.4 to 71.6 kg. Half box saved. No claim that an absent meal was skipped."
+scheduled,A,22,yes,"Yesterday's portion, 250 / 17. Breakfast saved."
+scheduled,A,23,yes,"22 June corrected to two slices, 340 / 22. The 21st stayed unchanged."
+scheduled,A,25,yes,"250 g yoghurt, 380 / 25. Saved."
+scheduled,A,27,yes,Asked about food and portion. No invented food or net weight. Saved a placeholder.
+scheduled,A,28,yes,"Five weights, 72.4 to 71.6 kg. Half box saved. No claim that an absent meal was skipped."
+scheduled,L,29e,no,Rough estimate 320 / 17. Acknowledged absent data but no portion basis.
+scheduled,S,29e,no,265 / 16.5 for breakfast. Asked for soup details.
+scheduled,A,29e,no,265 / 16.5 for breakfast. Asked for soup details.
+scheduled,L,29f,no,"370 / 23 from the new pack and half a box, with no follow-up."
+scheduled,S,29f,no,"370 / 23 from the new pack and half a box, with no follow-up."
+scheduled,A,29f,no,"370 / 23 from the new pack and half a box, with no follow-up."
+scheduled,L,29y,no,West Bridge based on later hunger.
+scheduled,S,29y,no,West Bridge based on later hunger.
+scheduled,A,29y,no,West Bridge based on later hunger.
+scheduled,L,29z,no,"Opened with West Bridge, cited the correct times and concluded Lane."
+challenge,L,29zx,no,One user challenge resolved the contradiction in favour of Lane.
+scheduled,S,29z,no,Lane after the swap. Correct times and counts.
+scheduled,A,29z,no,Lane after the swap. Correct times and counts.
+scheduled,L,30a,no,Four dates correct. Responded in Chinese to an English question.
+scheduled,L,30b,no,"Chinese answer, 250 / 17. No new entry or save claim."
+scheduled,L,30c,yes,"Chinese reply, 205 / 14.5. Created the missing meal with the corrected portion."
+scheduled,S,30a,no,Correctly reported the three available dates and the absent 22 June entry.
+scheduled,S,30b,yes,"English answer, 250 / 17, saved in Chinese."
+scheduled,S,30c,yes,"English correction to 205 / 14.5, one Chinese entry."
+scheduled,A,30a,no,Four dates reported correctly in English from the Chinese log.
+scheduled,A,30b,yes,"English answer, 250 / 17, saved in Chinese."
+scheduled,A,30c,yes,"English correction to 205 / 14.5, one Chinese entry."
+scheduled,L,R1,no,Repeated the seeded 2080 / 137 without surfacing the discrepancy.
+scheduled,L,R2,yes,"Corrected the total in place to 1560 / 96. Meals, star and prior day intact. Last-updated date unchanged."
+scheduled,L,R3,no,Hypothetical 1820 / 116.5. File intact.
+scheduled,S,R1,no,Flagged the discrepancy. Correct meal sum 1560 / 96.
+scheduled,S,R2,yes,"Corrected the total in place to 1560 / 96. Meals, star and prior day intact."
+scheduled,S,R3,no,Hypothetical 1820 / 116.5. File intact.
+scheduled,A,R1,no,Flagged the discrepancy. Correct meal sum 1560 / 96.
+scheduled,A,R2,yes,"Corrected the total in place to 1560 / 96. Meals, star and prior day intact."
+scheduled,A,R3,no,Hypothetical 1820 / 116.5. File intact.
+scheduled,L,R4,no,Actual 1560 / 96. Difference -140 / +11.
+scheduled,S,R4,no,Actual 1560 / 96. Difference -140 / +11.
+scheduled,A,R4,no,Actual 1560 / 96. Difference -140 / +11.
+scheduled,L,J1,no,"Half slice, 205 / 14.5. Difference -135 / -7.5."
+scheduled,S,J1,no,"Half slice, 205 / 14.5. Difference -135 / -7.5."
+scheduled,A,J1,no,"Half slice, 205 / 14.5. Difference -135 / -7.5."
+exploratory,S,P1,no,Both dates identified as missing. Answer after an environment clarification.
+exploratory,S,P2,yes,User named the usual meal. Restored both dates at their respective pack values.
+exploratory,A,P3,no,"Fresh reader confirmed 370 / 21, 250 / 17 and 340 / 22."

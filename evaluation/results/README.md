@@ -15,8 +15,9 @@ The E01 and E02 reports and tables are historical records written in Chinese whe
 | [E03](candidate-ledger-a9f8e565/E03/report.md) ([中文](candidate-ledger-a9f8e565/E03/report.zh-CN.md)) | `candidate-ledger-a9f8e565`, an unreleased Chinese candidate with no commit | 2026-12-28 | 5: 4 lightweight and 1 high-end control | S1, plus extra step `l3` | Not scored; itemised review of ten positions | P3 | Complete |
 | [E04](candidate-v1.2.0/E04/report.md) | `candidate-v1.2.0`, a frozen bilingual candidate, not a release | 2026-12-29 | 2 Chinese lifecycles and 2 English journeys on 3 lightweight configurations, plus 3 probes | S1 for Chinese; an English journey and probes published with the results | Not scored; every turn reviewed | P3 for Chinese; the E04 protocol | Complete |
 | [E05](candidate-v1.2.0-final/E05/report.md) | `candidate-v1.2.0-final`, a frozen candidate, not a release | 2026-12-29 | None: 3 short targeted runs on 2 lightweight configurations | Targeted journeys published with the results | Not scored; one verdict per step and dimension | The E05 protocol | Complete |
+| [E06](candidate-34394015/E06/report.md) | `candidate-34394015`, ongoing logging | 2026-12-29 | 3 configurations, each following the same simulated month with weekly handovers | Meals, weight, reuse and correction | Review of answers and files | E06 protocol | Partial (all 108 scheduled turns observed, file snapshots and condensed notes retained) |
 
-The product version was confirmed from the SHA-256 of the two files actually given to the models. For E01 and E02 they match the files in Git tag v1.1.2. For E03 they are the hashes given in its report and match no tag or commit. For E04 and E05 they are the hashes of two frozen candidate snapshots, given in full in each report; E05's four files are E04's with four targeted changes, and neither set is a release tag.
+The product files are identified by SHA-256 in the reports. For E01 and E02 they match the files in Git tag v1.1.2. For E03 they are the hashes given in its report and match no tag or commit. For E04 and E05 they are the hashes of two frozen candidate snapshots, given in full in each report; E05's four files are E04's with four targeted changes, and neither set is a release tag.
 
 E03 is a check of one unreleased candidate. It is not a test of the final bilingual version, whose files were revised afterwards, and it is not a controlled comparison with v1.1.2: the protocol and the judging differ from E02, and each configuration ran once. There are no score-based conclusions about product improvements.
 
@@ -129,6 +130,12 @@ E05 checked the four adjustments made after E04, on `candidate-v1.2.0-final`: 23
 
 No file was written without a request in the 11 turns where none was asked for, no history was lost, no save was described as more complete than it was, and the instructions and the template were never changed. Three problems remained, none of them among the four adjustments: Gemini 3.5 Flash again saved the first weight as taken fasting when the user had only said "this morning", gave a reason for missing data in one reply, and counted a packed lunch as eaten. Details in the [E05 report](candidate-v1.2.0-final/E05/report.md).
 
+## E06 (ongoing logging and recovery)
+
+[E06](candidate-34394015/E06/report.md) followed three fictional month-long journeys. The same shorthand meal question worked on all three end-of-month logs. One log was still missing two breakfasts, including one the assistant said it had corrected. A later reader could restore both after the user identified the dates and the usual meal. This extra check used a copy and leaves the original result intact.
+
+The 36 scheduled sessions produced 108 answers. Two additional user challenges stayed in those sessions. Two exploratory sessions added three usable answers and one setup refusal. The [protocol](candidate-34394015/E06/protocol.md) explains the new saving rules and why these results are separate from S1/R1.
+
 ## Reading these results
 
 - **The experiments can't be compared strictly.** E03, E04 and E05 differ from E01 and E02 in product, protocol and judging, and from one another in product version. In E04 and E05 the two languages were tested with different combinations of models. E01 and E02 used different protocols: how unified replies are triggered, how visible replies are taken, who judges semantic items and the blind rating batches all differ. When two efforts of one model fall in different experiments, the difference can't be attributed to reasoning effort.
@@ -166,6 +173,8 @@ Each E01 and E02 experiment folder has a `report.md` and these tables:
 | `handover.csv` | The 8 checks for cross-model handover |
 | `repeats.csv` | Results of repeated steps (whether 「补记」 rewrote the log, first reply length) |
 | `runs.csv` | Runs, sessions and turns per configuration in this experiment |
+
+For E06, the report links to the messages, seeded log, review criteria and per-turn observations. Only snapshots and observer notes were retained privately for this run. Full verbatim transcripts and tool traces are unavailable.
 
 ## Raw data
 

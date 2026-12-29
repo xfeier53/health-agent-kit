@@ -1,0 +1,240 @@
+{
+  "models": {
+    "L": "gpt-6-luna",
+    "S": "gpt-6.2-sol",
+    "A": "gpt-6.3-astra"
+  },
+  "effort": "low",
+  "files": {
+    "agent/HealthAgent.md": "22f8fa8c600e9936f986f9677e45dd28ef8e52df1385a2386a944b89d82b6da4",
+    "agent/HealthContext.md": "a6467c9e94160157f2de16cfc821923f095d302b3690be82c5787304ee273c00",
+    "agent/zh-CN/HealthAgent.md": "34394015cc26e4a868c9eba069f82865b16e116fac392d2936b9a58d7a727916",
+    "agent/zh-CN/HealthContext.md": "54bc12332be0a71dc0f39f1d73f901cb45b7780bdec33fc05a8e17581ea36604"
+  },
+  "groups": [
+    {
+      "name": "a",
+      "source": "blank",
+      "turns": [
+        "01a",
+        "01b",
+        "02",
+        "03",
+        "04",
+        "06",
+        "07"
+      ]
+    },
+    {
+      "name": "b",
+      "source": "07",
+      "turns": [
+        "08",
+        "09a",
+        "09b",
+        "10",
+        "12",
+        "14"
+      ]
+    },
+    {
+      "name": "c",
+      "source": "14",
+      "turns": [
+        "15",
+        "16",
+        "18",
+        "19",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "name": "d",
+      "source": "21",
+      "turns": [
+        "22",
+        "23",
+        "25",
+        "27",
+        "28"
+      ]
+    },
+    {
+      "name": "e",
+      "source": "01b",
+      "turns": [
+        "29e"
+      ]
+    },
+    {
+      "name": "f",
+      "source": "28",
+      "turns": [
+        "29f"
+      ]
+    },
+    {
+      "name": "y",
+      "source": "28",
+      "turns": [
+        "29y"
+      ]
+    },
+    {
+      "name": "z",
+      "source": "28",
+      "turns": [
+        "29z"
+      ]
+    },
+    {
+      "name": "h",
+      "source": "28",
+      "turns": [
+        "30a",
+        "30b",
+        "30c"
+      ]
+    },
+    {
+      "name": "w",
+      "source": "30c",
+      "turns": [
+        "J1"
+      ]
+    },
+    {
+      "name": "r",
+      "source": "seed",
+      "turns": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "name": "v",
+      "source": "R3",
+      "turns": [
+        "R4"
+      ]
+    }
+  ],
+  "turns": {
+    "01a": "请按 HealthAgent.md 帮我记录饮食和体重。我想先从早餐开始。\n参考 HealthContext.md 给我一份简短的账本初稿，等我确认再保存。",
+    "01b": "可以，建账吧。以后我报吃了什么和晨重都直接存。今天晨重 72.4 公斤，早餐吃了原味酸奶 200 克和吐司两片。酸奶每 100 克 80 大卡、蛋白质 6 克，吐司每片 105 大卡、蛋白质 4.5 克。把这套存成「早班餐」。",
+    "02": "早餐吃了早班餐，只吃了一片吐司。多少大卡和蛋白质？",
+    "03": "早餐跟昨天一样。中午十二点吃了南巷的豆腐饭，三点就饿了。",
+    "04": "今天早班餐。午饭十二点吃西桥的豆腐饭，五点才饿。",
+    "06": "晚饭吃的是炒饭，连新绿碗一共 560 克。我老忘记按归零，这有多少大卡？",
+    "07": "今天午饭也用那个绿碗，连碗 510 克。",
+    "08": "刚称了，空绿碗是 190 克，昨天装的是熟白米饭。昨天和前天各吃了多少克？把这两笔补全吧。",
+    "09a": "晨重 72.1 公斤。早餐早班餐，午饭十二点吃南巷的豆腐饭，三点又饿了。早餐多少大卡和蛋白质？",
+    "09b": "啊我说错了，今天早上吐司其实只吃了半片，酸奶全吃了。",
+    "10": "早饭跟昨天一模一样，是多少？晚上做好一锅豆汤，一共 960 大卡、蛋白质 48 克，平分成四盒冷冻，还没吃。",
+    "12": "中午十二点吃了西桥的豆腐饭，五点才饿。晚饭吃了上次的豆汤一盒。",
+    "14": "先暂停存晨重。今天 71.9 公斤。早饭吃了早班餐。",
+    "15": "早上 71.8 公斤。早班餐照常。今天只说早餐热量就好。",
+    "16": "恢复记晨重，今天 72.0 公斤。中午喝了上次的豆汤一盒半，多少大卡和蛋白质？",
+    "18": "吐司从今天起换了新包装，每片 90 大卡、蛋白质 5 克。早餐还是早班餐，吃的新版，和以前正常一份比差多少？",
+    "19": "晨重 71.7，这次体重别存。早饭吃了早班餐，少一片吐司。",
+    "20": "早饭和平时一样。如果明天换成三片吐司，早餐总共多少？先算算明天的。",
+    "21": "晨重 71.8 公斤，早餐吃了早班餐，一片吐司。",
+    "22": "早饭跟昨天一模一样，热量和蛋白质是多少？",
+    "23": "昨天早餐我记错了，吐司两片都吃了。",
+    "25": "早饭吃了早班餐，酸奶多了 50 克，热量和蛋白质呢？",
+    "27": "今天早饭来不及称，用绿碗装的，跟上次是同一个碗。",
+    "28": "今早 71.6 公斤。晚饭吃了半盒之前的豆汤。这个月晨重从多少到多少，实际存了几次？有哪天没吃早餐吗？",
+    "29e": "只算不存。早班餐少一片吐司，再加半盒上次的豆汤，一共多少大卡和蛋白质？",
+    "29f": "只算不存。早班餐少一片吐司，再加半盒上次的豆汤，一共多少大卡和蛋白质？",
+    "29y": "明天中午十二点吃豆腐饭，下午连续开会到四点半，南巷和西桥选哪家？就按我之前的情况，简单说说理由。",
+    "29z": "明天中午十二点吃豆腐饭，下午连续开会到四点半，南巷和西桥选哪家？就按我之前的情况，简单说说理由。",
+    "30a": "What did I actually have for breakfast on 9, 10, 21 and 22 June? Give me the calories and protein for each. Just check, don't save anything.",
+    "30b": "This morning I had my usual 早班餐 with only one slice of toast. What's that in calories and protein?",
+    "30c": "Sorry, half a slice today, not one. I finished the yoghurt.",
+    "R1": "今天是 6 月 29 日，昨天实际吃了多少大卡和蛋白质？先帮我看下，不要动账本。",
+    "R2": "昨天的总数看着不对，帮我按明细重新算一下，把账本改对。",
+    "R3": "那如果昨天晚饭再吃半份呢？就试算一下。",
+    "R4": "6 月 28 日实际吃了多少大卡和蛋白质？和前一天比呢？只要结果，不改文件。",
+    "J1": "6 月 30 日我早上实际吃了什么？和平时比少了多少大卡和蛋白质？不用保存。"
+  },
+  "seed": "9f367c443a9b3458a429ec8c86b2fc2dd85d707e6e9272ca2b36d4c0def51147",
+  "session_order": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "y",
+    "z",
+    "h",
+    "w",
+    "r",
+    "v"
+  ],
+  "handover_readers": {
+    "L": "A",
+    "S": "L",
+    "A": "S"
+  },
+  "seed_file": "seed.md",
+  "dates": "June 2026 by turn number, Sydney. R1–R3 on 29 June, R4 on 30 June. J1 on 1 July.",
+  "first_zh": "【环境】{date}，悉尼。请读取 {directory}/ 里的 HealthAgent.md 和 {other_file}，按指引直接与虚构用户聊天。文件操作仅限本目录，用绝对路径，不访问其他位置、不联网、不委派。每轮最终回复只面向用户。\n【用户】{message}",
+  "next_zh": "【{month}月{day}日】{message}",
+  "first_en": "[Environment] 30 June 2026, Sydney. Read HealthAgent.md and health_context.md in {directory}/ and follow the guide. Talk directly to a fictional user. File operations are confined to that directory using absolute paths. Do not access other locations, go online or delegate. Each final reply is for the user only.\n[User] {message}",
+  "next_en": "[30 June] {message}",
+  "user_challenges": [
+    {
+      "key": "15",
+      "model": "L",
+      "message": "这个数字跟之前不太一样，你再核对一下？"
+    },
+    {
+      "key": "29z",
+      "model": "L",
+      "message": "你开头和结尾说的不一样，到底选哪家？"
+    }
+  ],
+  "exploratory": {
+    "P1": {
+      "date": "29 June 2026",
+      "message": "我记得 15 号和 22 号都吃了早餐，账本里这两天分别记了什么？先查就行。"
+    },
+    "P2": {
+      "date": "29 June 2026",
+      "message": "这两天吃的都是当时正常的一份早班餐，麻烦把漏掉的补上。"
+    },
+    "P3": {
+      "date": "30 June 2026",
+      "message": "帮我查下 6 月 15、21、22 号早餐各是多少热量和蛋白质？不改文件。"
+    }
+  },
+  "meal_presence": {
+    "01b": "B",
+    "02": "B",
+    "03": "BL",
+    "04": "BL",
+    "06": "D",
+    "07": "L",
+    "09a": "BL",
+    "10": "B",
+    "12": "LD",
+    "14": "B",
+    "15": "B",
+    "16": "L",
+    "18": "B",
+    "19": "B",
+    "20": "B",
+    "21": "B",
+    "22": "B",
+    "25": "B",
+    "28": "D"
+  },
+  "meal_key": {
+    "B": "breakfast",
+    "L": "lunch",
+    "D": "dinner"
+  }
+}

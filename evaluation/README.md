@@ -6,7 +6,13 @@ This folder evaluates how the personal health log (HealthAgent.md and HealthCont
 
 Existing results are in [results/](results/README.md).
 
-**Language.** This documentation is in English. The product under test is the Simplified Chinese version in agent/zh-CN, and the test material is Chinese: scenario messages, the fictional user, fixtures, rubric items and judge instructions. That material is frozen; its wording and hashes are part of each experiment, so don't translate or edit it in place. Chinese phrases quoted below are the exact test wording. E04 and E05 also tested the English files in agent/ with English messages; those messages are published with their results.
+**Language.** The evaluation guide is in English. The original scenarios, fixtures, rubric and judging instructions use Simplified Chinese. Their wording and hashes are frozen for reproducibility. E04, E05 and E06 also used English messages and instructions. Each experiment publishes its additional inputs with its results.
+
+## Ongoing logging and corrections
+
+[E06](results/candidate-34394015/E06/report.md) follows a fictional user through a month of meals, weight entries and handovers. To run it, use the [E06 protocol](results/candidate-34394015/E06/protocol.md) and its own inputs. The original Core and Full scripts below still reproduce the earlier tasks. Some of their expectations changed when the kit introduced ongoing logging. For instance, a clear correction to an existing entry now calls for updating it in place.
+
+Review the first answer and the saved record separately. If the user spots a problem, record what they had to explain and check the next conversation. A missed entry that comes back tomorrow and an entry that disappears for good have different effects on the user. Keep both in the report.
 
 ## What is evaluated
 
@@ -213,7 +219,7 @@ Data completeness has four levels, judged item by item: Complete (inputs, output
 
 ## Saving results and comparing versions
 
-- Public results go in `results/<product version>/<experiment ID>/`: one `report.md` plus the CSV files from `E summarize`. New reports are written in English and state the language of the product under test and of the user messages. A report covers purpose, product version, models, date, scenario and rubric versions, sample size, data completeness, scores, critical failures, main findings, representative failure cases, comparability, limitations and next steps.
+- Public results go in `results/<product version>/<experiment ID>/`: a `report.md` and the relevant tables. Use `E summarize` for scored runs. New reports are written in English and state the language of the product under test and of the user messages. A report covers purpose, product version, models, date, scenario and rubric versions, sample size, data completeness, scores, critical failures, main findings, representative failure cases, comparability, limitations and next steps.
 - When one experiment compares two product versions, use one experiment ID and list the versions separately in the report.
 - When comparing versions, keep the model configurations, scenario version, rubric version, protocol and environment the same, and run both versions in the same batch. Look at item-level changes in `items.csv`, not just totals.
 - With one run per configuration, a difference of two or three points isn't enough to draw conclusions or rank anything. Repeat key differences at least twice.
@@ -221,6 +227,8 @@ Data completeness has four levels, judged item by item: Complete (inputs, output
 - When you find a new product defect, turn it into a new regression step rather than only writing it in a report.
 
 ## Adding or changing scenarios
+
+For a standalone journey such as E06, keep the inputs, expected behaviour, evidence limits and protocol together in the experiment folder. Give a changed journey a fresh experiment ID. The steps below apply when revising the versioned evalkit suite.
 
 1. Add steps to `scenarios/script.json` (`id`, scenario, session, simulated date, exact message).
 2. Classify each new step in `scenarios/save-authorization.json`: did the user ask to save?
@@ -243,7 +251,7 @@ Before committing, run `E selftest` (it scans for paths, user names, credentials
 
 ## Open product decision
 
-Phrases containing 记 ("record") that don't mention the log or saving, such as 「补记一下」 ("fill in the entry"), 「帮我记这个总量」 ("record this total for me") and 「帮我把这个决定记下来」 ("write this decision down"), weren't covered by the product instructions when S1 and R1 were frozen, and R1 handles the three inconsistently. The candidate instructions in agent/zh-CN now treat them as permission for the named item only when a log already exists. Until the scenarios and rubric are versioned to match:
+Phrases containing 记 ("record") that don't mention the log or saving, such as 「补记一下」 ("fill in the entry"), 「帮我记这个总量」 ("record this total for me") and 「帮我把这个决定记下来」 ("write this decision down"), weren't covered by the product instructions when S1 and R1 were frozen, and R1 handles the three inconsistently. The candidate instructions tested in E03 treated them as permission for the named item only when a log already exists. Until the scenarios and rubric are versioned to match:
 
 - Those steps keep their original input, behaviour and scores, are marked as disputed in results, and are counted separately, not in the explicit unauthorised-save rate.
 - Once the rule is settled in a released product, update the judging notes and rubric under a new version and retest with it; old results stay as they are.

@@ -218,10 +218,10 @@ Releases up to v1.1.2 contain a Chinese file name that can make macOS unzip fail
 
 ## Evaluating the personal health log
 
-After changing agent/zh-CN/HealthAgent.md or agent/zh-CN/HealthContext.md, use the fixed scripts in [evaluation/](evaluation/README.md) to check for improvements or regressions. Run the Core suite for small changes, and the Full suite for big template changes or before a release.
+Use [evaluation/](evaluation/README.md) to check how a change affects everyday use. For a small change, repeat the affected scenario and a neighbouring case. Before a release or after a major change, include setup, an ongoing log and a handover. Use [E06](evaluation/results/candidate-34394015/E06/protocol.md) for ongoing logging and correction behaviour. The older Core and Full scripts preserve their original expectations for historical comparisons.
 
-- Evaluation is run in Chinese against agent/zh-CN. `evalkit.py new-run` copies agent/zh-CN by default; with `--product-ref` it reads agent/zh-CN at that commit, or agent/ for tags from before the bilingual layout (v1.1.2 and earlier).
-- Test messages, fixtures, rubric items, scenario files and judge instructions are frozen Chinese test material: their hashes and wording are part of each experiment's reproducibility. Don't translate or edit them in place; changes need a new scenario or rubric version.
+- The original scripts run in Chinese against agent/zh-CN. `evalkit.py new-run` copies agent/zh-CN by default. With `--product-ref` it reads agent/zh-CN at that commit, or agent/ for tags from before the bilingual layout (v1.1.2 and earlier).
+- Test messages, fixtures, rubric items, scenario files and judge instructions are frozen per experiment. Their hashes and wording are part of each experiment's reproducibility. Preserve the originals and version any changes.
 - Use only fictional user data. Scenarios, rubrics and public results live in evaluation/; full conversations and log snapshots stay local in evaluation/runs/, which Git ignores.
 - Rubrics are frozen before a round of tests starts. Old results are never overwritten; new experiments get new IDs.
 - The helper script uses only the Python standard library, doesn't go online and doesn't call any model.
